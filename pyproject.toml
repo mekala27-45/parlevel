@@ -111,7 +111,7 @@ conflicts = [
 ]
 
 [[tool.mypy.overrides]]
-module = ["parlevel.data.spanner_db", "parlevel.data.spanner_seed", "parlevel.orders", "parlevel.data.toolbox_check", "parlevel.agents.*"]
+module = ["parlevel.data.spanner_db", "parlevel.data.spanner_seed", "parlevel.orders", "parlevel.data.toolbox_check", "parlevel.agents.*", "parlevel.infra.idtoken"]
 disallow_untyped_calls = false
 
 [[tool.mypy.overrides]]

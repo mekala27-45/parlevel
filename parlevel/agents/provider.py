@@ -108,10 +108,9 @@ def _param_names(core_tool: Any, secure: bool) -> set[str]:
 
 
 def _identity_token(audience: str) -> str:
-    import google.auth.transport.requests
-    from google.oauth2 import id_token
+    from parlevel.infra.idtoken import identity_token
 
-    return str(id_token.fetch_id_token(google.auth.transport.requests.Request(), audience))
+    return identity_token(audience)
 
 
 class ReplayProvider:

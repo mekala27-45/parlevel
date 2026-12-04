@@ -39,31 +39,7 @@ def service_url(name: str) -> str:
     return out.stdout.strip()
 
 
-def identity_token(audience: str) -> str:
-    """An identity token for a Cloud Run URL.
-
-    In a workflow the credentials are federated, so gcloud asks IAM for a token as the deployer.
-    Elsewhere (Cloud Shell, a runtime) the default credentials can mint one directly.
-    """
-    gcloud = shutil.which("gcloud") or "gcloud"
-    attempts = [[gcloud, "auth", "print-identity-token", f"--audiences={audience}"]]
-    if os.environ.get("GCP_DEPLOYER_SA"):
-        attempts.insert(
-            0,
-            attempts[0]
-            + [f"--impersonate-service-account={os.environ['GCP_DEPLOYER_SA']}", "--include-email"],
-        )
-    errors = []
-    for cmd in attempts:
-        out = subprocess.run(cmd, capture_output=True, text=True, check=False)  # noqa: S603
-        if out.returncode == 0 and out.stdout.strip():
-            return out.stdout.strip().splitlines()[-1]
-        errors.append(out.stderr.strip()[-300:])
-    print("gcloud could not mint an identity token:", errors)
-    import google.auth.transport.requests
-    from google.oauth2 import id_token
-
-    return str(id_token.fetch_id_token(google.auth.transport.requests.Request(), audience))
+from parlevel.infra.idtoken import identity_token  # noqa: E402
 
 
 async def _call(url: str, toolset: str, tool: str, secure: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
