@@ -1,0 +1,3 @@
+task golden-build started 2026-12-04T21:56:53Z
+60 {'numeric_dev': 20, 'numeric_held_out': 10, 'policy_dev': 10, 'policy_held_out': 5, 'drafting_dev': 7, 'drafting_held_out': 3, 'refusal_dev': 3, 'refusal_held_out': 2}
+task golden-build finished 2026-12-04T21:57:13Z
