@@ -1,0 +1,19 @@
+{
+  "question": "How many cases of item 18006 are on hand, and how many weeks of cover is that?",
+  "planner": "pl-01",
+  "session_id": "1158797535263850496",
+  "calls": [],
+  "responses": [],
+  "messages": [],
+  "pause": null,
+  "seconds": 1.32,
+  "state": {
+    "verdict": null,
+    "final": null,
+    "injection_flags": null,
+    "drafts": null,
+    "decisions": null,
+    "usage": null
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}

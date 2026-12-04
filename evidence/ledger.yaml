@@ -80,9 +80,17 @@ entries:
     raw: evidence/runs/toolbox-check.json
   multi_agent:
     capability: Coordinator and four specialists written with the Agent Development Kit
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47438610727
+    resources:
+    - projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632
+    numbers:
+      seconds: 1.32
+      tool_calls: 0
+      verified: null
+      numbers_checked: null
+    raw: evidence/runs/runtime-question-1796423410.json
   verifier:
     capability: Verifier refuses an answer whose number no tool returned
     status: not_built
