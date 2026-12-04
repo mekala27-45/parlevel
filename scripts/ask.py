@@ -29,11 +29,17 @@ def runtime_resource() -> str:
     return env.strip().split("=", 1)[1]
 
 
+_CLIENT: list[Any] = []
+
+
 def remote_app() -> Any:
     import agentplatform
 
     cfg = settings()
-    client = agentplatform.Client(project=cfg.project_id, location=cfg.region)
+    # Keep the client alive for the whole process: its HTTP session closes when it is collected.
+    if not _CLIENT:
+        _CLIENT.append(agentplatform.Client(project=cfg.project_id, location=cfg.region))
+    client = _CLIENT[0]
     # The Agent Platform SDK 2.x names the collection runtimes (formerly agent_engines).
     collection = getattr(client, "runtimes", None) or client.agent_engines
     return collection.get(name=runtime_resource())
@@ -66,7 +72,7 @@ async def run(
     app = remote_app()
     state = {"planner_id": planner, "as_of": bq.as_of_date().isoformat(), "mode": mode}
     if session_id is None:
-        session = await app.async_create_session(user_id=planner, state=state)
+        session = app.create_session(user_id=planner, state=state)
         session_id = session["id"] if isinstance(session, dict) else session.id
     out: dict[str, Any] = {
         "question": question,
@@ -83,7 +89,7 @@ async def run(
     ):
         summarize(event if isinstance(event, dict) else json.loads(json.dumps(event, default=str)), out)
     out["seconds"] = round(time.monotonic() - started, 2)
-    final = await app.async_get_session(user_id=planner, session_id=session_id)
+    final = app.get_session(user_id=planner, session_id=session_id)
     state_now = final["state"] if isinstance(final, dict) else final.state
     out["state"] = {
         k: state_now.get(k) for k in ("verdict", "final", "injection_flags", "drafts", "decisions", "usage")
