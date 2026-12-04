@@ -63,9 +63,15 @@ entries:
     numbers: {}
   agent_runtime:
     capability: Agents deployed on Agent Runtime with sessions and tracing
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47429754095
+    resources:
+    - projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632
+    numbers:
+      deploy_seconds: 246
+      min_instances: 0
+    raw: evidence/runs/agent-runtime-deploy.json
   approval_flow:
     capability: Draft order waits for a person, resumes, and writes the approval log
     status: not_built
