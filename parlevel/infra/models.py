@@ -31,7 +31,7 @@ def main() -> None:
     )
     lite = sorted(n for n in names if "flash-lite" in n)
     probe: dict[str, Any] = {}
-    for candidate in [*reversed(flash[-3:]), "gemini-flash-latest"]:
+    for candidate in [*reversed(flash[-3:])]:
         try:
             response = client.models.generate_content(model=candidate, contents="Reply with the word ready.")
             probe = {

@@ -24,8 +24,8 @@ class Settings:
     spanner_instance: str = field(default_factory=lambda: _env("PARLEVEL_SPANNER_INSTANCE", "parlevel-trial"))
     spanner_database: str = field(default_factory=lambda: _env("PARLEVEL_SPANNER_DATABASE", "parlevel"))
     toolbox_url: str = field(default_factory=lambda: _env("PARLEVEL_TOOLBOX_URL", ""))
-    model_flash: str = field(default_factory=lambda: _env("PARLEVEL_MODEL_FLASH", "gemini-flash-latest"))
-    model_lite: str = field(default_factory=lambda: _env("PARLEVEL_MODEL_LITE", "gemini-flash-lite-latest"))
+    model_flash: str = field(default_factory=lambda: _env("PARLEVEL_MODEL_FLASH", "gemini-3.8-flash"))
+    model_lite: str = field(default_factory=lambda: _env("PARLEVEL_MODEL_LITE", "gemini-3.5-flash-lite"))
     embedding_endpoint: str = field(
         default_factory=lambda: _env("PARLEVEL_EMBEDDING_ENDPOINT", "gemini-embedding-001")
     )
