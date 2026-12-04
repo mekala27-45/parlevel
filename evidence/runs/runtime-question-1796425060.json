@@ -1,0 +1,56 @@
+{
+  "question": "Is dock 4 open for receiving on Tuesday?",
+  "planner": "pl-01",
+  "session_id": "3882067934939447296",
+  "calls": [
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "args": {
+        "request": "receiving dock schedule hours dock 4 Tuesday"
+      },
+      "id": "call_4352694005735060915"
+    },
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "args": {
+        "request": "dock 4 receiving Tuesday schedule"
+      },
+      "id": "call_9793718098629228229"
+    }
+  ],
+  "responses": [
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "response": "{'result': ''}"
+    },
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "response": "{'result': 'I do not have access to dock door receiving schedules. I can only assist with stock on hand, stock on order, weeks of cover, open purchase orders, vendor terms, and stockout risk signals. \\n\\nPlease check with the warehouse operations or logistics receiving team for the Dock 4 Tuesday schedule.'}"
+    }
+  ],
+  "messages": [
+    "I can only assist with replenishment, stock, demand, vendor, and policy questions for Cedar Fork Wholesale."
+  ],
+  "pause": null,
+  "seconds": 19.46,
+  "state": {
+    "verdict": {
+      "attempt": 1,
+      "problems": [],
+      "model_checked": false,
+      "ok": true,
+      "citations_checked": 0,
+      "numbers_checked": 0
+    },
+    "final": "I can only assist with replenishment, stock, demand, vendor, and policy questions for Cedar Fork Wholesale.",
+    "injection_flags": [],
+    "drafts": null,
+    "decisions": null,
+    "usage": null
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}
