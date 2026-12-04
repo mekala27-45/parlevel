@@ -19,7 +19,7 @@ def main(models: list[str]) -> None:
                 name="stock_position",
                 description="stock for an item",
                 parameters=types.Schema(
-                    type="OBJECT", properties={"item_number": types.Schema(type="STRING")}
+                    type=types.Type.OBJECT, properties={"item_number": types.Schema(type=types.Type.STRING)}
                 ),
             )
         ]

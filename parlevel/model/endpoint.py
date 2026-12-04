@@ -45,15 +45,35 @@ def endpoint(aiplatform: Any) -> Any:
     return aiplatform.Endpoint.create(display_name=ENDPOINT_NAME, labels={"app": "parlevel"})
 
 
+def mirror_image() -> str:
+    """Endpoints accept only Artifact Registry images, so copy the public python image into ours."""
+    import shutil
+    import subprocess
+
+    cfg = settings()
+    target = f"{cfg.region}-docker.pkg.dev/{cfg.project_id}/parlevel/python:3.12-slim"
+    docker = shutil.which("docker") or "docker"
+    gcloud = shutil.which("gcloud") or "gcloud"
+    for cmd in (
+        [gcloud, "auth", "configure-docker", f"{cfg.region}-docker.pkg.dev", "--quiet"],
+        [docker, "pull", train_job.IMAGE],
+        [docker, "tag", train_job.IMAGE, target],
+        [docker, "push", target],
+    ):
+        subprocess.run(cmd, check=True)  # noqa: S603
+    return target
+
+
 def deploy() -> None:
     aiplatform = _init()
     cfg = settings()
     directory = model_dir()
     bundle = train_job.upload_bundle()
+    image = mirror_image()
     model = aiplatform.Model.upload(
         display_name="parlevel-demand",
         artifact_uri=directory,
-        serving_container_image_uri=train_job.IMAGE,
+        serving_container_image_uri=image,
         serving_container_command=[
             "bash",
             "-c",
