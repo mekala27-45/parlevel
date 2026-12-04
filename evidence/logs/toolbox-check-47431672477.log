@@ -1,0 +1,26 @@
+task toolbox-check started 2026-12-04T21:45:53Z
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/toolbox_check.py", line 131, in <module>
+    main()
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/toolbox_check.py", line 107, in main
+    payload = asyncio.run(check(as_of))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/toolbox_check.py", line 74, in check
+    results = [await c for c in calls]
+               ^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/toolbox_check.py", line 52, in _call
+    bound = tools[tool]
+            ~~~~~^^^^^^
+KeyError: 'search_policy'
+sys:1: RuntimeWarning: coroutine '_call' was never awaited
