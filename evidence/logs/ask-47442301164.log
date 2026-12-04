@@ -1,0 +1,10 @@
+task ask started 2026-12-04T22:55:11Z
+call       coordinator -> stock_orders {"request": "Vendor terms and lead time for Vendor 002"}
+call       coordinator -> policy {"request": "lead time for Vendor 002"}
+
+The lead time for Vendor 002 is 10 days [vendor-terms#3].
+
+verdict: {'attempt': 1, 'numbers_checked': 2, 'problems': [], 'ok': True, 'citations_checked': 1, 'model_checked': True}
+seconds: 20.79  session: 5296198217933783040
+trace: https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204
+task ask finished 2026-12-04T22:55:37Z

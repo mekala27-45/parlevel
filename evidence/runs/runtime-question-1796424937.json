@@ -1,0 +1,56 @@
+{
+  "question": "What is the lead time in days for Vendor 002?",
+  "planner": "pl-01",
+  "session_id": "5296198217933783040",
+  "calls": [
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "args": {
+        "request": "Vendor terms and lead time for Vendor 002"
+      },
+      "id": "call_18378369570384178685"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "args": {
+        "request": "lead time for Vendor 002"
+      },
+      "id": "call_8830799969751342964"
+    }
+  ],
+  "responses": [
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "response": "{'result': 'I do not have access to any tool results or database records in this conversation to retrieve the vendor terms and lead time for Vendor 002. Please provide the data or enable the query tool so I can look up these details for you.'}"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "response": "{'result': 'According to the vendor terms policy, the lead time for Vendor 002 is 10 days [vendor-terms#3].'}"
+    }
+  ],
+  "messages": [
+    "The lead time for Vendor 002 is 10 days [vendor-terms#3]."
+  ],
+  "pause": null,
+  "seconds": 20.79,
+  "state": {
+    "verdict": {
+      "attempt": 1,
+      "numbers_checked": 2,
+      "problems": [],
+      "ok": true,
+      "citations_checked": 1,
+      "model_checked": true
+    },
+    "final": "The lead time for Vendor 002 is 10 days [vendor-terms#3].",
+    "injection_flags": [],
+    "drafts": null,
+    "decisions": null,
+    "usage": null
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}
