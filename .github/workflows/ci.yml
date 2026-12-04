@@ -1,0 +1,90 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: install
+        run: uv sync --extra ml --extra memory
+      - name: ruff
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: mypy
+        run: uv run mypy
+      - name: text rules
+        run: uv run python scripts/check_text.py
+      - name: security rules
+        run: uv run python scripts/check_security.py
+      - name: tests and regression gate
+        run: uv run pytest -q -m "not cloud and not emulator and not stream"
+      - name: licence check
+        run: >
+          uv run pip-licenses --partial-match
+          --fail-on="GNU General Public License;GPLv3;AGPL;Affero"
+          --ignore-packages parlevel
+
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      spanner:
+        image: gcr.io/cloud-spanner-emulator/emulator:1.5.59
+        ports:
+          - 9010:9010
+          - 9020:9020
+    env:
+      SPANNER_EMULATOR_HOST: localhost:9010
+      PARLEVEL_PROJECT: parlevel-test
+      PARLEVEL_SPANNER_INSTANCE: test-instance
+      PARLEVEL_SPANNER_DATABASE: parlevel
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync
+      - name: toolbox binary
+        run: |
+          version=$(grep -E '^TOOLBOX_VERSION=' infra/versions.env | cut -d= -f2)
+          curl -sSfL -o toolbox "https://storage.googleapis.com/mcp-toolbox-for-databases/v${version}/linux/amd64/toolbox"
+          chmod +x toolbox && sudo mv toolbox /usr/local/bin/toolbox
+          toolbox --version
+      - name: spanner and toolbox tests
+        run: uv run pytest -q -m emulator
+
+  stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --extra stream
+      - name: beam tests on the direct runner
+        run: uv run pytest -q -m stream
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

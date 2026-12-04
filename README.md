@@ -1,0 +1,75 @@
+A personal project. Built in December 2026 on my own Google Cloud project, with public data. No employer data, code or name is used here.
+
+# Parlevel
+
+Parlevel is a replenishment planning assistant for Cedar Fork Wholesale, a fictional beverage
+distributor. A planner asks what will run short and why. The answer comes back with cited
+numbers and cited policy. Draft purchase orders wait for a human yes.
+
+I built it to get hands on depth with agents on Google Cloud: the Agent Development Kit,
+Agent Runtime, MCP Toolbox for Databases, BigQuery, Spanner, AlloyDB, Dataflow and the
+model tooling around them.
+
+## What runs where
+
+| Part | Where |
+|---|---|
+| Agents | a coordinator and four specialists, Agent Development Kit 2, deployed on Agent Runtime (formerly Vertex AI Agent Engine) |
+| Tools | MCP Toolbox for Databases on Cloud Run, fixed bounded statements only |
+| Analytics | BigQuery: curated order history, features, vector search |
+| Operations | Spanner: stock positions, purchase orders, risk signals, approval log |
+| Memory | AlloyDB: past decisions behind a ScaNN index |
+| Model | weekly demand model, gated pipeline, online endpoint |
+| Streaming | Pub/Sub to Dataflow with state, timers and RunInference |
+
+## Data
+
+- Order history: the public table `bigquery-public-data.iowa_liquor_sales.sales`, real invoice
+  lines from Iowa liquor stores. Vendors and stores in it are real businesses, so every vendor
+  gets a neutral code (Vendor 014) and stores are named by number and city.
+- Simulated and labeled as simulated: warehouse stock on hand, vendor lead times, minimum order
+  quantities and case packs, from a fixed seed.
+- Synthetic and labeled as synthetic: the policy documents and the planner notes.
+- Cedar Fork Wholesale and its planners are fictional.
+
+## Evidence
+
+Every capability below either ran on Google Cloud and left a raw output file, or says local
+only or not built. This table is generated from evidence/ledger.yaml.
+
+<!-- ledger:start -->
+| Capability | Status | Date | Key numbers | Evidence |
+|---|---|---|---|---|
+| Workflows sign in to Google Cloud with no key; budget alerts exist | not built | - | - | - |
+| Curated BigQuery tables with quality counts and a quarantine table | not built | - | - | - |
+| Every named query runs under a byte limit; dry run check in CI | not built | - | - | - |
+| Spanner operations schema with an idempotent draft insert | not built | - | - | - |
+| BigQuery vector search over policy and catalog with citations and recall | not built | - | - | - |
+| MCP Toolbox on Cloud Run with bounded tools and tool sets per agent | not built | - | - | - |
+| Coordinator and four specialists written with the Agent Development Kit | not built | - | - | - |
+| Verifier refuses an answer whose number no tool returned | not built | - | - | - |
+| Agents deployed on Agent Runtime with sessions and tracing | not built | - | - | - |
+| Draft order waits for a person, resumes, and writes the approval log | not built | - | - | - |
+| A planted instruction in a document is ignored and flagged | not built | - | - | - |
+| Golden question set scored against reference query truths | not built | - | - | - |
+| Weekly demand features that cannot see the target week; baselines | not built | - | - | - |
+| Managed training job and tuning job with an evaluation report | not built | - | - | - |
+| Pipeline with a promotion gate, model registry and online endpoint | not built | - | - | - |
+| Training and serving preprocessing parity test against the endpoint | not built | - | - | - |
+| Dataflow stream with state, timers and RunInference; counts reconcile | not built | - | - | - |
+| AlloyDB decision memory with a tuned ScaNN index and a cache | not built | - | - | - |
+| Three model comparison from Model Garden on the golden questions | not built | - | - | - |
+| Single agent against multi agent on the same questions | not built | - | - | - |
+| Cost report from the real bill | not built | - | - | - |
+<!-- ledger:end -->
+
+## How AI tools were used
+
+I wrote this project with an AI coding assistant (Claude). Commits written in an AI session
+carry a co-author line. Every claim here is backed by a test or an evidence file from a real
+run, and the rules the assistant had to follow are in AGENTS.md. I reviewed the code, ran the
+system myself from the runbook, and did the practice exercises in practice/ by hand.
+
+## Run it
+
+See engagement/08-runbook.md.

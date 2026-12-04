@@ -1,0 +1,109 @@
+[project]
+name = "parlevel"
+version = "0.1.0"
+description = "A replenishment planning assistant on Google Cloud. A personal learning project with public data."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+authors = [{ name = "Ajay Mekala", email = "mekalaajayk@gmail.com" }]
+dependencies = [
+    "google-adk[toolbox]==2.16.0",
+    "google-genai>=2.34,<4",
+    "google-cloud-bigquery>=3.47,<4",
+    "google-cloud-spanner>=3.72,<4",
+    "pydantic>=2.12,<3",
+    "pyyaml>=6.0.2,<7",
+]
+
+[project.optional-dependencies]
+deploy = [
+    "google-cloud-agentplatform[agent-engines]>=2.11,<3",
+]
+ml = [
+    "numpy>=2.1",
+    "pandas>=2.2.3",
+    "scikit-learn>=1.9,<2",
+    "lightgbm>=4.7,<5",
+    "joblib>=1.4",
+    "kfp>=2.18,<3",
+    "google-cloud-aiplatform>=2.11,<3",
+    "db-dtypes>=1.3",
+]
+stream = [
+    "apache-beam[gcp]>=2.78,<3",
+]
+memory = [
+    "google-cloud-alloydb-connector[pg8000]>=1.15,<2",
+    "sqlalchemy>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17",
+    "mypy>=2.4",
+    "pytest>=9.2",
+    "hypothesis>=6.170",
+    "types-PyYAML>=6.0",
+    "pip-licenses>=5.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["parlevel"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "S"]
+ignore = ["S101", "S608"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B"]
+"practice/**" = ["S"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+files = ["parlevel", "scripts"]
+exclude = ["parlevel/stream/pipeline\\.py", "parlevel/model/pipeline\\.py"]
+
+[[tool.mypy.overrides]]
+module = [
+    "google.*",
+    "toolbox_adk.*",
+    "toolbox_core.*",
+    "vertexai.*",
+    "apache_beam.*",
+    "kfp.*",
+    "lightgbm.*",
+    "sklearn.*",
+    "joblib.*",
+    "pandas.*",
+    "pg8000.*",
+    "sqlalchemy.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "emulator: needs the Spanner emulator running on localhost:9010",
+    "cloud: needs a live Google Cloud project, run only from workflows",
+    "stream: needs apache-beam installed",
+    "ml: needs the ml extra installed",
+]
+addopts = "-m 'not cloud'"
+
+[tool.uv]
+# Beam pins google-cloud-aiplatform below 2.0, the ml and deploy extras need 2.x.
+# The stream extra lives in its own environment, as it does on the Dataflow workers.
+conflicts = [
+    [{ extra = "stream" }, { extra = "ml" }],
+    [{ extra = "stream" }, { extra = "deploy" }],
+]

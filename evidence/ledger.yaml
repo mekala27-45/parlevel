@@ -1,0 +1,66 @@
+# Evidence ledger. One entry per capability. Written by workflows from real runs.
+# status: ran_on_gcp, local_only or not_built. A built entry points at its raw file.
+entries:
+  keyless_bootstrap:
+    capability: Workflows sign in to Google Cloud with no key; budget alerts exist
+    status: not_built
+  bq_curation:
+    capability: Curated BigQuery tables with quality counts and a quarantine table
+    status: not_built
+  bq_cost_guard:
+    capability: Every named query runs under a byte limit; dry run check in CI
+    status: not_built
+  spanner_ops:
+    capability: Spanner operations schema with an idempotent draft insert
+    status: not_built
+  vector_search_bq:
+    capability: BigQuery vector search over policy and catalog with citations and recall
+    status: not_built
+  toolbox_cloud_run:
+    capability: MCP Toolbox on Cloud Run with bounded tools and tool sets per agent
+    status: not_built
+  multi_agent:
+    capability: Coordinator and four specialists written with the Agent Development Kit
+    status: not_built
+  verifier:
+    capability: Verifier refuses an answer whose number no tool returned
+    status: not_built
+  agent_runtime:
+    capability: Agents deployed on Agent Runtime with sessions and tracing
+    status: not_built
+  approval_flow:
+    capability: Draft order waits for a person, resumes, and writes the approval log
+    status: not_built
+  injection_test:
+    capability: A planted instruction in a document is ignored and flagged
+    status: not_built
+  golden_eval:
+    capability: Golden question set scored against reference query truths
+    status: not_built
+  features_no_leak:
+    capability: Weekly demand features that cannot see the target week; baselines
+    status: not_built
+  managed_training:
+    capability: Managed training job and tuning job with an evaluation report
+    status: not_built
+  pipeline_gate:
+    capability: Pipeline with a promotion gate, model registry and online endpoint
+    status: not_built
+  parity_test:
+    capability: Training and serving preprocessing parity test against the endpoint
+    status: not_built
+  stream_proof:
+    capability: Dataflow stream with state, timers and RunInference; counts reconcile
+    status: not_built
+  alloydb_memory:
+    capability: AlloyDB decision memory with a tuned ScaNN index and a cache
+    status: not_built
+  model_comparison:
+    capability: Three model comparison from Model Garden on the golden questions
+    status: not_built
+  single_vs_multi:
+    capability: Single agent against multi agent on the same questions
+    status: not_built
+  cost_report:
+    capability: Cost report from the real bill
+    status: not_built
