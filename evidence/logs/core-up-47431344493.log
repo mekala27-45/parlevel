@@ -1,0 +1,38 @@
+task core-up started 2026-12-04T21:43:41Z
+
+== bigquery datasets
+
+== spanner free trial instance
+Updated IAM policy for database [parlevel].
+Updated IAM policy for database [parlevel].
+Updated IAM policy for database [parlevel].
+Updated IAM policy for database [parlevel].
+
+== toolbox services
+Updated IAM policy for secret [toolbox-read-tools].
+Deploying container to Cloud Run service [toolbox-read] in project [parlevel-am-1204] region [us-central1]
+Deploying...
+Setting IAM Policy...........done
+Creating Revision.......................................................................................done
+Routing traffic.....done
+Done.
+Service [toolbox-read] revision [toolbox-read-00002-kcz] has been deployed and is serving 100 percent of traffic.
+Service URL: https://toolbox-read-264863945418.us-central1.run.app
+Proxy locally with: gcloud run services proxy toolbox-read --region us-central1 --project parlevel-am-1204
+Updated IAM policy for service [toolbox-read].
+Updated IAM policy for service [toolbox-read].
+https://toolbox-read-vef7kvru7a-uc.a.run.app
+Updated IAM policy for secret [toolbox-write-tools].
+Deploying container to Cloud Run service [toolbox-write] in project [parlevel-am-1204] region [us-central1]
+Deploying...
+Setting IAM Policy...........done
+Creating Revision...................................................................................done
+Routing traffic.....done
+Done.
+Service [toolbox-write] revision [toolbox-write-00002-mqj] has been deployed and is serving 100 percent of traffic.
+Service URL: https://toolbox-write-264863945418.us-central1.run.app
+Proxy locally with: gcloud run services proxy toolbox-write --region us-central1 --project parlevel-am-1204
+Updated IAM policy for service [toolbox-write].
+Updated IAM policy for service [toolbox-write].
+https://toolbox-write-vef7kvru7a-uc.a.run.app
+task core-up finished 2026-12-04T21:44:26Z
