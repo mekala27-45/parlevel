@@ -56,8 +56,8 @@ gcloud services enable \
   logging.googleapis.com monitoring.googleapis.com
 
 log "budget"
-budget_count="$(gcloud billing budgets list --billing-account="${BILLING_ACCOUNT}" \
-  --format='value(name)' --filter="budgetFilter.projects:projects/${PROJECT_NUMBER}" | wc -l)"
+budget_count="$(gcloud billing budgets list --billing-account="${BILLING_ACCOUNT}" --format=json \
+  | grep -c "projects/${PROJECT_NUMBER}\"" || true)"
 if [ "${budget_count}" -eq 0 ]; then
   gcloud billing budgets create \
     --billing-account="${BILLING_ACCOUNT}" \
@@ -73,10 +73,19 @@ gcloud billing budgets list --billing-account="${BILLING_ACCOUNT}" \
 
 log "service accounts"
 create_sa() {
-  local name="$1" title="$2"
-  if ! gcloud iam service-accounts describe "${name}@${PROJECT_ID}.iam.gserviceaccount.com" >/dev/null 2>&1; then
-    gcloud iam service-accounts create "${name}" --display-name="${title}"
-  fi
+  local name="$1" title="$2" attempt
+  # New projects allow only a few service account creations per minute.
+  for attempt in 1 2 3 4 5 6; do
+    if gcloud iam service-accounts describe "${name}@${PROJECT_ID}.iam.gserviceaccount.com" >/dev/null 2>&1; then
+      return 0
+    fi
+    if gcloud iam service-accounts create "${name}" --display-name="${title}"; then
+      return 0
+    fi
+    echo "  waiting 30 seconds for the service account quota (attempt ${attempt})"
+    sleep 30
+  done
+  return 1
 }
 create_sa parlevel-deployer "GitHub Actions deployer"
 create_sa parlevel-toolbox-read "Toolbox read service (Spanner reads)"
