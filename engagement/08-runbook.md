@@ -1,0 +1,49 @@
+# 08 Runbook
+
+Every command runs from the Actions tab (ops workflow, task name) or from Cloud Shell in a clone.
+Workflows sign in with workload identity federation; Cloud Shell signs in as the owner.
+
+## Clocks
+
+| What | Started | Ends |
+|---|---|---|
+| Free trial credit (300 dollars) | 2026-12-04 | 2027-03-05, or when spent |
+| Spanner free trial instance parlevel-trial | 2026-12-04 | about 90 days later; set to be removed after the grace period, never upgraded |
+| Budget alert | 2026-12-04 | 30 dollars, alerts at 25, 50 and 100 percent |
+
+## Bring up
+
+1. ops task core-up: datasets, Spanner, both Toolbox services. Idempotent.
+2. ops task toolbox-check: calls every tool once; fails if a tool is missing.
+3. ops task deploy-runtime: deploys or updates the agents on Agent Runtime.
+4. ops task train, then deploy-endpoint, then parity, only for a model demo. The endpoint bills
+   about 0.11 dollars an hour while deployed.
+
+## Demo
+
+1. ops task ask with a question as the argument. The log shows each agent and tool call, the
+   verdict and the trace link.
+2. ops task approval-demo with "APPROVED reason" or "REJECTED reason": runs the morning review,
+   pauses for the decision, resumes, and reads the approval log back from Spanner.
+3. ops task injection-live: asks about dock 4; the answer says the planted text was ignored.
+4. From Cloud Shell, the kit's development interface:
+   `uv run adk web parlevel/agents` with PARLEVEL_TOOLBOX_READ_URL and PARLEVEL_TOOLBOX_WRITE_URL set.
+
+## Tear down
+
+- ops task down after every session. It undeploys endpoint models, drains Dataflow jobs and prints
+  what still bills. The sentinel workflow checks every morning and opens an issue if anything does.
+- ops task nuke removes everything, trials included. Deleting the project stops every charge.
+
+## Failure drills
+
+Endpoint deploy fails. Check in this order: the artifact path holds model.joblib; the serving
+identity can read the bucket (storage.objectAdmin on the bucket for parlevel-pipeline); the
+container answers the health route; the traffic split points at the new model; timeouts and
+network; quotas for the machine type in us-central1.
+
+A tool disappears from Toolbox. Run toolbox-logs and look at the "Initialized N tools" line. A read
+only BigQuery source drops bigquery-sql tools that lack readOnlyHint: true.
+
+Agent Runtime answers nothing. Run runtime-logs. The last line of the traceback names the cause.
+On 2026-12-05 it was a model that needs a paid billing account.
