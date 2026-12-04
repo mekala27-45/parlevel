@@ -49,6 +49,8 @@ async def _call(url: str, toolset: str, tool: str, secure: dict[str, Any], **kwa
     started = time.monotonic()
     async with ToolboxClient(url, client_headers={"Authorization": f"Bearer {token}"}) as client:
         tools = {t._name: t for t in await client.load_toolset(toolset)}
+        if tool not in tools:
+            raise KeyError(f"{tool} not in toolset {toolset}: it holds {sorted(tools)}")
         bound = tools[tool]
         for key, value in secure.items():
             bound = bound.bind_secure_param(key, value)
@@ -71,7 +73,12 @@ async def check(as_of: str) -> dict[str, Any]:
         _call(read, "demand_analyst", "top_movers", pa, category="BOURBON", weeks=8),
         _call(read, "demand_analyst", "search_catalog", {}, query_text="1.75 liter vodka"),
     ]
-    results = [await c for c in calls]
+    results = []
+    for c in calls:
+        try:
+            results.append(await c)
+        except Exception as exc:  # noqa: BLE001  keep going, record the failure
+            results.append({"tool": "?", "args": {}, "result": f"failed: {str(exc)[:400]}"})
     first_item = json.loads(results[0]["result"] or "null")
     item = (first_item[0] if isinstance(first_item, list) else first_item or {}).get("ItemNumber")
     if item:
