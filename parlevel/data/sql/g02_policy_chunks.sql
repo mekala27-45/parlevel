@@ -2,8 +2,8 @@
 -- purpose: policy chunks with embeddings, built from the loaded policy_docs table
 -- inputs: none
 -- partition_filter: none, small table
--- expected_bytes: 1000000
--- max_bytes: 10485760
+-- expected_bytes: 20971520
+-- max_bytes: 104857600
 -- dry_run: skip
 -- dry_run_reason: creates a table
 CREATE OR REPLACE TABLE `{dataset}.policy_chunks`
