@@ -1,6 +1,6 @@
 {
   "resource": "projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632",
-  "deploy_seconds": 246,
+  "deploy_seconds": 157,
   "config": {
     "min_instances": 0,
     "max_instances": 1,
@@ -11,6 +11,8 @@
   "env_keys": [
     "ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS",
     "GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY",
+    "GOOGLE_CLOUD_LOCATION",
+    "GOOGLE_GENAI_USE_VERTEXAI",
     "PARLEVEL_AS_OF",
     "PARLEVEL_MODEL_FLASH",
     "PARLEVEL_MODEL_LITE",
@@ -21,5 +23,5 @@
     "PARLEVEL_TOOLBOX_READ_URL",
     "PARLEVEL_TOOLBOX_WRITE_URL"
   ],
-  "stdout_tail": "Agent Runtime deployment uses relative paths; temporarily switching working directory to: /tmp/tmpz5eolncv\nCopying agent source code...\nCopying agent source code complete.\nResolving files and dependencies...\nReading agent platform config from /tmp/tmpz5eolncv/agent_engine_config.json\nReading environment variables from /tmp/tmpz5eolncv/parlevel_agent/.env\nIgnoring GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY in .env as `--otel_to_cloud` was explicitly passed and takes precedence\nInitializing Agent Platform client...\nAgent Platform client initialized with project and region.\nDeploying to Agent Platform...\nCreated a new instance: projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632\nCreating Dockerfile...\nDockerfile created at /tmp/tmpz5eolncv/parlevel_agent_tmp20261204_213358/Dockerfile.\nDeployed to Agent Platform: projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632\n\n\ud83c\udf89 View your deployed agent here:\nhttps://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/183468083623493632/playground?project=264863945418\n\nTo make this agent available in Gemini Enterprise, register it by following:\nhttps://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent\n\nCleaning up the temp folder: /tmp/tmpz5eolncv/parlevel_agent_tmp20261204_213358\n"
+  "stdout_tail": "Agent Runtime deployment uses relative paths; temporarily switching working directory to: /tmp/tmpzkk3f62b\nCopying agent source code...\nCopying agent source code complete.\nResolving files and dependencies...\nReading agent platform config from /tmp/tmpzkk3f62b/agent_engine_config.json\nReading environment variables from /tmp/tmpzkk3f62b/parlevel_agent/.env\nIgnoring GOOGLE_CLOUD_LOCATION in .env as `--region` was explicitly passed and takes precedence\nIgnoring GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY in .env as `--otel_to_cloud` was explicitly passed and takes precedence\nInitializing Agent Platform client...\nAgent Platform client initialized with project and region.\nDeploying to Agent Platform...\nUpdating existing instance with display name \"parlevel\": projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632\nCreating Dockerfile...\nDockerfile created at /tmp/tmpzkk3f62b/parlevel_agent_tmp20261204_224253/Dockerfile.\nDeployed to Agent Platform: projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632\n\n\ud83c\udf89 View your deployed agent here:\nhttps://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/183468083623493632/playground?project=264863945418\n\nTo make this agent available in Gemini Enterprise, register it by following:\nhttps://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent\n\nCleaning up the temp folder: /tmp/tmpzkk3f62b/parlevel_agent_tmp20261204_224253\n"
 }
