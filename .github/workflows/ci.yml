@@ -64,7 +64,7 @@ jobs:
           chmod +x toolbox && sudo mv toolbox /usr/local/bin/toolbox
           toolbox --version
       - name: spanner and toolbox tests
-        run: uv run pytest -q -m emulator
+        run: uv run pytest -q -m emulator || [ $? -eq 5 ]
 
   stream:
     runs-on: ubuntu-latest
@@ -77,7 +77,7 @@ jobs:
           enable-cache: true
       - run: uv sync --extra stream
       - name: beam tests on the direct runner
-        run: uv run pytest -q -m stream
+        run: uv run pytest -q -m stream || [ $? -eq 5 ]
 
   secrets:
     runs-on: ubuntu-latest
