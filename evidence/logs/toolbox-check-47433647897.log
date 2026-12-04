@@ -1,0 +1,8 @@
+task toolbox-check started 2026-12-04T21:58:33Z
+risk_signals: 287 ms [{"ItemNumber":"21480","ItemName":"BENCHMARK OLD NO 8","VendorCode":"Vendor 002","Score":1,"Reason":"cover 0.0 weeks against 2.43 weeks of lead time plus safety
+search_policy: 2634 ms [{"chunk_id":"handbook#3","title":"Replenishment Policy Handbook","section":"3. Safety stock by velocity band","version":1.3,"effective_date":"2026-09-01","text
+top_movers: 1179 ms [{"item_number":"18006","item_name":"BUFFALO TRACE BOURBON","vendor_code":"Vendor 002","recent_cases":2134.3,"prior_cases":880,"change_pct":142.5},{"item_number
+search_catalog: 2482 ms [{"item_number":"37338","item_name":"UV VODKA PET","category":"AMERICAN VODKAS","vendor_code":"Vendor 015","distance":0.2409},{"item_number":"38075","item_name"
+stock_position: - ms rejected: provided parameters were invalid: unable to parse value for "item_number": 1 OR 1=1 is not an allowed value
+unauthenticated call status: 403
+task toolbox-check finished 2026-12-04T21:58:47Z
