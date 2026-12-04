@@ -185,10 +185,28 @@ def main() -> None:
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--tune", action="store_true")
+    parser.add_argument("--record-existing", default="", help="custom job name whose evidence push failed")
     args = parser.parse_args()
     cfg = settings()
     aiplatform.init(project=cfg.project_id, location=cfg.region, staging_bucket=f"{bucket()}/staging")
     grant_bucket("parlevel-pipeline")
+    if args.record_existing:
+        from google.cloud import storage
+
+        blobs = storage.Client().list_blobs(bucket().removeprefix("gs://"), prefix="models/demand-")
+        newest = max((b.name for b in blobs if b.name.endswith("/metrics.json")), default="")
+        model_dir = f"{bucket()}/{newest.rsplit('/', 1)[0]}"
+        record_training(
+            {
+                "job": args.record_existing,
+                "state": "JobState.JOB_STATE_SUCCEEDED",
+                "minutes": None,
+                "model_dir": model_dir,
+                "metrics": read_json(f"{model_dir}/metrics.json"),
+                "note": "recorded from the job outputs after the first evidence push was refused",
+            }
+        )
+        return
     if not args.tune:
         build_features()
     bundle_uri = upload_bundle()
@@ -205,7 +223,10 @@ def main() -> None:
             workflow_run=os.environ.get("PARLEVEL_WORKFLOW_RUN"),
         )
         return
-    out = train(bundle_uri)
+    record_training(train(bundle_uri))
+
+
+def record_training(out: dict[str, Any]) -> None:
     m = out["metrics"]
     print(json.dumps(m, indent=2, default=str))
     (ROOT / "infra" / "model.env").write_text(f"PARLEVEL_MODEL_DIR={out['model_dir']}\n", "utf-8")

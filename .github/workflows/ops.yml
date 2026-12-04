@@ -75,7 +75,12 @@ jobs:
           git config user.name "parlevel-ops"
           git config user.email "ops@users.noreply.github.com"
           branch="ops/${{ steps.pick.outputs.task }}-${{ github.run_id }}"
-          git checkout -b "$branch"
+          # Base the branch on the newest main, so it differs from main only by evidence. A branch
+          # based on an older commit carries an older workflow file, and GitHub refuses that push.
+          git stash push --include-untracked -- evidence README.md site infra parlevel/evals/golden.yaml || true
+          git fetch -q origin main
+          git checkout -b "$branch" origin/main
+          git stash pop || true
           for path in evidence README.md site infra/runtime.env infra/model.env infra/endpoint.env parlevel/evals/golden.yaml; do
             if [ -e "$path" ]; then git add -A "$path"; fi
           done

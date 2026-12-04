@@ -27,8 +27,10 @@ def make_root() -> Any:
         read_url=os.environ.get("PARLEVEL_TOOLBOX_READ_URL", ""),
         write_url=os.environ.get("PARLEVEL_TOOLBOX_WRITE_URL", ""),
     )
-    models = build.Models(coordinator=cfg.model_flash, specialist=cfg.model_lite, drafter=cfg.model_flash)
-    judge = verifier.gemini_judge(cfg.model_lite, cfg.project_id)
+    # Flash-Lite answered 403 for this project on 2026-12-05 even after the billing upgrade
+    # (engagement/02-decisions/008), so every role runs on Flash for now.
+    models = build.Models(coordinator=cfg.model_flash, specialist=cfg.model_flash, drafter=cfg.model_flash)
+    judge = verifier.gemini_judge(cfg.model_flash, cfg.project_id)
     return build.build_root(provider, models, decide=_decide, judge=judge)
 
 
