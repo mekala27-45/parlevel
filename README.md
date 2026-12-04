@@ -61,6 +61,7 @@ only or not built. This table is generated from evidence/ledger.yaml.
 | Three model comparison from Model Garden on the golden questions | not built | - | - | - |
 | Single agent against multi agent on the same questions | not built | - | - | - |
 | Cost report from the real bill | not built | - | - | - |
+| tuning_job | ran on Google Cloud | 2026-12-04 | trials 8, best_val_wape 0.2915 | [tuning-job.json](evidence/runs/tuning-job.json) |
 <!-- ledger:end -->
 
 ## How AI tools were used

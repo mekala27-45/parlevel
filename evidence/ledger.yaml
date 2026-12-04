@@ -195,3 +195,14 @@ entries:
     status: not_built
     resources: []
     numbers: {}
+  tuning_job:
+    capability: tuning_job
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47441199271
+    resources:
+    - projects/264863945418/locations/us-central1/hyperparameterTuningJobs/7357311490950430720
+    numbers:
+      trials: 8
+      best_val_wape: 0.2915
+    raw: evidence/runs/tuning-job.json
