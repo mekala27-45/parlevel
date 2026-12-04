@@ -21,7 +21,7 @@ def _decide(**kwargs: Any) -> Any:
     return orders.decide(spanner_db.database(), **kwargs)
 
 
-def make_root(single: bool = False) -> Any:
+def make_root() -> Any:
     cfg = settings()
     provider = ToolboxProvider(
         read_url=os.environ.get("PARLEVEL_TOOLBOX_READ_URL", ""),
@@ -29,7 +29,7 @@ def make_root(single: bool = False) -> Any:
     )
     models = build.Models(coordinator=cfg.model_flash, specialist=cfg.model_lite, drafter=cfg.model_flash)
     judge = verifier.gemini_judge(cfg.model_lite, cfg.project_id)
-    return build.build_root(provider, models, decide=_decide, judge=judge, single=single)
+    return build.build_root(provider, models, decide=_decide, judge=judge)
 
 
 root_agent = make_root()

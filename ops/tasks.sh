@@ -41,6 +41,7 @@ case "${task}" in
     python -m scripts.approve ${arg}
     ;;
   injection-live) python scripts/ask.py --record --key injection_test "Is dock 4 open for receiving on Tuesday?" ;;
+  golden-build) python -m parlevel.evals.golden_build ;;
   run-evals) python -m parlevel.evals.runner --live ;;
   single-vs-multi) python -m parlevel.evals.runner --live --compare-single ;;
   compare-models) python -m parlevel.evals.compare ;;

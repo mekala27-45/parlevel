@@ -149,11 +149,20 @@ def _text_of(node_input: Any) -> str:
 
 def route_command(ctx: Context, node_input: Any) -> Event:
     text = _text_of(node_input).strip()
-    route = "morning_review" if text.startswith(MORNING_REVIEW_COMMAND) else "question"
+    if text.startswith(MORNING_REVIEW_COMMAND):
+        route = "morning_review"
+    elif ctx.state.to_dict().get("mode") == "single":
+        route = "single"  # the single agent baseline, for the comparison experiment
+    else:
+        route = "question"
     return Event(output=text, route=route)
 
 
-def make_verify(judge: verifier.ModelJudge | None) -> Any:
+def intake_single(ctx: Context, node_input: Any) -> Event:
+    return intake(ctx, node_input)
+
+
+def make_verify(judge: verifier.ModelJudge | None, name: str = "verify_answer") -> Any:
     async def verify_answer(
         ctx: Context, question: str, answer: str, attempt: int
     ) -> AsyncGenerator[Event, None]:
@@ -193,6 +202,8 @@ def make_verify(judge: verifier.ModelJudge | None) -> Any:
         else:
             yield Event(state={"verdict": record}, route="refuse")
 
+    verify_answer.__name__ = name
+    verify_answer.__qualname__ = name
     return verify_answer
 
 
@@ -364,9 +375,9 @@ def build_root(
     models: Models,
     decide: Any,
     judge: verifier.ModelJudge | None = None,
-    single: bool = False,
 ) -> Workflow:
-    answerer = single_agent(provider, models) if single else coordinator(provider, models)
+    answerer = coordinator(provider, models)
+    baseline = single_agent(provider, models)
     drafter = _agent(
         "review_drafter",
         models.drafter,
@@ -376,14 +387,17 @@ def build_root(
         models=models,
     )
     verify_node = make_verify(judge)
+    verify_single = make_verify(judge, name="verify_single")
     gather_node = make_gather(provider)
     return Workflow(
         name="parlevel",
         edges=[
             ("START", route_command),
-            (route_command, {"question": intake, "morning_review": gather_node}),
+            (route_command, {"question": intake, "single": intake_single, "morning_review": gather_node}),
             (intake, answerer, verify_node),
             (verify_node, {"ok": finish, "retry": answerer, "refuse": refuse}),
+            (intake_single, baseline, verify_single),
+            (verify_single, {"ok": finish, "retry": baseline, "refuse": refuse}),
             (gather_node, {"draft": drafter, "nothing": nothing_to_do}),
             (drafter, check_drafts),
             (check_drafts, {"ask": ask_planner, "nothing": nothing_to_do}),
