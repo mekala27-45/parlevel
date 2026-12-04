@@ -38,9 +38,19 @@ entries:
     numbers: {}
   spanner_ops:
     capability: Spanner operations schema with an idempotent draft insert
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47429376490
+    resources:
+    - projects/parlevel-am-1204/instances/parlevel-trial/databases/parlevel
+    numbers:
+      planners: 3
+      vendors: 103
+      items: 2000
+      risk_signals: 2000
+      at_risk_over_0_5: 408
+      item_planners_in_bigquery: 15629
+    raw: evidence/runs/spanner-seed.json
   vector_search_bq:
     capability: BigQuery vector search over policy and catalog with citations and recall
     status: not_built

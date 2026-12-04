@@ -1,0 +1,64 @@
+{
+  "counts": {
+    "planners": 3,
+    "vendors": 103,
+    "items": 2000,
+    "risk_signals": 2000,
+    "at_risk_over_0_5": 408,
+    "item_planners_in_bigquery": 15629
+  },
+  "seed": 20261204,
+  "sample_items": [
+    {
+      "item_number": "65013",
+      "item_name": "FIREBALL CINNAMON WHISKEY MINI SLEEVE",
+      "category": "WHISKEY LIQUEUR",
+      "vendor_code": "Vendor 002",
+      "pack": 12,
+      "unit_cost": 4.5,
+      "cases_52w": 74455.4,
+      "avg_weekly_cases": 1362.76
+    },
+    {
+      "item_number": "38178",
+      "item_name": "TITOS HANDMADE VODKA",
+      "category": "AMERICAN VODKAS",
+      "vendor_code": "Vendor 009",
+      "pack": 6,
+      "unit_cost": 19.0,
+      "cases_52w": 65730.7,
+      "avg_weekly_cases": 611.08
+    },
+    {
+      "item_number": "11788",
+      "item_name": "BLACK VELVET",
+      "category": "CANADIAN WHISKIES",
+      "vendor_code": "Vendor 011",
+      "pack": 6,
+      "unit_cost": 11.5,
+      "cases_52w": 65561.3,
+      "avg_weekly_cases": 822.19
+    },
+    {
+      "item_number": "64870",
+      "item_name": "FIREBALL CINNAMON WHISKEY",
+      "category": "WHISKEY LIQUEUR",
+      "vendor_code": "Vendor 002",
+      "pack": 48,
+      "unit_cost": 1.0,
+      "cases_52w": 49314.5,
+      "avg_weekly_cases": 916.42
+    },
+    {
+      "item_number": "1799",
+      "item_name": "CAPTAIN MORGAN ORIGINAL SPICED BARREL PET",
+      "category": "SPICED RUM",
+      "vendor_code": "Vendor 001",
+      "pack": 6,
+      "unit_cost": 18.49,
+      "cases_52w": 41318.3,
+      "avg_weekly_cases": 1146.42
+    }
+  ],
+  "note": "stock, lead times, minimum orders and case pack multiples are simulated"
+}
