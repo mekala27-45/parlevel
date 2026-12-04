@@ -47,3 +47,15 @@ def test_record_writes_raw_file_and_points_ledger_at_it(
     assert entry.raw == "evidence/runs/demo.json"
     assert (tmp_path / "runs" / "demo.json").is_file()
     assert evidence.load(ledger_path).entries["demo"].numbers == {"rows": 3}
+
+
+def test_results_page_matches_the_ledger() -> None:
+    from scripts import build_site
+
+    page = evidence.ROOT / "site" / "index.html"
+    before = page.read_text(encoding="utf-8")
+    build_site.main()
+    assert page.read_text(encoding="utf-8") == before, (
+        "site is stale: run uv run python scripts/build_site.py"
+    )
+    assert before.count(build_site.FIRST_LINE) == 1
