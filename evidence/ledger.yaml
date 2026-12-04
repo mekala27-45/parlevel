@@ -53,9 +53,18 @@ entries:
     raw: evidence/runs/spanner-seed.json
   vector_search_bq:
     capability: BigQuery vector search over policy and catalog with citations and recall
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47429728058
+    resources:
+    - parlevel-am-1204.parlevel.policy_chunks
+    - parlevel-am-1204.parlevel.catalog
+    numbers:
+      policy_chunks: 44
+      catalog_items: 5542
+      catalog_recall_at_10: 1.0
+      top_policy_hit: handbook#3
+    raw: evidence/runs/bq-grounding.json
   toolbox_cloud_run:
     capability: MCP Toolbox on Cloud Run with bounded tools and tool sets per agent
     status: not_built

@@ -1,0 +1,7 @@
+task grounding started 2026-12-04T21:33:41Z
+embedding endpoint gemini-embedding-001; tried [{'endpoint': 'gemini-embedding-001', 'result': 'ok'}]
+g02_policy_chunks: 3.4 s
+g03_catalog: 4.4 s
+g04_catalog_index: 2.0 s
+{'policy_chunks': 44, 'catalog_items': 5542} {'queries': 50, 'recall_at_10': 1.0} {'status': 'ACTIVE', 'coverage_percentage': 100}
+task grounding finished 2026-12-04T21:42:21Z
