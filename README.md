@@ -55,7 +55,7 @@ only or not built. This table is generated from evidence/ledger.yaml.
 | Weekly demand features that cannot see the target week; baselines | not built | - | - | - |
 | Managed training job and tuning job with an evaluation report | ran on Google Cloud | 2026-12-04 | best gbm, test_wape 0.2954, test_wape_same_week_last_year 0.3521, test_bias -0.1106, minutes None | [training-job.json](evidence/runs/training-job.json) |
 | Pipeline with a promotion gate, model registry and online endpoint | not built | - | - | - |
-| Training and serving preprocessing parity test against the endpoint | not built | - | - | - |
+| Training and serving preprocessing parity test against the endpoint | ran on Google Cloud | 2026-12-04 | rows 3, passed True, max_abs_diff 5.684341886080802e-14, latency_ms 399 | [parity-test.json](evidence/runs/parity-test.json) |
 | Dataflow stream with state, timers and RunInference; counts reconcile | not built | - | - | - |
 | AlloyDB decision memory with a tuned ScaNN index and a cache | not built | - | - | - |
 | Three model comparison from Model Garden on the golden questions | not built | - | - | - |
