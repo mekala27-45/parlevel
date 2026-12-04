@@ -1,0 +1,189 @@
+{
+  "source_schema": [
+    {
+      "name": "invoice_and_item_number",
+      "type": "STRING"
+    },
+    {
+      "name": "date",
+      "type": "DATE"
+    },
+    {
+      "name": "store_number",
+      "type": "STRING"
+    },
+    {
+      "name": "store_name",
+      "type": "STRING"
+    },
+    {
+      "name": "address",
+      "type": "STRING"
+    },
+    {
+      "name": "city",
+      "type": "STRING"
+    },
+    {
+      "name": "zip_code",
+      "type": "STRING"
+    },
+    {
+      "name": "store_location",
+      "type": "GEOGRAPHY"
+    },
+    {
+      "name": "county_number",
+      "type": "STRING"
+    },
+    {
+      "name": "county",
+      "type": "STRING"
+    },
+    {
+      "name": "category",
+      "type": "STRING"
+    },
+    {
+      "name": "category_name",
+      "type": "STRING"
+    },
+    {
+      "name": "vendor_number",
+      "type": "STRING"
+    },
+    {
+      "name": "vendor_name",
+      "type": "STRING"
+    },
+    {
+      "name": "item_number",
+      "type": "STRING"
+    },
+    {
+      "name": "item_description",
+      "type": "STRING"
+    },
+    {
+      "name": "pack",
+      "type": "INTEGER"
+    },
+    {
+      "name": "bottle_volume_ml",
+      "type": "INTEGER"
+    },
+    {
+      "name": "state_bottle_cost",
+      "type": "FLOAT"
+    },
+    {
+      "name": "state_bottle_retail",
+      "type": "FLOAT"
+    },
+    {
+      "name": "bottles_sold",
+      "type": "INTEGER"
+    },
+    {
+      "name": "sale_dollars",
+      "type": "FLOAT"
+    },
+    {
+      "name": "volume_sold_liters",
+      "type": "FLOAT"
+    },
+    {
+      "name": "volume_sold_gallons",
+      "type": "FLOAT"
+    },
+    {
+      "name": "_num_rows",
+      "type": "34016839"
+    }
+  ],
+  "quality_counts": {
+    "source_rows": 34016839,
+    "missing_keys": 0,
+    "non_positive_bottles": 10743,
+    "zero_pack": 0,
+    "duplicate_lines": 0,
+    "first_date": "2012-01-03",
+    "last_date": "2026-04-30",
+    "curated_rows": 34006087,
+    "stores": 3431,
+    "items": 15629,
+    "vendors": 532,
+    "order_days": 3818,
+    "weekdays_in_range": 3738,
+    "weekdays_without_orders": 183,
+    "items_that_changed_name": 2390,
+    "quarantine_by_reason": [
+      {
+        "reason": "bottles sold is zero or negative",
+        "n": 10743
+      },
+      {
+        "reason": "missing or unreadable vendor",
+        "n": 9
+      }
+    ]
+  },
+  "balance": {
+    "source_rows": 34016839,
+    "curated_rows": 34006087,
+    "quarantined_rows": 10752,
+    "unaccounted_rows": 0
+  },
+  "steps": {
+    "c01_vendor_map": {
+      "seconds": 10.3,
+      "bytes_processed": 1400745752,
+      "bytes_billed": 1400897536
+    },
+    "c02_orders": {
+      "seconds": 10.0,
+      "bytes_processed": 4915243643,
+      "bytes_billed": 4915724288
+    },
+    "c03_quarantine": {
+      "seconds": 4.2,
+      "bytes_processed": 1983164928,
+      "bytes_billed": 1983905792
+    },
+    "c04_items": {
+      "seconds": 4.2,
+      "bytes_processed": 3456183447,
+      "bytes_billed": 3457155072
+    },
+    "c05_stores": {
+      "seconds": 2.6,
+      "bytes_processed": 1141798834,
+      "bytes_billed": 1141899264
+    },
+    "c06_vendors": {
+      "seconds": 2.5,
+      "bytes_processed": 1189807668,
+      "bytes_billed": 1190133760
+    },
+    "c07_calendar": {
+      "seconds": 2.8,
+      "bytes_processed": 0,
+      "bytes_billed": 0
+    },
+    "c09_data_window": {
+      "seconds": 2.0,
+      "bytes_processed": 27925608,
+      "bytes_billed": 28311552
+    },
+    "v01_latest_order_per_item_store": {
+      "seconds": 1.0,
+      "bytes_processed": 0,
+      "bytes_billed": 0
+    },
+    "v02_item_rolling_7d": {
+      "seconds": 1.0,
+      "bytes_processed": 0,
+      "bytes_billed": 0
+    }
+  }
+}
