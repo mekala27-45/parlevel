@@ -1,0 +1,47 @@
+# MCP Toolbox for Databases: the write service (toolbox-write on Cloud Run).
+# It holds exactly one tool. The tool can only create a DRAFT order for an item the planner
+# owns, for a bounded number of cases. The vendor and unit cost come from the Items table,
+# never from the model. A retry with the same request id is ignored, so it cannot create a
+# second draft. Approval is application code (parlevel/orders.py), not a tool.
+kind: source
+name: spanner-write
+type: spanner
+project: ${PROJECT_ID}
+instance: ${SPANNER_INSTANCE}
+database: ${SPANNER_DATABASE}
+---
+kind: tool
+name: create_draft_order
+type: spanner-sql
+source: spanner-write
+description: |
+  Creates a DRAFT purchase order line for one item. It never places an order: a planner must
+  approve the draft. Cases must respect the minimum order and case pack multiple you were given.
+statement: |
+  INSERT OR IGNORE INTO PurchaseOrders (OrderId, PlannerId, VendorCode, ItemNumber, Cases, UnitCost, Status, CreatedAt)
+  SELECT @request_id, i.PlannerId, i.VendorCode, i.ItemNumber, @cases, i.UnitCost, 'DRAFT', CURRENT_TIMESTAMP()
+  FROM Items AS i
+  WHERE i.ItemNumber = @item_number AND i.PlannerId = @planner_id
+  THEN RETURN OrderId, VendorCode, ItemNumber, Cases, Status
+parameters:
+  - name: item_number
+    type: string
+    description: The item number, digits only.
+    allowedValues: ["^[0-9]{1,8}$"]
+  - name: cases
+    type: integer
+    description: Cases to order, from 1 to 400.
+    minValue: 1
+    maxValue: 400
+  - name: request_id
+    type: string
+    description: Idempotency key; the application replaces whatever the model sends.
+    allowedValues: ["^[a-z0-9-]{8,64}$"]
+  - name: planner_id
+    type: string
+    description: Planner id, bound by the application.
+    secure: true
+---
+kind: toolset
+name: order_drafter
+tools: [create_draft_order]

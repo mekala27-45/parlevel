@@ -114,6 +114,7 @@ done
 # Runtime identities get project level roles here only where no narrower scope exists.
 # Dataset and database level grants are made by infra/up.sh once those resources exist.
 grant parlevel-bq-reader roles/bigquery.jobUser
+grant parlevel-bq-reader roles/bigquery.connectionUser
 grant parlevel-agent roles/aiplatform.user
 grant parlevel-agent roles/cloudtrace.agent
 grant parlevel-agent roles/logging.logWriter

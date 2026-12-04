@@ -15,6 +15,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS_FILE = ROOT / "parlevel" / "tools" / "tools.yaml"
+WRITE_TOOLS_FILE = ROOT / "parlevel" / "tools" / "tools-write.yaml"
 
 # Toolbox tool types that accept SQL or a question from the caller.
 FREE_FORM_TYPES = re.compile(
@@ -73,7 +74,10 @@ def scan_tools(docs: list[dict[str, object]]) -> list[str]:
 
 
 def main() -> int:
-    problems = scan_keys() + scan_tools(load_tools())
+    read_docs = load_tools(TOOLS_FILE)
+    problems = scan_keys() + scan_tools(read_docs) + scan_tools(load_tools(WRITE_TOOLS_FILE))
+    writes_in_read = [str(d["name"]) for d in read_docs if d.get("name") in WRITE_TOOLS]
+    problems += [f"read service holds write tool {n}" for n in writes_in_read]
     for line in problems:
         print(line)
     return 1 if problems else 0

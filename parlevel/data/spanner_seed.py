@@ -116,6 +116,32 @@ def seed(db: Any, items: Iterable[dict[str, Any]]) -> dict[str, int]:
     }
 
 
+def write_item_planners() -> int:
+    """The planner for every item, in BigQuery, so BigQuery tools can filter by planner too."""
+    from google.cloud import bigquery
+
+    from parlevel.config import settings
+
+    cfg = settings()
+    client = bigquery.Client(project=cfg.project_id, location=cfg.bq_location)
+    rows = [
+        {"item_number": r[0], "planner_id": simulate.planner_for(r[1])}
+        for r in client.query(f"SELECT item_number, category FROM `{cfg.dataset_ref}.items`").result()
+    ]
+    client.load_table_from_json(
+        rows,
+        f"{cfg.dataset_ref}.item_planners",
+        job_config=bigquery.LoadJobConfig(
+            write_disposition="WRITE_TRUNCATE",
+            schema=[
+                bigquery.SchemaField("item_number", "STRING"),
+                bigquery.SchemaField("planner_id", "STRING"),
+            ],
+        ),
+    ).result()
+    return len(rows)
+
+
 def main() -> None:
     from parlevel.config import settings
     from parlevel.data import bq, spanner_db
@@ -123,6 +149,7 @@ def main() -> None:
     cfg = settings()
     items = bq.rows("q_seed_items")
     counts = seed(spanner_db.database(), items)
+    counts["item_planners_in_bigquery"] = write_item_planners()
     print(counts)
     evidence.record(
         "spanner_ops",
