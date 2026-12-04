@@ -1,0 +1,34 @@
+# 09 Cost
+
+## The bill as read
+
+| Read on | Period | Total shown | Note |
+|---|---|---|---|
+| 2026-12-05 about 00:05 local | 1 to 4 December 2026 | 0.00 dollars | the console says costs take a few hours to show and can take more than 24 hours |
+
+This file is updated from Billing, Reports once the day's usage has landed. No figure here is an
+estimate dressed as a bill.
+
+## What ran, from the evidence files
+
+| Resource | How long | Where it is recorded |
+|---|---|---|
+| BigQuery curation | about 14 GB billed across the curation queries (inside the monthly free tier) | evidence/runs/bq-curation.json |
+| Training job, n1-standard-4 | about 16 minutes | evidence/runs/training-job.json |
+| Tuning job, 8 trials, 2 at a time | 30.7 minutes | evidence/runs/tuning-job.json |
+| Online endpoint, n1-standard-2, one replica | deployed for about 35 minutes, then undeployed by down | evidence/runs/endpoint-deploy.json, parity-test.json |
+| Agent Runtime | zero minimum instances; billed only while answering | evidence/runs/agent-runtime-deploy.json |
+| Cloud Run Toolbox services | zero minimum instances | evidence/runs/toolbox-check.json |
+| Spanner | free trial instance | evidence/runs/spanner-seed.json |
+| Gemini tokens | counted per question in the golden set run | evidence/runs/golden-eval-*.json |
+
+## After a session
+
+The down task reported "nothing billable is up, total about 0.00 USD per hour" on 2026-12-05.
+
+## A month of light use
+
+Agent Runtime, Cloud Run and the endpoint bill only while used or deployed, Spanner and AlloyDB
+are on free trials, and BigQuery stays inside the free tier at this size. A month of light use is
+the model tokens of the questions asked plus any hours the endpoint is left deployed. The token
+side is measured per question in the golden set run; multiply by the questions you expect.
