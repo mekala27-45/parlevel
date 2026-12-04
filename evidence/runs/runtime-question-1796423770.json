@@ -1,0 +1,34 @@
+{
+  "question": "How many cases of item 18006 are on hand, and how many weeks of cover is that?",
+  "planner": "pl-01",
+  "session_id": "2376458284514148352",
+  "calls": [
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "args": {
+        "request": "Item 18006 stock on hand and weeks of cover"
+      },
+      "id": "call_9295803317716064722"
+    }
+  ],
+  "responses": [
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "response": "{'result': 'For Item 18006 (BUFFALO TRACE BOURBON), based on simulated stock data:\\n\\n* **Stock on hand:** 1589.4 cases\\n* **Weeks of cover:** 6.46'}"
+    }
+  ],
+  "messages": [],
+  "pause": null,
+  "seconds": 13.33,
+  "state": {
+    "verdict": null,
+    "final": null,
+    "injection_flags": null,
+    "drafts": null,
+    "decisions": null,
+    "usage": null
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}
