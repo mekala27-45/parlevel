@@ -5,7 +5,7 @@ set -euo pipefail
 
 if [ "${1:-}" = "--extras" ]; then
   case "${2:-}" in
-    train|tune|run-pipeline|deploy-endpoint|parity|compare-models) echo "ml" ;;
+    train|tune|record-training|run-pipeline|deploy-endpoint|parity|undeploy-endpoint|compare-models) echo "ml" ;;
     stream-demo) echo "stream" ;;
     tune-memory|memory-up) echo "memory deploy" ;;
     *) echo "deploy" ;;
