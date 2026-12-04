@@ -1,0 +1,3 @@
+task parity started 2026-12-04T23:25:30Z
+[{'training': 267.48000147001375, 'endpoint': 267.4800014700137, 'abs_diff': 5.684341886080802e-14}, {'training': 230.64555328019446, 'endpoint': 230.6455532801945, 'abs_diff': 2.842170943040401e-14}, {'training': 124.53638334108346, 'endpoint': 124.5363833410835, 'abs_diff': 4.263256414560601e-14}] parity passed
+task parity finished 2026-12-04T23:25:43Z

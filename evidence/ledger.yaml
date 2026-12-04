@@ -169,9 +169,17 @@ entries:
       run is not built yet.
   parity_test:
     capability: Training and serving preprocessing parity test against the endpoint
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47446560799
+    resources:
+    - projects/264863945418/locations/us-central1/endpoints/7177995085924007936
+    numbers:
+      rows: 3
+      passed: true
+      max_abs_diff: 5.684341886080802e-14
+      latency_ms: 399
+    raw: evidence/runs/parity-test.json
   stream_proof:
     capability: Dataflow stream with state, timers and RunInference; counts reconcile
     status: not_built
