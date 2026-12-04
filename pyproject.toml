@@ -63,7 +63,7 @@ select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "S"]
 ignore = ["S101", "S608"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S", "B"]
+"tests/**" = ["S", "B", "E501", "RUF015", "RUF043"]
 "practice/**" = ["S"]
 
 [tool.mypy]
@@ -107,3 +107,7 @@ conflicts = [
     [{ extra = "stream" }, { extra = "ml" }],
     [{ extra = "stream" }, { extra = "deploy" }],
 ]
+
+[[tool.mypy.overrides]]
+module = ["parlevel.data.spanner_db", "parlevel.data.spanner_seed", "parlevel.orders"]
+disallow_untyped_calls = false
