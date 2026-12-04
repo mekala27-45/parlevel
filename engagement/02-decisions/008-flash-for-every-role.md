@@ -7,8 +7,12 @@ call failed with 403 "Access requires an eligible paid billing account". After t
 upgrade, the coordinator's Flash calls worked but the specialists' gemini-3.5-flash-lite calls
 still returned the same 403 (runtime logs, 2026-12-05).
 
-Decision: every agent and the verifier's model check run on gemini-3.8-flash until a Flash-Lite
-id answers. The model comparison is the place to test Flash-Lite ids again.
+Decision: every agent and the verifier's model check run on gemini-3.8-flash for this release.
+
+Correction, same day: a probe about 20 minutes after the upgrade (ops task model-probe) got answers
+from gemini-3.8-flash, gemini-3.5-flash-lite and gemini-3.1-flash-lite, three times each, with and
+without a tool. The Flash-Lite 403 was the upgrade still spreading, not a model restriction. Flash
+stays for this release; the model comparison is where Flash-Lite earns its place back.
 
 Cost: Flash is 0.75 dollars per million input tokens against 0.30 for 3.5 Flash-Lite (pricing page,
 2026-12-04). At this project's volume the difference is cents.
