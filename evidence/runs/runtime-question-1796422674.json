@@ -1,0 +1,19 @@
+{
+  "question": "How many cases of item 18006 are on hand?",
+  "planner": "pl-01",
+  "session_id": "7580508391429111808",
+  "calls": [],
+  "responses": [],
+  "messages": [],
+  "pause": null,
+  "seconds": 1.17,
+  "state": {
+    "verdict": null,
+    "final": null,
+    "injection_flags": null,
+    "drafts": null,
+    "decisions": null,
+    "usage": null
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}
