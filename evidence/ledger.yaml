@@ -121,9 +121,19 @@ entries:
     numbers: {}
   managed_training:
     capability: Managed training job and tuning job with an evaluation report
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47440863284
+    resources:
+    - projects/264863945418/locations/us-central1/customJobs/5755718873466798080
+    - gs://parlevel-am-1204-parlevel/models/demand-1796422953
+    numbers:
+      best: gbm
+      test_wape: 0.2954
+      test_wape_same_week_last_year: 0.3521
+      test_bias: -0.1106
+      minutes: null
+    raw: evidence/runs/training-job.json
   pipeline_gate:
     capability: Pipeline with a promotion gate, model registry and online endpoint
     status: not_built
