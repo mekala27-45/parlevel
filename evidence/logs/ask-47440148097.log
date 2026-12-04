@@ -1,0 +1,7 @@
+task ask started 2026-12-04T22:40:17Z
+call       coordinator -> stock_orders {"request": "Item 18006 stock on hand and weeks of cover"}
+call       coordinator -> stock_orders {"request": "18006"}
+verdict: None
+seconds: 8.79  session: 576144333472792576
+trace: https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204
+task ask finished 2026-12-04T22:40:31Z

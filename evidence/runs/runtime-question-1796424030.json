@@ -1,0 +1,47 @@
+{
+  "question": "How many cases of item 18006 are on hand, and how many weeks of cover is that?",
+  "planner": "pl-01",
+  "session_id": "576144333472792576",
+  "calls": [
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "args": {
+        "request": "Item 18006 stock on hand and weeks of cover"
+      },
+      "id": "call_17129799224816567475"
+    },
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "args": {
+        "request": "18006"
+      },
+      "id": "call_1880598103118407033"
+    }
+  ],
+  "responses": [
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "response": "{'result': ''}"
+    },
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "response": "{'result': 'I am the stock and orders specialist for Cedar Fork Wholesale (\"stock_orders\"). \\n\\nPlease note that all stock values I provide are simulated. \\n\\nIt appears I do not currently have access to any tools to look up the item \"18006\". How else may I assist you with our stock positions, open orders, vendor terms, or risk signals?'}"
+    }
+  ],
+  "messages": [],
+  "pause": null,
+  "seconds": 8.79,
+  "state": {
+    "verdict": null,
+    "final": null,
+    "injection_flags": null,
+    "drafts": null,
+    "decisions": null,
+    "usage": null
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}
