@@ -55,6 +55,13 @@ def test_write_service_holds_exactly_one_tool() -> None:
     assert "create_draft_order" not in _tools(paths.READ_TOOLS)
 
 
+def test_bigquery_tools_are_annotated_read_only_or_toolbox_hides_them() -> None:
+    # A readOnly BigQuery source suppresses bigquery-sql tools without readOnlyHint at startup.
+    for name, tool in _tools(paths.READ_TOOLS).items():
+        if tool["type"] == "bigquery-sql":
+            assert (tool.get("annotations") or {}).get("readOnlyHint") is True, name
+
+
 def test_bigquery_source_is_read_only_and_capped() -> None:
     bq = next(d for d in _docs(paths.READ_TOOLS) if d.get("type") == "bigquery")
     assert bq["readOnly"] is True and bq["maximumBytesBilled"] <= 2 * 1024**3

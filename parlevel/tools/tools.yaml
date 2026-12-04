@@ -25,6 +25,8 @@ kind: tool
 name: demand_history
 type: bigquery-sql
 source: bq
+annotations:
+  readOnlyHint: true
 description: |
   Weekly cases ordered by stores for one item, for the last N weeks before today.
   Use it for questions about demand, trend or forecast inputs for a single item.
@@ -63,6 +65,8 @@ kind: tool
 name: top_movers
 type: bigquery-sql
 source: bq
+annotations:
+  readOnlyHint: true
 description: |
   The items in a category with the most cases ordered in the last N weeks, with the N weeks
   before for comparison. Use it for questions like what is moving fastest in vodka.
@@ -111,6 +115,8 @@ kind: tool
 name: search_policy
 type: bigquery-sql
 source: bq
+annotations:
+  readOnlyHint: true
 description: |
   Finds the policy passages closest to a question: the replenishment handbook, vendor terms,
   and receiving and holiday rules. Returns chunk_id, title, section, version, effective_date
@@ -143,6 +149,8 @@ kind: tool
 name: search_catalog
 type: bigquery-sql
 source: bq
+annotations:
+  readOnlyHint: true
 description: |
   Finds items whose name, category or pack matches a description, for example a 1.75 liter
   vodka. Returns item_number, item_name, category, vendor_code and distance.

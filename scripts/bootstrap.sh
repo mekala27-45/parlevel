@@ -119,7 +119,9 @@ grant parlevel-agent roles/aiplatform.user
 grant parlevel-agent roles/cloudtrace.agent
 grant parlevel-agent roles/logging.logWriter
 grant parlevel-toolbox-read roles/cloudtrace.agent
+grant parlevel-toolbox-read roles/monitoring.metricWriter
 grant parlevel-toolbox-write roles/cloudtrace.agent
+grant parlevel-toolbox-write roles/monitoring.metricWriter
 grant parlevel-pipeline roles/aiplatform.user
 grant parlevel-pipeline roles/bigquery.jobUser
 grant parlevel-dataflow roles/dataflow.worker
