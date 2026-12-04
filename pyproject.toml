@@ -60,10 +60,10 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "S", "BLE"]
-ignore = ["S101", "S608"]
+ignore = ["S101", "S608", "E501"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S", "B", "E501", "RUF015", "RUF043"]
+"tests/**" = ["S", "B", "E501", "RUF015", "RUF043", "RUF059", "RUF012"]
 "practice/**" = ["S"]
 
 [tool.mypy]
@@ -86,6 +86,8 @@ module = [
     "joblib.*",
     "pandas.*",
     "pg8000.*",
+    "agentplatform.*",
+    "agentplatform",
     "sqlalchemy.*",
 ]
 ignore_missing_imports = true
@@ -111,3 +113,8 @@ conflicts = [
 [[tool.mypy.overrides]]
 module = ["parlevel.data.spanner_db", "parlevel.data.spanner_seed", "parlevel.orders", "parlevel.data.toolbox_check", "parlevel.agents.*"]
 disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+# google.adk Event takes state, message and route through a validator that mypy cannot see.
+module = ["parlevel.agents.build"]
+disable_error_code = ["call-arg"]

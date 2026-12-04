@@ -76,7 +76,7 @@ jobs:
           git config user.email "ops@users.noreply.github.com"
           branch="ops/${{ steps.pick.outputs.task }}-${{ github.run_id }}"
           git checkout -b "$branch"
-          for path in evidence README.md site; do
+          for path in evidence README.md site infra/runtime.env; do
             if [ -e "$path" ]; then git add -A "$path"; fi
           done
           if git diff --cached --quiet; then echo "no evidence changes"; exit 0; fi

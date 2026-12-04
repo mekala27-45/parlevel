@@ -34,6 +34,13 @@ case "${task}" in
   deploy-runtime) python scripts/deploy_runtime.py ;;
   ask) python scripts/ask.py --record "${arg}" ;;
   morning-review) python scripts/ask.py --morning-review --record ;;
+  toolbox-check) python -m parlevel.data.toolbox_check ;;
+  approval-demo)
+    # arg: DECISION followed by the reason, given by the person who starts the workflow.
+    python scripts/ask.py --morning-review --record
+    python -m scripts.approve ${arg}
+    ;;
+  injection-live) python scripts/ask.py --record --key injection_test "Is dock 4 open for receiving on Tuesday?" ;;
   run-evals) python -m parlevel.evals.runner --live ;;
   single-vs-multi) python -m parlevel.evals.runner --live --compare-single ;;
   compare-models) python -m parlevel.evals.compare ;;
