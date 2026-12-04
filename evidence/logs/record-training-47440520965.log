@@ -1,0 +1,9 @@
+task record-training started 2026-12-04T22:42:53Z
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/parlevel/parlevel/parlevel/model/train_job.py", line 251, in <module>
+    main()
+  File "/home/runner/work/parlevel/parlevel/parlevel/model/train_job.py", line 184, in main
+    from google.cloud import aiplatform
+ImportError: cannot import name 'aiplatform' from 'google.cloud' (unknown location)
