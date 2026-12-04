@@ -79,7 +79,10 @@ async def check(as_of: str) -> dict[str, Any]:
             results.append(await c)
         except Exception as exc:  # noqa: BLE001  keep going, record the failure
             results.append({"tool": "?", "args": {}, "result": f"failed: {str(exc)[:400]}"})
-    first_item = json.loads(results[0]["result"] or "null")
+    try:
+        first_item = json.loads(results[0].get("_raw") or "null")
+    except json.JSONDecodeError:
+        first_item = None
     item = (first_item[0] if isinstance(first_item, list) else first_item or {}).get("ItemNumber")
     if item:
         results.append(await _call(read, "stock_orders", "stock_position", p, item_number=item))
@@ -104,6 +107,8 @@ async def check(as_of: str) -> dict[str, Any]:
         text=True,
         check=False,
     ).stdout
+    for r in results:
+        r.pop("_raw", None)
     return {"read_url": read, "write_url": write, "calls": results, "unauthenticated_status": unauthenticated}
 
 
