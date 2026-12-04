@@ -163,6 +163,16 @@ if ! gcloud artifacts repositories describe parlevel --location="${REGION}" >/de
     --repository-format=docker --labels="${LABELS}"
 fi
 
+log "bigquery connection for remote embedding models"
+if ! bq show --connection "${PROJECT_ID}.us.parlevel-vertex" >/dev/null 2>&1; then
+  bq mk --connection --location=US --project_id="${PROJECT_ID}" --connection_type=CLOUD_RESOURCE parlevel-vertex
+fi
+CONNECTION_SA="$(bq show --format=json --connection "${PROJECT_ID}.us.parlevel-vertex" \
+  | python3 -c 'import sys, json; print(json.load(sys.stdin)["cloudResource"]["serviceAccountId"])')"
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" --member="serviceAccount:${CONNECTION_SA}" \
+  --role=roles/aiplatform.user --condition=None --quiet >/dev/null
+echo "  ${CONNECTION_SA} -> roles/aiplatform.user"
+
 WIF_PROVIDER="projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/${POOL}/providers/${PROVIDER}"
 cat > infra/project.env <<EOF
 # Written by scripts/bootstrap.sh. Not secrets: the provider accepts only ${REPO}.
