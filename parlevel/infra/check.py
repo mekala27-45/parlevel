@@ -60,6 +60,9 @@ def main() -> None:
             "services", "list", "--enabled", "--format=value(config.name)"
         ).splitlines(),
     }
+    errors = {k: v for k, v in user_keys.items() if v.startswith("ERROR")}
+    if errors:
+        raise SystemExit(f"could not list keys, fix the deployer role first: {sorted(errors)}")
     no_keys = all(not v for v in user_keys.values())
     print(f"signed in as {payload['signed_in_as']}; user managed keys: {'none' if no_keys else user_keys}")
     print(f"budgets: {budgets}")

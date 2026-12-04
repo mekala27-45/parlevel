@@ -107,7 +107,8 @@ for role in roles/run.admin roles/bigquery.admin roles/spanner.admin roles/aipla
   roles/artifactregistry.admin roles/secretmanager.admin roles/pubsub.admin roles/dataflow.admin \
   roles/storage.admin roles/alloydb.admin roles/cloudbuild.builds.editor roles/logging.viewer \
   roles/monitoring.viewer roles/cloudtrace.user roles/serviceusage.serviceUsageConsumer \
-  roles/compute.networkAdmin roles/servicenetworking.networksAdmin roles/iam.serviceAccountUser; do
+  roles/compute.networkAdmin roles/servicenetworking.networksAdmin roles/iam.serviceAccountUser \
+  roles/iam.serviceAccountViewer; do
   grant parlevel-deployer "${role}"
 done
 # Runtime identities get project level roles here only where no narrower scope exists.
