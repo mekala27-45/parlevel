@@ -1,0 +1,95 @@
+{
+  "job": "projects/264863945418/locations/us-central1/customJobs/5755718873466798080",
+  "state": "JobState.JOB_STATE_SUCCEEDED",
+  "minutes": null,
+  "model_dir": "gs://parlevel-am-1204-parlevel/models/demand-1796422953",
+  "metrics": {
+    "best": "gbm",
+    "validation": {
+      "ridge": {
+        "wape": 0.3225,
+        "bias": -0.1409,
+        "rows": 7453,
+        "by_volume_band": {
+          "low": 0.3252,
+          "mid": 0.3056,
+          "high": 0.3367
+        }
+      },
+      "gbm": {
+        "wape": 0.2984,
+        "bias": -0.1348,
+        "rows": 7453,
+        "by_volume_band": {
+          "low": 0.3069,
+          "mid": 0.2845,
+          "high": 0.3068
+        }
+      },
+      "baselines": {
+        "same_week_last_year": {
+          "wape": 0.3532,
+          "bias": -0.003,
+          "rows": 7453,
+          "by_volume_band": {
+            "low": 0.4198,
+            "mid": 0.3591,
+            "high": 0.3149
+          }
+        },
+        "moving_average_4": {
+          "wape": 0.3522,
+          "bias": 0.0027,
+          "rows": 7453,
+          "by_volume_band": {
+            "low": 0.3507,
+            "mid": 0.3187,
+            "high": 0.3832
+          }
+        }
+      }
+    },
+    "test": {
+      "model": {
+        "wape": 0.2954,
+        "bias": -0.1106,
+        "rows": 15142,
+        "by_volume_band": {
+          "low": 0.3234,
+          "mid": 0.2848,
+          "high": 0.291
+        }
+      },
+      "baselines": {
+        "same_week_last_year": {
+          "wape": 0.3521,
+          "bias": 0.0407,
+          "rows": 15142,
+          "by_volume_band": {
+            "low": 0.4314,
+            "mid": 0.389,
+            "high": 0.2805
+          }
+        },
+        "moving_average_4": {
+          "wape": 0.3298,
+          "bias": 0.0021,
+          "rows": 15142,
+          "by_volume_band": {
+            "low": 0.3654,
+            "mid": 0.3116,
+            "high": 0.3286
+          }
+        }
+      }
+    },
+    "rows": {
+      "train": 78006,
+      "validation": 7453,
+      "test": 15142
+    },
+    "params": {},
+    "sklearn_version": "1.9.1"
+  },
+  "note": "recorded from the job outputs after the first evidence push was refused"
+}
