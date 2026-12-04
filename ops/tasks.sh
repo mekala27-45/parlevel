@@ -36,7 +36,7 @@ case "${task}" in
   morning-review) python scripts/ask.py --morning-review --record ;;
   toolbox-check) python -m parlevel.data.toolbox_check ;;
   toolbox-logs)
-    gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="toolbox-read" AND (textPayload:"tool" OR textPayload:"source" OR textPayload:"ERROR" OR textPayload:"rror")' \
+    gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="toolbox-read" AND (textPayload:"Initialized" OR textPayload:"WARN" OR textPayload:"bigquery" OR textPayload:"BigQuery")' \
       --limit=40 --freshness=3h --format='value(timestamp,textPayload)' | grep -v wildcard | cut -c1-500
     ;;
   approval-demo)
