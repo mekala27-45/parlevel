@@ -162,9 +162,17 @@ entries:
     raw: evidence/runs/training-job.json
   pipeline_gate:
     capability: Pipeline with a promotion gate, model registry and online endpoint
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442296564
+    resources:
+    - projects/264863945418/locations/us-central1/models/3512166144314179584
+    - projects/264863945418/locations/us-central1/endpoints/7177995085924007936
+    numbers:
+      deploy_minutes: 22.4
+      replicas: 1
+    raw: evidence/runs/endpoint-deploy.json
+    note: registry and endpoint ran; the pipeline gate is recorded separately when the pipeline runs
   parity_test:
     capability: Training and serving preprocessing parity test against the endpoint
     status: not_built

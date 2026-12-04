@@ -1,0 +1,7 @@
+{
+  "model": "projects/264863945418/locations/us-central1/models/3512166144314179584",
+  "endpoint": "projects/264863945418/locations/us-central1/endpoints/7177995085924007936",
+  "model_dir": "gs://parlevel-am-1204-parlevel/models/demand-1796422953",
+  "machine": "n1-standard-2",
+  "deploy_minutes": 22.4
+}
