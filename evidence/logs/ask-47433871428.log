@@ -1,0 +1,23 @@
+task ask started 2026-12-04T21:59:56Z
+Traceback (most recent call last):
+  File "/home/runner/work/parlevel/parlevel/scripts/ask.py", line 137, in <module>
+    main()
+  File "/home/runner/work/parlevel/parlevel/scripts/ask.py", line 103, in main
+    out = asyncio.run(run(question, args.planner))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/scripts/ask.py", line 64, in run
+    app = remote_app()
+          ^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/scripts/ask.py", line 37, in remote_app
+    return client.agent_engines.get(name=runtime_resource())
+           ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Client' object has no attribute 'agent_engines'
