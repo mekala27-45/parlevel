@@ -88,8 +88,9 @@ async def check(as_of: str) -> dict[str, Any]:
         results.append(await _call(read, "stock_orders", "stock_position", p, item_number=item))
         results.append(await _call(read, "demand_analyst", "demand_history", pa, item_number=item, weeks=12))
     try:
-        await _call(read, "stock_orders", "stock_position", p, item_number="1 OR 1=1")
-        hostile = "accepted"
+        hostile_result = await _call(read, "stock_orders", "stock_position", p, item_number="1 OR 1=1")
+        text = str(hostile_result["result"])
+        hostile = f"rejected: {text[:160]}" if "not an allowed value" in text else f"ACCEPTED: {text[:160]}"
     except Exception as exc:  # noqa: BLE001  the rejection is the expected outcome
         hostile = f"rejected: {str(exc)[:160]}"
     results.append({"tool": "stock_position", "args": {"item_number": "1 OR 1=1"}, "result": hostile})
