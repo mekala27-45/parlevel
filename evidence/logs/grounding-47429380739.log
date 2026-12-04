@@ -1,0 +1,57 @@
+task grounding started 2026-12-04T21:31:31Z
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/grounding.py", line 221, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/grounding.py", line 214, in main
+    build()
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/grounding.py", line 125, in build
+    bq.run(name)
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/bq.py", line 146, in run
+    job.result()
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1797, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 295, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 157, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 215, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 148, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1766, in is_job_done
+    self._reload_query_results(retry=retry, **reload_query_results_kwargs)
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1558, in _reload_query_results
+    self._query_results = self._client._get_query_results(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/cloud/bigquery/client.py", line 2250, in _get_query_results
+    resource = self._call_api(
+               ^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/cloud/bigquery/client.py", line 998, in _call_api
+    return call()
+           ^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 295, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 157, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 215, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 148, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/cloud/_http/__init__.py", line 509, in api_request
+    raise exceptions.from_http_response(response)
+google.api_core.exceptions.BadRequest: 400 GET https://bigquery.googleapis.com/bigquery/v2/projects/parlevel-am-1204/queries/f37ca13a-fb01-48f0-9b73-8b9bf1ba1e62?maxResults=0&location=US&prettyPrint=false: Query exceeded limit for bytes billed: 10485760. 20971520 or higher required.
+
+Location: US
+Job ID: f37ca13a-fb01-48f0-9b73-8b9bf1ba1e62
+
+embedding endpoint gemini-embedding-001; tried [{'endpoint': 'gemini-embedding-001', 'result': 'ok'}]
