@@ -1,0 +1,15 @@
+task grounding started 2026-12-04T21:18:59Z
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/grounding.py", line 221, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/grounding.py", line 214, in main
+    build()
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/grounding.py", line 121, in build
+    endpoint, tried = pick_embedding_endpoint(client, cfg.dataset_ref)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/grounding.py", line 186, in pick_embedding_endpoint
+    raise RuntimeError(f"no embedding endpoint worked: {tried}")
+RuntimeError: no embedding endpoint worked: [{'endpoint': 'gemini-embedding-001', 'result': '404 Not found: Connection parlevel-vertex; reason: notFound, message: Not found: Connection parlevel-vertex\n\nLocation: US\nJob ID: 7bdf45bd-38ec-4d8d-aaad-6f03e517d8e5\n'}, {'endpoint': 'text-embedding-005', 'result': '404 Not found: Connection parlevel-vertex; reason: notFound, message: Not found: Connection parlevel-vertex\n\nLocation: US\nJob ID: feaa20d5-ef37-4a0a-b17b-9d22f753ab2b\n'}, {'endpoint': 'gemini-embedding-2', 'result': '404 Not found: Connection parlevel-vertex; reason: notFound, message: Not found: Connection parlevel-vertex\n\nLocation: US\nJob ID: 21a7b813-e3f4-4b46-a9f1-d0fc4ae5b794\n'}]
