@@ -1,0 +1,50 @@
+{
+  "as_of": "2026-05-01",
+  "read_url": "https://toolbox-read-vef7kvru7a-uc.a.run.app",
+  "write_url": "https://toolbox-write-vef7kvru7a-uc.a.run.app",
+  "calls": [
+    {
+      "tool": "risk_signals",
+      "args": {
+        "min_score": 0.5,
+        "max_rows": 5
+      },
+      "ms": 287,
+      "result": "[{\"ItemNumber\":\"21480\",\"ItemName\":\"BENCHMARK OLD NO 8\",\"VendorCode\":\"Vendor 002\",\"Score\":1,\"Reason\":\"cover 0.0 weeks against 2.43 weeks of lead time plus safety\",\"ModelVersion\":\"rule-v0 (cover against lead time, before the demand model)\",\"EventTime\":\"2026-12-04T21:31:35.928661Z\"},{\"ItemNumber\":\"80129\",\"ItemName\":\"EZRA BROOKS BOURBON CREAM\",\"VendorCode\":\"Vendor 006\",\"Score\":0.923,\"Reason\":\"cover 0.46 weeks against 3.0 weeks of lead time plus safety\",\"ModelVersion\":\"rule-v0 (cover against lead time, before the demand model)\",\"EventTime\":\"2026-12-04T21:31:35.928661Z\"},{\"ItemNumber\":\"27175\",\"ItemN"
+    },
+    {
+      "tool": "search_policy",
+      "args": {
+        "query_text": "safety stock for a fast moving item",
+        "top_k": 3
+      },
+      "ms": 2634,
+      "result": "[{\"chunk_id\":\"handbook#3\",\"title\":\"Replenishment Policy Handbook\",\"section\":\"3. Safety stock by velocity band\",\"version\":1.3,\"effective_date\":\"2026-09-01\",\"text\":\"Replenishment Policy Handbook - 3. Safety stock by velocity band\\nSafety stock is held in weeks of expected demand, set by the item's velocity band: - Band A, more than 100 cases a week: 1.0 week of safety stock. - Band B, 20 to 100 cases a week: 1.5 weeks of safety stock. - Band C, fewer than 20 cases a week: 2.0 weeks of safety stock. A planner may raise safety stock for an item by up to one week and must write the reason in the ap"
+    },
+    {
+      "tool": "top_movers",
+      "args": {
+        "category": "BOURBON",
+        "weeks": 8
+      },
+      "ms": 1179,
+      "result": "[{\"item_number\":\"18006\",\"item_name\":\"BUFFALO TRACE BOURBON\",\"vendor_code\":\"Vendor 002\",\"recent_cases\":2134.3,\"prior_cases\":880,\"change_pct\":142.5},{\"item_number\":\"17206\",\"item_name\":\"CEDAR RIDGE BOURBON\",\"vendor_code\":\"Vendor 025\",\"recent_cases\":1168.7,\"prior_cases\":1501.7,\"change_pct\":-22.2},{\"item_number\":\"21598\",\"item_name\":\"TEN HIGH\",\"vendor_code\":\"Vendor 013\",\"recent_cases\":1043.8,\"prior_cases\":0,\"change_pct\":null},{\"item_number\":\"19068\",\"item_name\":\"JIM BEAM\",\"vendor_code\":\"Vendor 003\",\"recent_cases\":967.5,\"prior_cases\":958,\"change_pct\":1},{\"item_number\":\"19066\",\"item_name\":\"JIM BEAM\",\"v"
+    },
+    {
+      "tool": "search_catalog",
+      "args": {
+        "query_text": "1.75 liter vodka"
+      },
+      "ms": 2482,
+      "result": "[{\"item_number\":\"37338\",\"item_name\":\"UV VODKA PET\",\"category\":\"AMERICAN VODKAS\",\"vendor_code\":\"Vendor 015\",\"distance\":0.2409},{\"item_number\":\"38075\",\"item_name\":\"STATE VODKA\",\"category\":\"AMERICAN VODKAS\",\"vendor_code\":\"Vendor 103\",\"distance\":0.2485},{\"item_number\":\"37348\",\"item_name\":\"PHILLIPS VODKA\",\"category\":\"AMERICAN VODKAS\",\"vendor_code\":\"Vendor 015\",\"distance\":0.2489},{\"item_number\":\"35918\",\"item_name\":\"FIVE O'CLOCK VODKA\",\"category\":\"AMERICAN VODKAS\",\"vendor_code\":\"Vendor 017\",\"distance\":0.2498},{\"item_number\":\"37665\",\"item_name\":\"ROW VODKA\",\"category\":\"AMERICAN VODKAS\",\"vendor_code\":\"V"
+    },
+    {
+      "tool": "stock_position",
+      "args": {
+        "item_number": "1 OR 1=1"
+      },
+      "result": "rejected: provided parameters were invalid: unable to parse value for \"item_number\": 1 OR 1=1 is not an allowed value"
+    }
+  ],
+  "unauthenticated_status": "403"
+}

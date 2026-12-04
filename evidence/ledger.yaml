@@ -67,9 +67,17 @@ entries:
     raw: evidence/runs/bq-grounding.json
   toolbox_cloud_run:
     capability: MCP Toolbox on Cloud Run with bounded tools and tool sets per agent
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47433647897
+    resources:
+    - projects/parlevel-am-1204/locations/us-central1/services/toolbox-read
+    - projects/parlevel-am-1204/locations/us-central1/services/toolbox-write
+    numbers:
+      tools_called: 5
+      unauthenticated_status: '403'
+      hostile_input: rejected
+    raw: evidence/runs/toolbox-check.json
   multi_agent:
     capability: Coordinator and four specialists written with the Agent Development Kit
     status: not_built

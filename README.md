@@ -45,7 +45,7 @@ only or not built. This table is generated from evidence/ledger.yaml.
 | Every named query runs under a byte limit; dry run check in CI | not built | - | - | - |
 | Spanner operations schema with an idempotent draft insert | ran on Google Cloud | 2026-12-04 | planners 3, vendors 103, items 2000, risk_signals 2000, at_risk_over_0_5 408, item_planners_in_bigquery 15629 | [spanner-seed.json](evidence/runs/spanner-seed.json) |
 | BigQuery vector search over policy and catalog with citations and recall | ran on Google Cloud | 2026-12-04 | policy_chunks 44, catalog_items 5542, catalog_recall_at_10 1.0, top_policy_hit handbook#3 | [bq-grounding.json](evidence/runs/bq-grounding.json) |
-| MCP Toolbox on Cloud Run with bounded tools and tool sets per agent | not built | - | - | - |
+| MCP Toolbox on Cloud Run with bounded tools and tool sets per agent | ran on Google Cloud | 2026-12-04 | tools_called 5, unauthenticated_status 403, hostile_input rejected | [toolbox-check.json](evidence/runs/toolbox-check.json) |
 | Coordinator and four specialists written with the Agent Development Kit | not built | - | - | - |
 | Verifier refuses an answer whose number no tool returned | not built | - | - | - |
 | Agents deployed on Agent Runtime with sessions and tracing | ran on Google Cloud | 2026-12-04 | deploy_seconds 246, min_instances 0 | [agent-runtime-deploy.json](evidence/runs/agent-runtime-deploy.json) |
