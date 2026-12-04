@@ -4,7 +4,7 @@ Updated: 2026-12-04
 
 ## Reached
 
-Step 1 in progress: scaffold, CI, rules files, empty ledger.
+Steps 1 and 2 done. Step 3 code written: curation queries, views, named query runner.
 
 ## Next
 
