@@ -57,8 +57,9 @@ case "${task}" in
   features) python -c "from parlevel.data import bq; bq.run('f01_features')" ;;
   tune) python -m parlevel.model.train_job --tune ;;
   run-pipeline) python -m parlevel.model.pipeline run ;;
-  deploy-endpoint) bash infra/up.sh ml ;;
-  parity) python -m parlevel.model.parity ;;
+  deploy-endpoint) python -m parlevel.model.endpoint deploy ;;
+  parity) python -m parlevel.model.endpoint parity ;;
+  undeploy-endpoint) python -m parlevel.model.endpoint undeploy ;;
   stream-demo) bash infra/stream_demo.sh ;;
   memory-up) bash infra/up.sh memory ;;
   tune-memory) python -m parlevel.memory.tune ;;
