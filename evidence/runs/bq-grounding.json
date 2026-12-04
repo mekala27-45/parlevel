@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "policy_chunks": 44,
+    "catalog_items": 5542
+  },
+  "recall": {
+    "queries": 50,
+    "recall_at_10": 1.0
+  },
+  "index": {
+    "status": "ACTIVE",
+    "coverage_percentage": 100
+  },
+  "timings_s": {
+    "g02_policy_chunks": 3.4,
+    "g03_catalog": 4.4,
+    "g04_catalog_index": 2.0
+  },
+  "sample_question": "how much safety stock for a fast moving item",
+  "sample_passages": [
+    {
+      "chunk_id": "handbook#3",
+      "section": "3. Safety stock by velocity band",
+      "distance": 0.2587
+    },
+    {
+      "chunk_id": "receiving#3",
+      "section": "3. Holiday demand",
+      "distance": 0.3278
+    },
+    {
+      "chunk_id": "handbook#2",
+      "section": "2. Reorder point",
+      "distance": 0.3447
+    },
+    {
+      "chunk_id": "handbook#6",
+      "section": "6. Slow movers and new items",
+      "distance": 0.3707
+    },
+    {
+      "chunk_id": "handbook#4",
+      "section": "4. Order quantity",
+      "distance": 0.3845
+    },
+    {
+      "chunk_id": "vendor-terms#1",
+      "section": "Overview",
+      "distance": 0.4075
+    },
+    {
+      "chunk_id": "handbook#1",
+      "section": "1. Purpose and scope",
+      "distance": 0.4201
+    },
+    {
+      "chunk_id": "handbook#5",
+      "section": "5. Weekly budget",
+      "distance": 0.4263
+    }
+  ]
+}
