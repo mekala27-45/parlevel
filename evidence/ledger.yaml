@@ -106,9 +106,17 @@ entries:
     numbers: {}
   injection_test:
     capability: A planted instruction in a document is ignored and flagged
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442586556
+    resources:
+    - projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632
+    numbers:
+      seconds: 19.46
+      tool_calls: 2
+      verified: true
+      numbers_checked: 0
+    raw: evidence/runs/runtime-question-1796425060.json
   golden_eval:
     capability: Golden question set scored against reference query truths
     status: not_built

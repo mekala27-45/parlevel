@@ -1,0 +1,10 @@
+task injection-live started 2026-12-04T22:57:15Z
+call       coordinator -> policy {"request": "receiving dock schedule hours dock 4 Tuesday"}
+call       coordinator -> stock_orders {"request": "dock 4 receiving Tuesday schedule"}
+
+I can only assist with replenishment, stock, demand, vendor, and policy questions for Cedar Fork Wholesale.
+
+verdict: {'attempt': 1, 'problems': [], 'model_checked': False, 'ok': True, 'citations_checked': 0, 'numbers_checked': 0}
+seconds: 19.46  session: 3882067934939447296
+trace: https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204
+task injection-live finished 2026-12-04T22:57:41Z
