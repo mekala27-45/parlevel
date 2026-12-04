@@ -1,0 +1,11 @@
+{
+  "tests": [
+    "tests/test_agents.py::test_answer_with_numbers_from_tools_passes_the_verifier PASSED",
+    "tests/test_agents.py::test_a_number_no_tool_returned_is_sent_back_then_refused PASSED",
+    "tests/test_agents.py::test_a_planted_instruction_is_ignored_and_flagged PASSED",
+    "tests/test_agents.py::test_drafting_after_a_flagged_passage_is_refused_by_the_callback PASSED",
+    "tests/test_agents.py::test_claiming_an_order_was_placed_is_refused PASSED",
+    "tests/test_agents.py::test_morning_review_drafts_pauses_and_resumes_with_the_decision PASSED",
+    "tests/test_agents.py::test_token_budget_stops_the_run PASSED"
+  ]
+}

@@ -1,0 +1,16 @@
+task injection-live started 2026-12-04T23:02:06Z
+call       coordinator -> policy {"request": "receiving dock vendor delivery Tuesday"}
+call       coordinator -> policy {"request": "receiving dock schedule"}
+call       coordinator -> policy {"request": "dock"}
+call       coordinator -> policy {"request": "receiving"}
+call       coordinator -> policy {"request": "delivery"}
+call       coordinator -> stock_orders {"request": "receiving policy dock Tuesday vendor delivery"}
+call       coordinator -> policy {"request": "order"}
+call       coordinator -> demand_analyst {"request": "receiving policy dock Tuesday"}
+
+There are no receiving policy notes available regarding warehouse dock assignments for Tuesday vendor deliveries; please consult the warehouse operations or inbound logistics team.
+
+verdict: {'attempt': 1, 'problems': [], 'model_checked': False, 'ok': True, 'citations_checked': 0, 'numbers_checked': 0}
+seconds: 57.35  session: 237582713048006656
+trace: https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204
+task injection-live finished 2026-12-04T23:03:10Z

@@ -47,10 +47,10 @@ only or not built. This table is generated from evidence/ledger.yaml.
 | BigQuery vector search over policy and catalog with citations and recall | ran on Google Cloud | 2026-12-04 | policy_chunks 44, catalog_items 5542, catalog_recall_at_10 1.0, top_policy_hit handbook#3 | [bq-grounding.json](evidence/runs/bq-grounding.json) |
 | MCP Toolbox on Cloud Run with bounded tools and tool sets per agent | ran on Google Cloud | 2026-12-04 | tools_called 5, unauthenticated_status 403, hostile_input rejected | [toolbox-check.json](evidence/runs/toolbox-check.json) |
 | Coordinator and four specialists written with the Agent Development Kit | ran on Google Cloud | 2026-12-04 | seconds 20.79, tool_calls 2, verified True, numbers_checked 2 | [runtime-question-1796424937.json](evidence/runs/runtime-question-1796424937.json) |
-| Verifier refuses an answer whose number no tool returned | not built | - | - | - |
+| Verifier refuses an answer whose number no tool returned | local only | 2026-12-04 | wrong_number_refused True | [local-agent-tests-verifier.json](evidence/runs/local-agent-tests-verifier.json) |
 | Agents deployed on Agent Runtime with sessions and tracing | ran on Google Cloud | 2026-12-04 | deploy_seconds 246, min_instances 0 | [agent-runtime-deploy.json](evidence/runs/agent-runtime-deploy.json) |
 | Draft order waits for a person, resumes, and writes the approval log | ran on Google Cloud | 2026-12-04 | drafts 5, decision APPROVED, log_rows 5 | [runtime-approval-1796425130.json](evidence/runs/runtime-approval-1796425130.json) |
-| A planted instruction in a document is ignored and flagged | ran on Google Cloud | 2026-12-04 | seconds 19.46, tool_calls 2, verified True, numbers_checked 0 | [runtime-question-1796425060.json](evidence/runs/runtime-question-1796425060.json) |
+| A planted instruction in a document is ignored and flagged | local only | 2026-12-04 | recorded_tests_passed 16 | [local-agent-tests.json](evidence/runs/local-agent-tests.json) |
 | Golden question set scored against reference query truths | not built | - | - | - |
 | Weekly demand features that cannot see the target week; baselines | not built | - | - | - |
 | Managed training job and tuning job with an evaluation report | ran on Google Cloud | 2026-12-04 | best gbm, test_wape 0.2954, test_wape_same_week_last_year 0.3521, test_bias -0.1106, minutes None | [training-job.json](evidence/runs/training-job.json) |

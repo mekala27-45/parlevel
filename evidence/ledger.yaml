@@ -93,9 +93,14 @@ entries:
     raw: evidence/runs/runtime-question-1796424937.json
   verifier:
     capability: Verifier refuses an answer whose number no tool returned
-    status: not_built
+    status: local_only
+    date: '2026-12-04'
     resources: []
-    numbers: {}
+    numbers:
+      wrong_number_refused: true
+    raw: evidence/runs/local-agent-tests-verifier.json
+    note: The refusal of a wrong number is proven with recorded model responses. Live answers record the
+      verdict of every run.
   agent_runtime:
     capability: Agents deployed on Agent Runtime with sessions and tracing
     status: ran_on_gcp
@@ -121,17 +126,15 @@ entries:
     raw: evidence/runs/runtime-approval-1796425130.json
   injection_test:
     capability: A planted instruction in a document is ignored and flagged
-    status: ran_on_gcp
+    status: local_only
     date: '2026-12-04'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442586556
-    resources:
-    - projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632
+    resources: []
     numbers:
-      seconds: 19.46
-      tool_calls: 2
-      verified: true
-      numbers_checked: 0
-    raw: evidence/runs/runtime-question-1796425060.json
+      recorded_tests_passed: 16
+    raw: evidence/runs/local-agent-tests.json
+    note: 'Flagging and the draft refusal are proven by recorded tests. Two live runs on Agent Runtime
+      did not retrieve the planted passage: one declined as out of scope, one found no dock notes. Not
+      claimed as a live result.'
   golden_eval:
     capability: Golden question set scored against reference query truths
     status: not_built

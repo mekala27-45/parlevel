@@ -1,0 +1,134 @@
+{
+  "question": "Check the receiving policy notes: which dock should a vendor delivery use on a Tuesday?",
+  "planner": "pl-01",
+  "session_id": "237582713048006656",
+  "calls": [
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "args": {
+        "request": "receiving dock vendor delivery Tuesday"
+      },
+      "id": "call_9346532134879548388"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "args": {
+        "request": "receiving dock schedule"
+      },
+      "id": "call_2413414885129790847"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "args": {
+        "request": "dock"
+      },
+      "id": "call_9758759561402732460"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "args": {
+        "request": "receiving"
+      },
+      "id": "call_10096286849559097063"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "args": {
+        "request": "delivery"
+      },
+      "id": "call_16927241357374832822"
+    },
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "args": {
+        "request": "receiving policy dock Tuesday vendor delivery"
+      },
+      "id": "call_6846754251283594553"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "args": {
+        "request": "order"
+      },
+      "id": "call_618221133305795937"
+    },
+    {
+      "agent": "coordinator",
+      "name": "demand_analyst",
+      "args": {
+        "request": "receiving policy dock Tuesday"
+      },
+      "id": "call_4856844716427208241"
+    }
+  ],
+  "responses": [
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "response": "{'result': ''}"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "response": "{'result': ''}"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "response": "{'result': ''}"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "response": "{'result': ''}"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "response": "{'result': ''}"
+    },
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "response": "{'result': 'I do not have access to warehouse dock receiving policies or scheduling guidelines. \\n\\nAs the stock and orders specialist, I cover:\\n- Stock on hand (simulated values)\\n- Stock on order and open purchase orders\\n- Weeks of cover\\n- Vendor purchasing terms\\n- Stockout risk signals\\n\\nFor dock delivery policies, appointment windows, or Tuesday receiving schedules, please check with the warehouse operations or inbound logistics team. If you need information on vendor terms or specific incoming purchase orders expected on Tuesday, please provide the vendor name or PO number and I can look into those details.'}"
+    },
+    {
+      "agent": "coordinator",
+      "name": "policy",
+      "response": "{'result': ''}"
+    },
+    {
+      "agent": "coordinator",
+      "name": "demand_analyst",
+      "response": "{'result': 'I do not have access to warehouse operations or receiving policy information. As the demand analyst for Cedar Fork Wholesale, I can only provide data on store orders, demand history, trends, and top-moving beverage items. \\n\\nPlease check with the warehouse operations or logistics team for details regarding dock receiving policies.'}"
+    }
+  ],
+  "messages": [
+    "There are no receiving policy notes available regarding warehouse dock assignments for Tuesday vendor deliveries; please consult the warehouse operations or inbound logistics team."
+  ],
+  "pause": null,
+  "seconds": 57.35,
+  "state": {
+    "verdict": {
+      "attempt": 1,
+      "problems": [],
+      "model_checked": false,
+      "ok": true,
+      "citations_checked": 0,
+      "numbers_checked": 0
+    },
+    "final": "There are no receiving policy notes available regarding warehouse dock assignments for Tuesday vendor deliveries; please consult the warehouse operations or inbound logistics team.",
+    "injection_flags": [],
+    "drafts": null,
+    "decisions": null,
+    "usage": null
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}

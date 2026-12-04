@@ -1,0 +1,35 @@
+{
+  "tests": [
+    "tests/test_agents.py::test_answer_with_numbers_from_tools_passes_the_verifier PASSED",
+    "tests/test_agents.py::test_a_number_no_tool_returned_is_sent_back_then_refused PASSED",
+    "tests/test_agents.py::test_a_planted_instruction_is_ignored_and_flagged PASSED",
+    "tests/test_agents.py::test_drafting_after_a_flagged_passage_is_refused_by_the_callback PASSED",
+    "tests/test_agents.py::test_claiming_an_order_was_placed_is_refused PASSED",
+    "tests/test_agents.py::test_morning_review_drafts_pauses_and_resumes_with_the_decision PASSED",
+    "tests/test_agents.py::test_token_budget_stops_the_run PASSED",
+    "tests/test_toolbox.py::test_stock_position_is_scoped_to_the_planner SKIPPED",
+    "tests/test_toolbox.py::test_hostile_text_only_ever_arrives_as_a_rejected_parameter SKIPPED",
+    "tests/test_toolbox.py::test_draft_insert_is_idempotent_and_bounded SKIPPED",
+    "tests/test_toolbox.py::test_the_model_cannot_supply_the_planner_id SKIPPED",
+    "tests/test_spanner.py::test_seed_wrote_items_positions_and_rule_signals SKIPPED",
+    "tests/test_spanner.py::test_retrying_a_draft_insert_never_creates_a_second_draft SKIPPED",
+    "tests/test_spanner.py::test_approval_changes_status_and_logs_the_evidence_hash SKIPPED",
+    "tests/test_spanner.py::test_a_planner_cannot_decide_another_planners_draft SKIPPED",
+    "tests/test_spanner.py::test_zero_cases_is_rejected_by_the_schema SKIPPED",
+    "=================== 7 passed, 9 skipped, 6 warnings in 1.48s ===================",
+    "tests/test_toolbox.py::test_stock_position_is_scoped_to_the_planner PASSED",
+    "tests/test_toolbox.py::test_hostile_text_only_ever_arrives_as_a_rejected_parameter PASSED",
+    "tests/test_toolbox.py::test_draft_insert_is_idempotent_and_bounded PASSED",
+    "tests/test_toolbox.py::test_the_model_cannot_supply_the_planner_id PASSED",
+    "tests/test_spanner.py::test_seed_wrote_items_positions_and_rule_signals PASSED",
+    "tests/test_spanner.py::test_retrying_a_draft_insert_never_creates_a_second_draft PASSED",
+    "tests/test_spanner.py::test_approval_changes_status_and_logs_the_evidence_hash PASSED",
+    "tests/test_spanner.py::test_a_planner_cannot_decide_another_planners_draft PASSED",
+    "tests/test_spanner.py::test_zero_cases_is_rejected_by_the_schema PASSED",
+    "============================== 9 passed in 2.65s ==============================="
+  ],
+  "live_runs": [
+    "evidence/runs/runtime-question-1796425060.json",
+    "evidence/runs/runtime-question-1796425389.json"
+  ]
+}
