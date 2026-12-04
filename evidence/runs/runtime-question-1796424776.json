@@ -1,0 +1,28 @@
+{
+  "question": "How many cases of item 18006 are on hand, and how many weeks of cover is that?",
+  "planner": "pl-01",
+  "session_id": "8703171336039563264",
+  "calls": [
+    {
+      "agent": "coordinator",
+      "name": "stock_orders",
+      "args": {
+        "request": "Item 18006 stock on hand and weeks of cover"
+      },
+      "id": "call_11134939496303362930"
+    }
+  ],
+  "responses": [],
+  "messages": [],
+  "pause": null,
+  "seconds": 4.95,
+  "state": {
+    "verdict": null,
+    "final": null,
+    "injection_flags": null,
+    "drafts": null,
+    "decisions": null,
+    "usage": null
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}
