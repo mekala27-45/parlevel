@@ -54,7 +54,7 @@ only or not built. This table is generated from evidence/ledger.yaml.
 | Golden question set scored against reference query truths | not built | - | - | - |
 | Weekly demand features that cannot see the target week; baselines | not built | - | - | - |
 | Managed training job and tuning job with an evaluation report | ran on Google Cloud | 2026-12-04 | best gbm, test_wape 0.2954, test_wape_same_week_last_year 0.3521, test_bias -0.1106, minutes None | [training-job.json](evidence/runs/training-job.json) |
-| Pipeline with a promotion gate, model registry and online endpoint | not built | - | - | - |
+| Pipeline with a promotion gate, model registry and online endpoint | ran on Google Cloud | 2026-12-04 | deploy_minutes 22.4, replicas 1 | [endpoint-deploy.json](evidence/runs/endpoint-deploy.json) |
 | Training and serving preprocessing parity test against the endpoint | not built | - | - | - |
 | Dataflow stream with state, timers and RunInference; counts reconcile | not built | - | - | - |
 | AlloyDB decision memory with a tuned ScaNN index and a cache | not built | - | - | - |

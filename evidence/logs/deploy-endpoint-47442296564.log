@@ -1,0 +1,61 @@
+task deploy-endpoint started 2026-12-04T22:55:10Z
+Adding credentials for: us-central1-docker.pkg.dev
+Docker configuration file updated.
+3.12-slim: Pulling from library/python
+286d8c291daa: Pulling fs layer
+40748add9f4f: Pulling fs layer
+30cf67d7101c: Pulling fs layer
+e3e428093f5e: Pulling fs layer
+286d8c291daa: Download complete
+30cf67d7101c: Download complete
+e3e428093f5e: Download complete
+21a336b2ac9e: Download complete
+40748add9f4f: Download complete
+111e8faa2bc5: Download complete
+40748add9f4f: Pull complete
+30cf67d7101c: Pull complete
+286d8c291daa: Pull complete
+e3e428093f5e: Pull complete
+Digest: sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+Status: Downloaded newer image for python:3.12-slim
+docker.io/library/python:3.12-slim
+The push refers to repository [us-central1-docker.pkg.dev/parlevel-am-1204/parlevel/python]
+40748add9f4f: Unavailable
+30cf67d7101c: Unavailable
+e3e428093f5e: Unavailable
+286d8c291daa: Unavailable
+30cf67d7101c: Unavailable
+e3e428093f5e: Unavailable
+286d8c291daa: Unavailable
+40748add9f4f: Unavailable
+e3e428093f5e: Unavailable
+286d8c291daa: Unavailable
+40748add9f4f: Unavailable
+30cf67d7101c: Unavailable
+286d8c291daa: Unavailable
+30cf67d7101c: Unavailable
+e3e428093f5e: Unavailable
+e3e428093f5e: Unavailable
+286d8c291daa: Pushed
+30cf67d7101c: Pushed
+40748add9f4f: Pushed
+e3e428093f5e: Pushed
+3.12-slim: digest: sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217 size: 1746
+
+ Info -> Not all multiplatform-content is present and only the available single-platform image was pushed
+         [31msha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016[0m -> [32msha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217[0m
+Creating Model
+Create Model backing LRO: projects/264863945418/locations/us-central1/models/3512166144314179584/operations/8602936965538512896
+Model created. Resource name: projects/264863945418/locations/us-central1/models/3512166144314179584@1
+To use this Model in another session:
+model = aiplatform.Model('projects/264863945418/locations/us-central1/models/3512166144314179584@1')
+Creating Endpoint
+Create Endpoint backing LRO: projects/264863945418/locations/us-central1/endpoints/7177995085924007936/operations/455467842788130816
+Endpoint created. Resource name: projects/264863945418/locations/us-central1/endpoints/7177995085924007936
+To use this Endpoint in another session:
+endpoint = aiplatform.Endpoint('projects/264863945418/locations/us-central1/endpoints/7177995085924007936')
+Deploying Model projects/264863945418/locations/us-central1/models/3512166144314179584 to Endpoint : projects/264863945418/locations/us-central1/endpoints/7177995085924007936
+Deploy Endpoint model backing LRO: projects/264863945418/locations/us-central1/endpoints/7177995085924007936/operations/4103383540958232576
+Endpoint model deployed. Resource name: projects/264863945418/locations/us-central1/endpoints/7177995085924007936
+deployed projects/264863945418/locations/us-central1/models/3512166144314179584 to projects/264863945418/locations/us-central1/endpoints/7177995085924007936 in 22.4 min
+task deploy-endpoint finished 2026-12-04T23:22:46Z
