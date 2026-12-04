@@ -43,12 +43,12 @@ only or not built. This table is generated from evidence/ledger.yaml.
 | Workflows sign in to Google Cloud with no key; budget alerts exist | ran on Google Cloud | 2026-12-04 | user_managed_keys 0, service_accounts 7 | [bootstrap-check.json](evidence/runs/bootstrap-check.json) |
 | Curated BigQuery tables with quality counts and a quarantine table | ran on Google Cloud | 2026-12-04 | curated_rows 34006087, quarantined_rows 10752, unaccounted_rows 0, stores 3431, items 15629, vendors 532 | [bq-curation.json](evidence/runs/bq-curation.json) |
 | Every named query runs under a byte limit; dry run check in CI | not built | - | - | - |
-| Spanner operations schema with an idempotent draft insert | not built | - | - | - |
+| Spanner operations schema with an idempotent draft insert | ran on Google Cloud | 2026-12-04 | planners 3, vendors 103, items 2000, risk_signals 2000, at_risk_over_0_5 408, item_planners_in_bigquery 15629 | [spanner-seed.json](evidence/runs/spanner-seed.json) |
 | BigQuery vector search over policy and catalog with citations and recall | not built | - | - | - |
 | MCP Toolbox on Cloud Run with bounded tools and tool sets per agent | not built | - | - | - |
 | Coordinator and four specialists written with the Agent Development Kit | not built | - | - | - |
 | Verifier refuses an answer whose number no tool returned | not built | - | - | - |
-| Agents deployed on Agent Runtime with sessions and tracing | not built | - | - | - |
+| Agents deployed on Agent Runtime with sessions and tracing | ran on Google Cloud | 2026-12-04 | deploy_seconds 246, min_instances 0 | [agent-runtime-deploy.json](evidence/runs/agent-runtime-deploy.json) |
 | Draft order waits for a person, resumes, and writes the approval log | not built | - | - | - |
 | A planted instruction in a document is ignored and flagged | not built | - | - | - |
 | Golden question set scored against reference query truths | not built | - | - | - |

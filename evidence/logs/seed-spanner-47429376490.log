@@ -1,0 +1,3 @@
+task seed-spanner started 2026-12-04T21:31:31Z
+{'planners': 3, 'vendors': 103, 'items': 2000, 'risk_signals': 2000, 'at_risk_over_0_5': 408, 'item_planners_in_bigquery': 15629}
+task seed-spanner finished 2026-12-04T21:31:42Z
