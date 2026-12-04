@@ -88,6 +88,7 @@ module = [
     "pg8000.*",
     "agentplatform.*",
     "agentplatform",
+    "hypertune",
     "sqlalchemy.*",
 ]
 ignore_missing_imports = true

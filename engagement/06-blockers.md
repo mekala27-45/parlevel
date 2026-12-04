@@ -13,3 +13,4 @@ long it took and where the answer came from.
 | 12-04 23:24 | identity tokens in workflows | fetch_id_token (no federated support); gcloud impersonating itself (needs token creator on itself); then generateIdToken from the federated principal | 30 min | IAM error text and the google-auth source |
 | 12-04 23:58 | BigQuery tools missing from Toolbox, no warning | four check runs; Cloud Run logs showed "Initialized 4 tools" | 40 min | Toolbox docs: a readOnly BigQuery source hides bigquery-sql tools without readOnlyHint |
 | 12-05 00:20 | Agent Runtime 404 on gemini-flash-latest | runtime warnings task; found my config edit never applied | 20 min | Agent Runtime logs |
+| 12-05 00:35 | Agent Runtime: 403 "Access requires an eligible paid billing account" on Gemini 3.8 Flash | read the full runtime traceback through a log task | 15 min | the error text; the trial account must be upgraded (Money A) |

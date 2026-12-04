@@ -54,6 +54,7 @@ case "${task}" in
   single-vs-multi) python -m parlevel.evals.runner --live --compare-single ;;
   compare-models) python -m parlevel.evals.compare ;;
   train) python -m parlevel.model.train_job ;;
+  features) python -c "from parlevel.data import bq; bq.run('f01_features')" ;;
   tune) python -m parlevel.model.train_job --tune ;;
   run-pipeline) python -m parlevel.model.pipeline run ;;
   deploy-endpoint) bash infra/up.sh ml ;;
