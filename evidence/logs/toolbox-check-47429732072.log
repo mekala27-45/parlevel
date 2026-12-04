@@ -1,0 +1,34 @@
+task toolbox-check started 2026-12-04T21:33:43Z
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/toolbox_check.py", line 145, in <module>
+    main()
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/toolbox_check.py", line 121, in main
+    payload = asyncio.run(check(as_of))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/toolbox_check.py", line 88, in check
+    results = [await c for c in calls]
+               ^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/toolbox_check.py", line 62, in _call
+    token = identity_token(url)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/data/toolbox_check.py", line 56, in identity_token
+    return str(id_token.fetch_id_token(google.auth.transport.requests.Request(), audience))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/oauth2/id_token.py", line 451, in fetch_id_token
+    id_token_credentials = fetch_id_token_credentials(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/oauth2/id_token.py", line 392, in fetch_id_token_credentials
+    raise exceptions.DefaultCredentialsError(
+google.auth.exceptions.DefaultCredentialsError: Neither metadata server or valid service account credentials are found.
+sys:1: RuntimeWarning: coroutine '_call' was never awaited
