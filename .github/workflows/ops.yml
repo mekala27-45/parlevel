@@ -31,7 +31,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: ops-${{ github.ref }}
+  group: ops-${{ inputs.task || github.run_id }}
   cancel-in-progress: false
 
 jobs:
