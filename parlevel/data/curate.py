@@ -39,16 +39,24 @@ def source_schema() -> list[dict[str, str]]:
     ]
 
 
-def ensure_private_dataset() -> None:
+DATASETS = {
+    "": "Parlevel personal project: curated public order data, features and grounding tables.",
+    "_test": "Parlevel SQL tests on small fixture tables.",
+    "_private": "Private: the real vendor to neutral code mapping. Not shared with any runtime.",
+}
+
+
+def ensure_datasets() -> None:
     from google.cloud import bigquery
 
     cfg = settings()
     client = bigquery.Client(project=cfg.project_id)
-    ds = bigquery.Dataset(f"{cfg.dataset_ref}_private")
-    ds.location = cfg.bq_location
-    ds.labels = {"app": "parlevel"}
-    ds.description = "Private: the real vendor to neutral code mapping. Not shared with any runtime."
-    client.create_dataset(ds, exists_ok=True)
+    for suffix, description in DATASETS.items():
+        ds = bigquery.Dataset(f"{cfg.dataset_ref}{suffix}")
+        ds.location = cfg.bq_location
+        ds.labels = {"app": "parlevel"}
+        ds.description = description
+        client.create_dataset(ds, exists_ok=True)
 
 
 def reconcile(counts: dict[str, Any]) -> dict[str, Any]:
@@ -66,7 +74,7 @@ def reconcile(counts: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> None:
     cfg = settings()
-    ensure_private_dataset()
+    ensure_datasets()
     timings: dict[str, Any] = {}
     for name in STEPS:
         started = time.monotonic()
