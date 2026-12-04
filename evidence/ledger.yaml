@@ -91,6 +91,8 @@ entries:
       verified: true
       numbers_checked: 2
     raw: evidence/runs/runtime-question-1796424937.json
+    note: The verified answer cited the vendor terms document through the policy specialist; the Spanner
+      tool call in that run did not return data (see golden_eval note).
   verifier:
     capability: Verifier refuses an answer whose number no tool returned
     status: local_only
@@ -137,9 +139,22 @@ entries:
       claimed as a live result.'
   golden_eval:
     capability: Golden question set scored against reference query truths
-    status: not_built
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442582363
     resources: []
-    numbers: {}
+    numbers:
+      questions: 60
+      accuracy: 0.067
+      held_out_accuracy: 0.05
+      median_seconds: 40.2
+      cost_usd_per_question: 0.0
+    raw: evidence/runs/golden-eval-20261204T2257.json
+    note: 'First full run, 2026-12-04. Accuracy is low and the cause is known: inside Agent Runtime the
+      tools that take secure parameters (planner id, planning date) often failed, so the agents answered
+      that records were unavailable. The verifier passed those honest answers and refused 17 runs that
+      hit the step cap. Policy search, which takes no secure parameter, worked. Fix is the next step;
+      this run is the baseline the regression gate replays.'
   features_no_leak:
     capability: Weekly demand features that cannot see the target week; baselines
     status: not_built
