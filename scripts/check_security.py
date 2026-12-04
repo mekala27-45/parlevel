@@ -64,7 +64,8 @@ def scan_tools(docs: list[dict[str, object]]) -> list[str]:
     for doc in docs:
         if doc.get("kind") not in {"toolset", "group"}:
             continue
-        members = set(map(str, doc.get("tools") or []))
+        raw_members = doc.get("tools") or []
+        members = {str(m) for m in raw_members} if isinstance(raw_members, list) else set()
         writes = members & WRITE_TOOLS
         if writes and doc.get("name") != "order_drafter":
             found.append(f"toolset {doc.get('name')}: holds write tool {sorted(writes)}")

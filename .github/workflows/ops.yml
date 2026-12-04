@@ -1,0 +1,82 @@
+name: ops
+
+# One entry point for every cloud task. Start it from the Actions tab, from the small
+# named workflows that call it, or by committing a task name to ops/request.txt.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: task name from ops/tasks.sh
+        required: true
+      arg:
+        description: optional argument, for example a question for ask
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      task:
+        type: string
+        required: true
+      arg:
+        type: string
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths: [ops/request.txt]
+
+permissions:
+  contents: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: ops-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: pick task
+        id: pick
+        env:
+          INPUT_TASK: ${{ inputs.task }}
+          INPUT_ARG: ${{ inputs.arg }}
+        run: |
+          task="$INPUT_TASK"
+          arg="$INPUT_ARG"
+          case "$task" in *[!a-z0-9-]*) echo "bad task name" >&2; exit 2 ;; esac
+          if [ -z "$task" ]; then
+            task="$(head -n1 ops/request.txt | cut -d' ' -f1)"
+            arg="$(head -n1 ops/request.txt | cut -s -d' ' -f2-)"
+            case "$task" in *[!a-z0-9-]*) echo "bad task name" >&2; exit 2 ;; esac
+          fi
+          echo "task=$task" >> "$GITHUB_OUTPUT"
+          { echo "arg<<ARG_END"; echo "$arg"; echo "ARG_END"; } >> "$GITHUB_OUTPUT"
+          echo "extras=$(bash ops/tasks.sh --extras "$task")" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/gcp
+        with:
+          extras: ${{ steps.pick.outputs.extras }}
+      - name: run ${{ steps.pick.outputs.task }}
+        env:
+          PARLEVEL_WORKFLOW_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TASK_ARG: ${{ steps.pick.outputs.arg }}
+        run: |
+          mkdir -p evidence/logs
+          log="evidence/logs/${{ steps.pick.outputs.task }}-${{ github.run_id }}.log"
+          set -o pipefail
+          bash ops/tasks.sh "${{ steps.pick.outputs.task }}" "$TASK_ARG" 2>&1 | tee "$log"
+      - name: push evidence branch
+        if: always()
+        run: |
+          git config user.name "parlevel-ops"
+          git config user.email "ops@users.noreply.github.com"
+          branch="ops/${{ steps.pick.outputs.task }}-${{ github.run_id }}"
+          git checkout -b "$branch"
+          git add -A evidence README.md site 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no evidence changes"; exit 0; fi
+          git commit -m "record ${{ steps.pick.outputs.task }} run ${{ github.run_id }}"
+          git push origin "$branch"

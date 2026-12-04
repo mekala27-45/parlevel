@@ -58,8 +58,7 @@ def load(path: Path = LEDGER_PATH) -> Ledger:
 def save(ledger: Ledger, path: Path = LEDGER_PATH) -> None:
     payload = {
         "entries": {
-            k: v.model_dump(exclude_none=True, exclude_defaults=False)
-            for k, v in ledger.entries.items()
+            k: v.model_dump(exclude_none=True, exclude_defaults=False) for k, v in ledger.entries.items()
         }
     }
     header = (
@@ -114,8 +113,7 @@ def render_table(ledger: Ledger) -> str:
         numbers = ", ".join(f"{k} {_cell(v)}" for k, v in entry.numbers.items()) or "-"
         raw = f"[{Path(entry.raw).name}]({entry.raw})" if entry.raw else "-"
         lines.append(
-            f"| {entry.capability} | {STATUS_LABEL[entry.status]} | {entry.date or '-'} "
-            f"| {numbers} | {raw} |"
+            f"| {entry.capability} | {STATUS_LABEL[entry.status]} | {entry.date or '-'} | {numbers} | {raw} |"
         )
     return "\n".join(lines)
 

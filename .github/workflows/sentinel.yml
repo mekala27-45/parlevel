@@ -1,0 +1,39 @@
+name: sentinel
+
+# Daily: list anything billable that is still up, and open an issue if something is.
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: skip until bootstrap ran
+        id: ready
+        run: test -f infra/project.env && echo "ok=true" >> "$GITHUB_OUTPUT" || echo "ok=false" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/gcp
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          extras: ""
+      - name: list billable resources
+        if: steps.ready.outputs.ok == 'true'
+        id: list
+        run: |
+          python -m parlevel.infra.billable --table | tee billable.txt
+          if grep -q "nothing billable is up" billable.txt; then echo "up=false" >> "$GITHUB_OUTPUT"; else echo "up=true" >> "$GITHUB_OUTPUT"; fi
+      - name: open an issue
+        if: steps.list.outputs.up == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Billable resources still up on $(date -u +%F)" \
+            --body "$(printf 'The sentinel found resources that bill while idle.\n\n```\n%s\n```\n\nRun the down workflow.' "$(cat billable.txt)")"

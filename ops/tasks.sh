@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Every cloud task the ops workflow can run. Usage: ops/tasks.sh TASK [ARG]
+#        ops/tasks.sh --extras TASK   prints the uv extras the task needs
+set -euo pipefail
+
+if [ "${1:-}" = "--extras" ]; then
+  case "${2:-}" in
+    train|tune|run-pipeline|deploy-endpoint|parity|compare-models) echo "ml" ;;
+    stream-demo) echo "stream" ;;
+    tune-memory|memory-up) echo "memory deploy" ;;
+    *) echo "deploy" ;;
+  esac
+  exit 0
+fi
+
+task="${1:?task}"
+arg="${2:-}"
+echo "task ${task} started $(date -u +%FT%TZ)"
+
+case "${task}" in
+  bootstrap-check) python -m parlevel.infra.check ;;
+  discover-models) python -m parlevel.infra.models ;;
+  core-up) bash infra/up.sh core ;;
+  curate) python -m parlevel.data.curate ;;
+  dry-run-queries) python -m parlevel.data.bq dry-run-all ;;
+  sql-tests) python -m parlevel.data.sqltest ;;
+  seed-spanner) python -m parlevel.data.spanner_seed ;;
+  grounding) python -m parlevel.data.grounding build ;;
+  deploy-core)
+    bash infra/up.sh core
+    python -m parlevel.data.toolbox_check
+    python scripts/deploy_runtime.py
+    ;;
+  deploy-runtime) python scripts/deploy_runtime.py ;;
+  ask) python scripts/ask.py --record "${arg}" ;;
+  morning-review) python scripts/ask.py --morning-review --record ;;
+  run-evals) python -m parlevel.evals.runner --live ;;
+  single-vs-multi) python -m parlevel.evals.runner --live --compare-single ;;
+  compare-models) python -m parlevel.evals.compare ;;
+  train) python -m parlevel.model.train_job ;;
+  tune) python -m parlevel.model.train_job --tune ;;
+  run-pipeline) python -m parlevel.model.pipeline run ;;
+  deploy-endpoint) bash infra/up.sh ml ;;
+  parity) python -m parlevel.model.parity ;;
+  stream-demo) bash infra/stream_demo.sh ;;
+  memory-up) bash infra/up.sh memory ;;
+  tune-memory) python -m parlevel.memory.tune ;;
+  cost-report) python -m parlevel.infra.cost ;;
+  down) bash infra/down.sh ;;
+  nuke) bash infra/down.sh nuke ;;
+  *) echo "unknown task ${task}" >&2; exit 2 ;;
+esac
+echo "task ${task} finished $(date -u +%FT%TZ)"
