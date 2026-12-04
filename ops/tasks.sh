@@ -36,8 +36,8 @@ case "${task}" in
   morning-review) python scripts/ask.py --morning-review --record ;;
   toolbox-check) python -m parlevel.data.toolbox_check ;;
   runtime-logs)
-    gcloud logging read 'resource.type="aiplatform.googleapis.com/ReasoningEngine" AND severity>=WARNING' \
-      --limit=12 --freshness=1h --format='value(textPayload)' | tail -c 6000
+    gcloud logging read 'resource.type="aiplatform.googleapis.com/ReasoningEngine"' \
+      --limit=40 --freshness=20m --format='value(timestamp,severity,textPayload)' | cut -c1-260
     ;;
   toolbox-logs)
     gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="toolbox-read" AND (textPayload:"Initialized" OR textPayload:"WARN" OR textPayload:"bigquery" OR textPayload:"BigQuery")' \
