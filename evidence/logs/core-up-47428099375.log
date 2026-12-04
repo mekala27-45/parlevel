@@ -1,0 +1,47 @@
+task core-up started 2026-12-04T21:23:35Z
+
+== bigquery datasets
+granted READER on parlevel to parlevel-bq-reader
+granted READER on parlevel to parlevel-pipeline
+granted WRITER on parlevel to parlevel-dataflow
+
+== spanner free trial instance
+Creating instance...
+......done.
+Creating database...
+......done.
+Updated IAM policy for database [parlevel].
+Updated IAM policy for database [parlevel].
+Updated IAM policy for database [parlevel].
+Updated IAM policy for database [parlevel].
+
+== toolbox services
+Created secret [toolbox-read-tools].
+Created version [1] of the secret [toolbox-read-tools].
+Updated IAM policy for secret [toolbox-read-tools].
+Deploying container to Cloud Run service [toolbox-read] in project [parlevel-am-1204] region [us-central1]
+Deploying new service...
+Creating Revision............................................................................................................................done
+Routing traffic.....done
+Done.
+Service [toolbox-read] revision [toolbox-read-00001-4s5] has been deployed and is serving 100 percent of traffic.
+Service URL: https://toolbox-read-264863945418.us-central1.run.app
+Proxy locally with: gcloud run services proxy toolbox-read --region us-central1 --project parlevel-am-1204
+Updated IAM policy for service [toolbox-read].
+Updated IAM policy for service [toolbox-read].
+https://toolbox-read-vef7kvru7a-uc.a.run.app
+Created secret [toolbox-write-tools].
+Created version [1] of the secret [toolbox-write-tools].
+Updated IAM policy for secret [toolbox-write-tools].
+Deploying container to Cloud Run service [toolbox-write] in project [parlevel-am-1204] region [us-central1]
+Deploying new service...
+Creating Revision.....................................................................................done
+Routing traffic.....done
+Done.
+Service [toolbox-write] revision [toolbox-write-00001-d98] has been deployed and is serving 100 percent of traffic.
+Service URL: https://toolbox-write-264863945418.us-central1.run.app
+Proxy locally with: gcloud run services proxy toolbox-write --region us-central1 --project parlevel-am-1204
+Updated IAM policy for service [toolbox-write].
+Updated IAM policy for service [toolbox-write].
+https://toolbox-write-vef7kvru7a-uc.a.run.app
+task core-up finished 2026-12-04T21:24:34Z
