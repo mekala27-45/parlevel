@@ -1,0 +1,8 @@
+task toolbox-check started 2026-12-04T21:50:58Z
+risk_signals: 278 ms [{"ItemNumber":"21480","ItemName":"BENCHMARK OLD NO 8","VendorCode":"Vendor 002","Score":1,"Reason":"cover 0.0 weeks against 2.43 weeks of lead time plus safety
+?: - ms failed: 'search_policy not in toolset policy: it holds []'
+?: - ms failed: 'top_movers not in toolset demand_analyst: it holds []'
+?: - ms failed: 'search_catalog not in toolset demand_analyst: it holds []'
+stock_position: - ms accepted
+unauthenticated call status: 403
+task toolbox-check finished 2026-12-04T21:51:04Z

@@ -1,0 +1,39 @@
+{
+  "as_of": "2026-05-01",
+  "read_url": "https://toolbox-read-vef7kvru7a-uc.a.run.app",
+  "write_url": "https://toolbox-write-vef7kvru7a-uc.a.run.app",
+  "calls": [
+    {
+      "tool": "risk_signals",
+      "args": {
+        "min_score": 0.5,
+        "max_rows": 5
+      },
+      "ms": 278,
+      "result": "[{\"ItemNumber\":\"21480\",\"ItemName\":\"BENCHMARK OLD NO 8\",\"VendorCode\":\"Vendor 002\",\"Score\":1,\"Reason\":\"cover 0.0 weeks against 2.43 weeks of lead time plus safety\",\"ModelVersion\":\"rule-v0 (cover against lead time, before the demand model)\",\"EventTime\":\"2026-12-04T21:31:35.928661Z\"},{\"ItemNumber\":\"80129\",\"ItemName\":\"EZRA BROOKS BOURBON CREAM\",\"VendorCode\":\"Vendor 006\",\"Score\":0.923,\"Reason\":\"cover 0.46 weeks against 3.0 weeks of lead time plus safety\",\"ModelVersion\":\"rule-v0 (cover against lead time, before the demand model)\",\"EventTime\":\"2026-12-04T21:31:35.928661Z\"},{\"ItemNumber\":\"27175\",\"ItemN"
+    },
+    {
+      "tool": "?",
+      "args": {},
+      "result": "failed: 'search_policy not in toolset policy: it holds []'"
+    },
+    {
+      "tool": "?",
+      "args": {},
+      "result": "failed: 'top_movers not in toolset demand_analyst: it holds []'"
+    },
+    {
+      "tool": "?",
+      "args": {},
+      "result": "failed: 'search_catalog not in toolset demand_analyst: it holds []'"
+    },
+    {
+      "tool": "stock_position",
+      "args": {
+        "item_number": "1 OR 1=1"
+      },
+      "result": "accepted"
+    }
+  ],
+  "unauthenticated_status": "403"
+}
