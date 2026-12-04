@@ -34,7 +34,9 @@ def remote_app() -> Any:
 
     cfg = settings()
     client = agentplatform.Client(project=cfg.project_id, location=cfg.region)
-    return client.agent_engines.get(name=runtime_resource())
+    # The Agent Platform SDK 2.x names the collection runtimes (formerly agent_engines).
+    collection = getattr(client, "runtimes", None) or client.agent_engines
+    return collection.get(name=runtime_resource())
 
 
 def summarize(event: dict[str, Any], out: dict[str, Any]) -> None:
