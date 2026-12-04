@@ -54,7 +54,7 @@ only or not built. This table is generated from evidence/ledger.yaml.
 | Golden question set scored against reference query truths | not built | - | - | - |
 | Weekly demand features that cannot see the target week; baselines | not built | - | - | - |
 | Managed training job and tuning job with an evaluation report | ran on Google Cloud | 2026-12-04 | best gbm, test_wape 0.2954, test_wape_same_week_last_year 0.3521, test_bias -0.1106, minutes None | [training-job.json](evidence/runs/training-job.json) |
-| Pipeline with a promotion gate, model registry and online endpoint | ran on Google Cloud | 2026-12-04 | deploy_minutes 22.4, replicas 1 | [endpoint-deploy.json](evidence/runs/endpoint-deploy.json) |
+| Pipeline with a promotion gate, model registry and online endpoint | not built | - | - | - |
 | Training and serving preprocessing parity test against the endpoint | not built | - | - | - |
 | Dataflow stream with state, timers and RunInference; counts reconcile | not built | - | - | - |
 | AlloyDB decision memory with a tuned ScaNN index and a cache | not built | - | - | - |
@@ -62,6 +62,7 @@ only or not built. This table is generated from evidence/ledger.yaml.
 | Single agent against multi agent on the same questions | not built | - | - | - |
 | Cost report from the real bill | not built | - | - | - |
 | tuning_job | ran on Google Cloud | 2026-12-04 | trials 8, best_val_wape 0.2915 | [tuning-job.json](evidence/runs/tuning-job.json) |
+| Model registry and an online endpoint serving the trained model | ran on Google Cloud | 2026-12-04 | deploy_minutes 22.4, replicas 1 | [endpoint-deploy.json](evidence/runs/endpoint-deploy.json) |
 <!-- ledger:end -->
 
 ## How AI tools were used
