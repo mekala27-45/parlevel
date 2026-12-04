@@ -113,6 +113,9 @@ def main() -> None:
         print(f"call  {c['agent']:>16} -> {c['name']} {json.dumps(c['args'])[:160]}")
     for m in out["messages"]:
         print(f"\n{m}\n")
+    if not out["messages"]:
+        for raw in out.get("raw_events", [])[:10]:
+            print(f"event {raw}")
     print(f"verdict: {out['state'].get('verdict')}")
     print(f"seconds: {out['seconds']}  session: {out['session_id']}\ntrace: {out['trace_link']}")
     if out["pause"]:

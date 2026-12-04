@@ -35,6 +35,10 @@ case "${task}" in
   ask) python scripts/ask.py --record "${arg}" ;;
   morning-review) python scripts/ask.py --morning-review --record ;;
   toolbox-check) python -m parlevel.data.toolbox_check ;;
+  runtime-logs)
+    gcloud logging read 'resource.type="aiplatform.googleapis.com/ReasoningEngine" AND severity>=WARNING' \
+      --limit=25 --freshness=1h --format='value(timestamp,severity,textPayload,jsonPayload.message)' | cut -c1-600
+    ;;
   toolbox-logs)
     gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="toolbox-read" AND (textPayload:"Initialized" OR textPayload:"WARN" OR textPayload:"bigquery" OR textPayload:"BigQuery")' \
       --limit=40 --freshness=3h --format='value(timestamp,textPayload)' | grep -v wildcard | cut -c1-500
