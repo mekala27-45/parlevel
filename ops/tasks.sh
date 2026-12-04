@@ -37,7 +37,7 @@ case "${task}" in
   toolbox-check) python -m parlevel.data.toolbox_check ;;
   runtime-logs)
     gcloud logging read 'resource.type="aiplatform.googleapis.com/ReasoningEngine" AND severity>=WARNING' \
-      --limit=25 --freshness=1h --format='value(timestamp,severity,textPayload,jsonPayload.message)' | cut -c1-600
+      --limit=12 --freshness=1h --format='value(textPayload)' | tail -c 6000
     ;;
   toolbox-logs)
     gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="toolbox-read" AND (textPayload:"Initialized" OR textPayload:"WARN" OR textPayload:"bigquery" OR textPayload:"BigQuery")' \
