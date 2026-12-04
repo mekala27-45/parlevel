@@ -101,9 +101,16 @@ entries:
     raw: evidence/runs/agent-runtime-deploy.json
   approval_flow:
     capability: Draft order waits for a person, resumes, and writes the approval log
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442589817
+    resources:
+    - projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632
+    numbers:
+      drafts: 5
+      decision: APPROVED
+      log_rows: 5
+    raw: evidence/runs/runtime-approval-1796425130.json
   injection_test:
     capability: A planted instruction in a document is ignored and flagged
     status: not_built

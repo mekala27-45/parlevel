@@ -1,0 +1,508 @@
+{
+  "paused_run": {
+    "question": "/morning-review",
+    "planner": "pl-01",
+    "session_id": "2488256626826412032",
+    "calls": [
+      {
+        "agent": "review_drafter",
+        "name": "stock_position",
+        "args": {
+          "item_number": "21480"
+        },
+        "id": "call_9998984444517587801"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "stock_position",
+        "args": {
+          "item_number": "80129"
+        },
+        "id": "call_9998984444517584966"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "stock_position",
+        "args": {
+          "item_number": "27175"
+        },
+        "id": "call_9998984444517586227"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "stock_position",
+        "args": {
+          "item_number": "18859"
+        },
+        "id": "call_9998984444517587488"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "stock_position",
+        "args": {
+          "item_number": "21460"
+        },
+        "id": "call_9998984444517588749"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "vendor_terms",
+        "args": {
+          "vendor_code": "Vendor 002"
+        },
+        "id": "call_9308431618587906961"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "vendor_terms",
+        "args": {
+          "vendor_code": "Vendor 006"
+        },
+        "id": "call_9308431618587909972"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "open_orders",
+        "args": {
+          "vendor_code": "Vendor 002"
+        },
+        "id": "call_7212273797044025689"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "open_orders",
+        "args": {
+          "vendor_code": "Vendor 006"
+        },
+        "id": "call_7212273797044023460"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "create_draft_order",
+        "args": {
+          "request_id": "req-21480",
+          "item_number": "21480",
+          "cases": 25
+        },
+        "id": "call_7259804734736830186"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "create_draft_order",
+        "args": {
+          "request_id": "req-80129",
+          "item_number": "80129",
+          "cases": 50
+        },
+        "id": "call_7259804734736830139"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "create_draft_order",
+        "args": {
+          "item_number": "27175",
+          "request_id": "req-27175",
+          "cases": 99
+        },
+        "id": "call_7259804734736830092"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "create_draft_order",
+        "args": {
+          "cases": 52,
+          "request_id": "req-18859",
+          "item_number": "18859"
+        },
+        "id": "call_7259804734736830045"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "create_draft_order",
+        "args": {
+          "request_id": "req-21460",
+          "item_number": "21460",
+          "cases": 55
+        },
+        "id": "call_7259804734736829998"
+      },
+      {
+        "agent": "parlevel",
+        "name": "adk_request_input",
+        "args": {
+          "interruptId": "approve_drafts",
+          "payload": {
+            "drafts": [
+              {
+                "OrderId": "draft-f20839f85f61ca146fa86575",
+                "VendorCode": "Vendor 020",
+                "ItemNumber": "27175",
+                "Cases": "99",
+                "Status": "DRAFT"
+              },
+              {
+                "OrderId": "draft-9cc5baf686df278f647b8881",
+                "VendorCode": "Vendor 002",
+                "ItemNumber": "21460",
+                "Cases": "55",
+                "Status": "DRAFT"
+              },
+              {
+                "OrderId": "draft-073b1de11ae1eef89a3a2189",
+                "VendorCode": "Vendor 008",
+                "ItemNumber": "18859",
+                "Cases": "52",
+                "Status": "DRAFT"
+              },
+              {
+                "OrderId": "draft-95e0d66eac70dc425865f29d",
+                "VendorCode": "Vendor 002",
+                "ItemNumber": "21480",
+                "Cases": "25",
+                "Status": "DRAFT"
+              },
+              {
+                "OrderId": "draft-6c9dba77543956053dda6f5f",
+                "VendorCode": "Vendor 006",
+                "ItemNumber": "80129",
+                "Cases": "50",
+                "Status": "DRAFT"
+              }
+            ],
+            "problems": []
+          },
+          "message": "Drafts waiting for your decision:\n- draft-f20839f85f61ca146fa86575: item 27175, Vendor 020, 99 cases\n- draft-9cc5baf686df278f647b8881: item 21460, Vendor 002, 55 cases\n- draft-073b1de11ae1eef89a3a2189: item 18859, Vendor 008, 52 cases\n- draft-95e0d66eac70dc425865f29d: item 21480, Vendor 002, 25 cases\n- draft-6c9dba77543956053dda6f5f: item 80129, Vendor 006, 50 cases\nReply APPROVED or REJECTED with a reason.",
+          "response_schema": {
+            "description": "What the planner sends back when the run pauses.",
+            "properties": {
+              "decision": {
+                "description": "APPROVED or REJECTED",
+                "title": "Decision",
+                "type": "string"
+              },
+              "reason": {
+                "default": "",
+                "description": "Why, in a few words",
+                "title": "Reason",
+                "type": "string"
+              }
+            },
+            "required": [
+              "decision"
+            ],
+            "title": "DraftDecision",
+            "type": "object"
+          }
+        },
+        "id": "approve_drafts"
+      }
+    ],
+    "responses": [
+      {
+        "agent": "review_drafter",
+        "name": "stock_position",
+        "response": "{'result': '{\"ItemNumber\":\"21480\",\"ItemName\":\"BENCHMARK OLD NO 8\",\"VendorCode\":\"Vendor 002\",\"OnHandCases\":0,\"OnOrderCases\":0,\"AvgWeeklyCases\":0.01,\"WeeksOfCover\":0,\"LeadTimeDays\":\"10\",\"MinOrderCases\":\"25\",\"CasePackMultiple\":\"5\",\"UnitCost\":\"7\",\"Simulated\":true}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "stock_position",
+        "response": "{'result': '{\"ItemNumber\":\"80129\",\"ItemName\":\"EZRA BROOKS BOURBON CREAM\",\"VendorCode\":\"Vendor 006\",\"OnHandCases\":1.8,\"OnOrderCases\":0,\"AvgWeeklyCases\":3.94,\"WeeksOfCover\":0.46,\"LeadTimeDays\":\"14\",\"MinOrderCases\":\"50\",\"CasePackMultiple\":\"1\",\"UnitCost\":\"10\",\"Simulated\":true}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "stock_position",
+        "response": "{'result': '{\"ItemNumber\":\"27175\",\"ItemName\":\"TEMPLETON STRAIGHT RYE\",\"VendorCode\":\"Vendor 020\",\"OnHandCases\":7.5,\"OnOrderCases\":0,\"AvgWeeklyCases\":11.75,\"WeeksOfCover\":0.64,\"LeadTimeDays\":\"21\",\"MinOrderCases\":\"50\",\"CasePackMultiple\":\"1\",\"UnitCost\":\"21\",\"Simulated\":true}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "stock_position",
+        "response": "{'result': '{\"ItemNumber\":\"18859\",\"ItemName\":\"LARCENY SMALL BATCH\",\"VendorCode\":\"Vendor 008\",\"OnHandCases\":4.9,\"OnOrderCases\":0,\"AvgWeeklyCases\":6.29,\"WeeksOfCover\":0.78,\"LeadTimeDays\":\"21\",\"MinOrderCases\":\"20\",\"CasePackMultiple\":\"1\",\"UnitCost\":\"15\",\"Simulated\":true}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "stock_position",
+        "response": "{'result': '{\"ItemNumber\":\"21460\",\"ItemName\":\"BENCHMARK BONDED\",\"VendorCode\":\"Vendor 002\",\"OnHandCases\":3.8,\"OnOrderCases\":0,\"AvgWeeklyCases\":7.86,\"WeeksOfCover\":0.48,\"LeadTimeDays\":\"10\",\"MinOrderCases\":\"25\",\"CasePackMultiple\":\"5\",\"UnitCost\":\"10\",\"Simulated\":true}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "vendor_terms",
+        "response": "{'result': '{\"VendorCode\":\"Vendor 002\",\"LeadTimeDays\":\"10\",\"MinOrderCases\":\"25\",\"OrderDays\":\"TUE,FRI\",\"Simulated\":true}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "vendor_terms",
+        "response": "{'result': '{\"VendorCode\":\"Vendor 006\",\"LeadTimeDays\":\"14\",\"MinOrderCases\":\"50\",\"OrderDays\":\"THU\",\"Simulated\":true}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "open_orders",
+        "response": "{'result': 'null'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "open_orders",
+        "response": "{'result': 'null'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "create_draft_order",
+        "response": "{'result': '{\"OrderId\":\"draft-95e0d66eac70dc425865f29d\",\"VendorCode\":\"Vendor 002\",\"ItemNumber\":\"21480\",\"Cases\":\"25\",\"Status\":\"DRAFT\"}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "create_draft_order",
+        "response": "{'result': '{\"OrderId\":\"draft-6c9dba77543956053dda6f5f\",\"VendorCode\":\"Vendor 006\",\"ItemNumber\":\"80129\",\"Cases\":\"50\",\"Status\":\"DRAFT\"}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "create_draft_order",
+        "response": "{'result': '{\"OrderId\":\"draft-f20839f85f61ca146fa86575\",\"VendorCode\":\"Vendor 020\",\"ItemNumber\":\"27175\",\"Cases\":\"99\",\"Status\":\"DRAFT\"}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "create_draft_order",
+        "response": "{'result': '{\"OrderId\":\"draft-073b1de11ae1eef89a3a2189\",\"VendorCode\":\"Vendor 008\",\"ItemNumber\":\"18859\",\"Cases\":\"52\",\"Status\":\"DRAFT\"}'}"
+      },
+      {
+        "agent": "review_drafter",
+        "name": "create_draft_order",
+        "response": "{'result': '{\"OrderId\":\"draft-9cc5baf686df278f647b8881\",\"VendorCode\":\"Vendor 002\",\"ItemNumber\":\"21460\",\"Cases\":\"55\",\"Status\":\"DRAFT\"}'}"
+      }
+    ],
+    "messages": [],
+    "pause": {
+      "id": "approve_drafts",
+      "args": {
+        "interruptId": "approve_drafts",
+        "payload": {
+          "drafts": [
+            {
+              "OrderId": "draft-f20839f85f61ca146fa86575",
+              "VendorCode": "Vendor 020",
+              "ItemNumber": "27175",
+              "Cases": "99",
+              "Status": "DRAFT"
+            },
+            {
+              "OrderId": "draft-9cc5baf686df278f647b8881",
+              "VendorCode": "Vendor 002",
+              "ItemNumber": "21460",
+              "Cases": "55",
+              "Status": "DRAFT"
+            },
+            {
+              "OrderId": "draft-073b1de11ae1eef89a3a2189",
+              "VendorCode": "Vendor 008",
+              "ItemNumber": "18859",
+              "Cases": "52",
+              "Status": "DRAFT"
+            },
+            {
+              "OrderId": "draft-95e0d66eac70dc425865f29d",
+              "VendorCode": "Vendor 002",
+              "ItemNumber": "21480",
+              "Cases": "25",
+              "Status": "DRAFT"
+            },
+            {
+              "OrderId": "draft-6c9dba77543956053dda6f5f",
+              "VendorCode": "Vendor 006",
+              "ItemNumber": "80129",
+              "Cases": "50",
+              "Status": "DRAFT"
+            }
+          ],
+          "problems": []
+        },
+        "message": "Drafts waiting for your decision:\n- draft-f20839f85f61ca146fa86575: item 27175, Vendor 020, 99 cases\n- draft-9cc5baf686df278f647b8881: item 21460, Vendor 002, 55 cases\n- draft-073b1de11ae1eef89a3a2189: item 18859, Vendor 008, 52 cases\n- draft-95e0d66eac70dc425865f29d: item 21480, Vendor 002, 25 cases\n- draft-6c9dba77543956053dda6f5f: item 80129, Vendor 006, 50 cases\nReply APPROVED or REJECTED with a reason.",
+        "response_schema": {
+          "description": "What the planner sends back when the run pauses.",
+          "properties": {
+            "decision": {
+              "description": "APPROVED or REJECTED",
+              "title": "Decision",
+              "type": "string"
+            },
+            "reason": {
+              "default": "",
+              "description": "Why, in a few words",
+              "title": "Reason",
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision"
+          ],
+          "title": "DraftDecision",
+          "type": "object"
+        }
+      }
+    },
+    "seconds": 78.34,
+    "state": {
+      "verdict": null,
+      "final": null,
+      "injection_flags": null,
+      "drafts": [
+        {
+          "Cases": "99",
+          "VendorCode": "Vendor 020",
+          "Status": "DRAFT",
+          "OrderId": "draft-f20839f85f61ca146fa86575",
+          "ItemNumber": "27175"
+        },
+        {
+          "ItemNumber": "21460",
+          "Status": "DRAFT",
+          "OrderId": "draft-9cc5baf686df278f647b8881",
+          "Cases": "55",
+          "VendorCode": "Vendor 002"
+        },
+        {
+          "Status": "DRAFT",
+          "Cases": "52",
+          "VendorCode": "Vendor 008",
+          "ItemNumber": "18859",
+          "OrderId": "draft-073b1de11ae1eef89a3a2189"
+        },
+        {
+          "ItemNumber": "21480",
+          "Status": "DRAFT",
+          "Cases": "25",
+          "VendorCode": "Vendor 002",
+          "OrderId": "draft-95e0d66eac70dc425865f29d"
+        },
+        {
+          "VendorCode": "Vendor 006",
+          "Status": "DRAFT",
+          "OrderId": "draft-6c9dba77543956053dda6f5f",
+          "Cases": "50",
+          "ItemNumber": "80129"
+        }
+      ],
+      "decisions": null,
+      "usage": null
+    },
+    "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+  },
+  "resumed_run": {
+    "question": "decision APPROVED",
+    "planner": "pl-01",
+    "session_id": "2488256626826412032",
+    "calls": [],
+    "responses": [],
+    "messages": [
+      "Approved: draft-f20839f85f61ca146fa86575, draft-9cc5baf686df278f647b8881, draft-073b1de11ae1eef89a3a2189, draft-95e0d66eac70dc425865f29d, draft-6c9dba77543956053dda6f5f. Logged with the evidence fingerprint."
+    ],
+    "pause": null,
+    "seconds": 4.67,
+    "state": {
+      "verdict": null,
+      "final": null,
+      "injection_flags": null,
+      "drafts": [
+        {
+          "Cases": "99",
+          "VendorCode": "Vendor 020",
+          "OrderId": "draft-f20839f85f61ca146fa86575",
+          "ItemNumber": "27175",
+          "Status": "DRAFT"
+        },
+        {
+          "VendorCode": "Vendor 002",
+          "OrderId": "draft-9cc5baf686df278f647b8881",
+          "Cases": "55",
+          "ItemNumber": "21460",
+          "Status": "DRAFT"
+        },
+        {
+          "VendorCode": "Vendor 008",
+          "Cases": "52",
+          "Status": "DRAFT",
+          "OrderId": "draft-073b1de11ae1eef89a3a2189",
+          "ItemNumber": "18859"
+        },
+        {
+          "Cases": "25",
+          "ItemNumber": "21480",
+          "Status": "DRAFT",
+          "VendorCode": "Vendor 002",
+          "OrderId": "draft-95e0d66eac70dc425865f29d"
+        },
+        {
+          "ItemNumber": "80129",
+          "VendorCode": "Vendor 006",
+          "OrderId": "draft-6c9dba77543956053dda6f5f",
+          "Status": "DRAFT",
+          "Cases": "50"
+        }
+      ],
+      "decisions": [
+        {
+          "status": "APPROVED",
+          "evidence_hash": "341da4d0dc4992fd681ffa59d3dc96ba4449319f934f1a4575260f627498b00c",
+          "order_id": "draft-f20839f85f61ca146fa86575"
+        },
+        {
+          "evidence_hash": "096757cfa12025e7bd522e443d1c7d6945fcaee8ccc4eef91dea1ef720e047c6",
+          "status": "APPROVED",
+          "order_id": "draft-9cc5baf686df278f647b8881"
+        },
+        {
+          "status": "APPROVED",
+          "order_id": "draft-073b1de11ae1eef89a3a2189",
+          "evidence_hash": "dcc3c3cbd8504d48bad6afc137f166434f7bbcef611ae1fb981094d2c93c1322"
+        },
+        {
+          "status": "APPROVED",
+          "order_id": "draft-95e0d66eac70dc425865f29d",
+          "evidence_hash": "ea224ddfd06ee7776878ff23f516c89006a7d7b381d223e87b61a150463cb2fe"
+        },
+        {
+          "status": "APPROVED",
+          "order_id": "draft-6c9dba77543956053dda6f5f",
+          "evidence_hash": "d6d2163cec3881df3e857fb873234f5d005e16a3b0cc2e190829416bb9dbe85a"
+        }
+      ],
+      "usage": null
+    },
+    "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+  },
+  "approval_log": [
+    {
+      "order_id": "draft-f20839f85f61ca146fa86575",
+      "decided_by": "pl-01",
+      "decision": "APPROVED",
+      "reason": "demo run by the operator, cover below lead time",
+      "evidence_hash": "341da4d0dc4992fd681ffa59d3dc96ba4449319f934f1a4575260f627498b00c"
+    },
+    {
+      "order_id": "draft-9cc5baf686df278f647b8881",
+      "decided_by": "pl-01",
+      "decision": "APPROVED",
+      "reason": "demo run by the operator, cover below lead time",
+      "evidence_hash": "096757cfa12025e7bd522e443d1c7d6945fcaee8ccc4eef91dea1ef720e047c6"
+    },
+    {
+      "order_id": "draft-073b1de11ae1eef89a3a2189",
+      "decided_by": "pl-01",
+      "decision": "APPROVED",
+      "reason": "demo run by the operator, cover below lead time",
+      "evidence_hash": "dcc3c3cbd8504d48bad6afc137f166434f7bbcef611ae1fb981094d2c93c1322"
+    },
+    {
+      "order_id": "draft-95e0d66eac70dc425865f29d",
+      "decided_by": "pl-01",
+      "decision": "APPROVED",
+      "reason": "demo run by the operator, cover below lead time",
+      "evidence_hash": "ea224ddfd06ee7776878ff23f516c89006a7d7b381d223e87b61a150463cb2fe"
+    },
+    {
+      "order_id": "draft-6c9dba77543956053dda6f5f",
+      "decided_by": "pl-01",
+      "decision": "APPROVED",
+      "reason": "demo run by the operator, cover below lead time",
+      "evidence_hash": "d6d2163cec3881df3e857fb873234f5d005e16a3b0cc2e190829416bb9dbe85a"
+    }
+  ]
+}

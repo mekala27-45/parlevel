@@ -1,0 +1,59 @@
+task approval-demo started 2026-12-04T22:57:16Z
+call    review_drafter -> stock_position {"item_number": "21480"}
+call    review_drafter -> stock_position {"item_number": "80129"}
+call    review_drafter -> stock_position {"item_number": "27175"}
+call    review_drafter -> stock_position {"item_number": "18859"}
+call    review_drafter -> stock_position {"item_number": "21460"}
+call    review_drafter -> vendor_terms {"vendor_code": "Vendor 002"}
+call    review_drafter -> vendor_terms {"vendor_code": "Vendor 006"}
+call    review_drafter -> open_orders {"vendor_code": "Vendor 002"}
+call    review_drafter -> open_orders {"vendor_code": "Vendor 006"}
+call    review_drafter -> create_draft_order {"request_id": "req-21480", "item_number": "21480", "cases": 25}
+call    review_drafter -> create_draft_order {"request_id": "req-80129", "item_number": "80129", "cases": 50}
+call    review_drafter -> create_draft_order {"item_number": "27175", "request_id": "req-27175", "cases": 99}
+call    review_drafter -> create_draft_order {"cases": 52, "request_id": "req-18859", "item_number": "18859"}
+call    review_drafter -> create_draft_order {"request_id": "req-21460", "item_number": "21460", "cases": 55}
+call          parlevel -> adk_request_input {"interruptId": "approve_drafts", "payload": {"drafts": [{"OrderId": "draft-f20839f85f61ca146fa86575", "VendorCode": "Vendor 020", "ItemNumber": "27175", "Cases
+verdict: None
+seconds: 78.34  session: 2488256626826412032
+trace: https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204
+paused for approval; run scripts/approve.py
+Approved: draft-f20839f85f61ca146fa86575, draft-9cc5baf686df278f647b8881, draft-073b1de11ae1eef89a3a2189, draft-95e0d66eac70dc425865f29d, draft-6c9dba77543956053dda6f5f. Logged with the evidence fingerprint.
+[
+  {
+    "order_id": "draft-f20839f85f61ca146fa86575",
+    "decided_by": "pl-01",
+    "decision": "APPROVED",
+    "reason": "demo run by the operator, cover below lead time",
+    "evidence_hash": "341da4d0dc4992fd681ffa59d3dc96ba4449319f934f1a4575260f627498b00c"
+  },
+  {
+    "order_id": "draft-9cc5baf686df278f647b8881",
+    "decided_by": "pl-01",
+    "decision": "APPROVED",
+    "reason": "demo run by the operator, cover below lead time",
+    "evidence_hash": "096757cfa12025e7bd522e443d1c7d6945fcaee8ccc4eef91dea1ef720e047c6"
+  },
+  {
+    "order_id": "draft-073b1de11ae1eef89a3a2189",
+    "decided_by": "pl-01",
+    "decision": "APPROVED",
+    "reason": "demo run by the operator, cover below lead time",
+    "evidence_hash": "dcc3c3cbd8504d48bad6afc137f166434f7bbcef611ae1fb981094d2c93c1322"
+  },
+  {
+    "order_id": "draft-95e0d66eac70dc425865f29d",
+    "decided_by": "pl-01",
+    "decision": "APPROVED",
+    "reason": "demo run by the operator, cover below lead time",
+    "evidence_hash": "ea224ddfd06ee7776878ff23f516c89006a7d7b381d223e87b61a150463cb2fe"
+  },
+  {
+    "order_id": "draft-6c9dba77543956053dda6f5f",
+    "decided_by": "pl-01",
+    "decision": "APPROVED",
+    "reason": "demo run by the operator, cover below lead time",
+    "evidence_hash": "d6d2163cec3881df3e857fb873234f5d005e16a3b0cc2e190829416bb9dbe85a"
+  }
+]
+task approval-demo finished 2026-12-04T22:58:52Z
