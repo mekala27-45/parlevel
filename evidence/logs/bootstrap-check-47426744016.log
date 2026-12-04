@@ -1,0 +1,33 @@
+task bootstrap-check started 2026-12-04T21:15:38Z
+signed in as parlevel-deployer@parlevel-am-1204.iam.gserviceaccount.com; user managed keys: none
+budgets: [
+  {
+    "amount": {
+      "specifiedAmount": {
+        "currencyCode": "USD",
+        "units": "30"
+      }
+    },
+    "budgetFilter": {
+      "projects": [
+        "projects/264863945418"
+      ]
+    },
+    "displayName": "parlevel 30 USD",
+    "thresholdRules": [
+      {
+        "spendBasis": "CURRENT_SPEND",
+        "thresholdPercent": 0.25
+      },
+      {
+        "spendBasis": "CURRENT_SPEND",
+        "thresholdPercent": 0.5
+      },
+      {
+        "spendBasis": "CURRENT_SPEND",
+        "thresholdPercent": 1.0
+      }
+    ]
+  }
+]
+task bootstrap-check finished 2026-12-04T21:15:46Z
