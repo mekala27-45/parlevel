@@ -40,7 +40,7 @@ def main() -> None:
                 "usage": response.usage_metadata.model_dump() if response.usage_metadata else None,
             }
             break
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001  record every failure, try the next id
             probe.setdefault("errors", []).append({"model": candidate, "error": str(exc)[:300]})
     out = {"models": names, "flash_candidates": flash, "lite_candidates": lite, "probe": probe}
     os.makedirs("evidence/runs", exist_ok=True)

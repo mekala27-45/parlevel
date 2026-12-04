@@ -26,6 +26,9 @@ class Settings:
     toolbox_url: str = field(default_factory=lambda: _env("PARLEVEL_TOOLBOX_URL", ""))
     model_flash: str = field(default_factory=lambda: _env("PARLEVEL_MODEL_FLASH", "gemini-flash-latest"))
     model_lite: str = field(default_factory=lambda: _env("PARLEVEL_MODEL_LITE", "gemini-flash-lite-latest"))
+    embedding_endpoint: str = field(
+        default_factory=lambda: _env("PARLEVEL_EMBEDDING_ENDPOINT", "gemini-embedding-001")
+    )
     # Tokens one run may spend across every model call before it is stopped.
     token_budget: int = field(default_factory=lambda: _env_int("PARLEVEL_TOKEN_BUDGET", 60_000))
     # Model calls one run may make before it is stopped.

@@ -16,6 +16,9 @@ identifiers before the query runs. Values from callers are always query paramete
 from __future__ import annotations
 
 import argparse
+import datetime as dt
+import functools
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -50,6 +53,7 @@ class NamedQuery:
             .replace("{dataset}", cfg.dataset_ref)
             .replace("{test_dataset}", f"{cfg.dataset_ref}_test")
             .replace("{private}", f"{cfg.dataset_ref}_private")
+            .replace("{embedding_endpoint}", cfg.embedding_endpoint)
         )
 
 
@@ -93,6 +97,8 @@ def load_all(sql_dir: Path = SQL_DIR) -> dict[str, NamedQuery]:
 
 
 def _param_type(value: Any) -> str:
+    if isinstance(value, dt.date):
+        return "DATE"
     if isinstance(value, bool):
         return "BOOL"
     if isinstance(value, int):
@@ -102,12 +108,28 @@ def _param_type(value: Any) -> str:
     return "STRING"
 
 
+@functools.cache
+def as_of_date() -> dt.date:
+    """The planner's today: the day after the last order in the data."""
+    from google.cloud import bigquery
+
+    if os.environ.get("PARLEVEL_AS_OF"):
+        return dt.date.fromisoformat(os.environ["PARLEVEL_AS_OF"])
+    cfg = settings()
+    client = bigquery.Client(project=cfg.project_id, location=cfg.bq_location)
+    row = next(iter(client.query(f"SELECT as_of_date FROM `{cfg.dataset_ref}.data_window`").result()))
+    return row[0]  # type: ignore[no-any-return]
+
+
 def run(name: str, params: dict[str, Any] | None = None, *, dry_run: bool = False) -> Any:
     """Run a named query with its byte ceiling. Returns the finished job."""
     from google.cloud import bigquery
 
     cfg = settings()
     query = load_all()[name]
+    params = dict(params or {})
+    if "@as_of" in query.statement and "as_of" not in params:
+        params["as_of"] = as_of_date()
     if query.max_bytes > HARD_MAX_BYTES:
         raise ValueError(f"{name}: max_bytes {query.max_bytes:,} is above the hard cap")
     ceiling = query.max_bytes
@@ -116,9 +138,7 @@ def run(name: str, params: dict[str, Any] | None = None, *, dry_run: bool = Fals
         dry_run=dry_run,
         use_query_cache=not dry_run,
         labels={"app": "parlevel", "query": name.replace("_", "-")},
-        query_parameters=[
-            bigquery.ScalarQueryParameter(k, _param_type(v), v) for k, v in (params or {}).items()
-        ],
+        query_parameters=[bigquery.ScalarQueryParameter(k, _param_type(v), v) for k, v in params.items()],
     )
     client = bigquery.Client(project=cfg.project_id, location=cfg.bq_location)
     job = client.query(query.render(cfg), job_config=job_config)

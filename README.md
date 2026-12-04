@@ -40,8 +40,8 @@ only or not built. This table is generated from evidence/ledger.yaml.
 <!-- ledger:start -->
 | Capability | Status | Date | Key numbers | Evidence |
 |---|---|---|---|---|
-| Workflows sign in to Google Cloud with no key; budget alerts exist | not built | - | - | - |
-| Curated BigQuery tables with quality counts and a quarantine table | not built | - | - | - |
+| Workflows sign in to Google Cloud with no key; budget alerts exist | ran on Google Cloud | 2026-12-04 | user_managed_keys 0, service_accounts 7 | [bootstrap-check.json](evidence/runs/bootstrap-check.json) |
+| Curated BigQuery tables with quality counts and a quarantine table | ran on Google Cloud | 2026-12-04 | curated_rows 34006087, quarantined_rows 10752, unaccounted_rows 0, stores 3431, items 15629, vendors 532 | [bq-curation.json](evidence/runs/bq-curation.json) |
 | Every named query runs under a byte limit; dry run check in CI | not built | - | - | - |
 | Spanner operations schema with an idempotent draft insert | not built | - | - | - |
 | BigQuery vector search over policy and catalog with citations and recall | not built | - | - | - |

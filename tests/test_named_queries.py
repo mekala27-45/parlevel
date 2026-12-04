@@ -30,6 +30,7 @@ def test_caller_values_are_parameters_never_formatted_in() -> None:
             "private",
             "project",
             "test_dataset",
+            "embedding_endpoint",
         }
         assert not leftover, f"{q.name}: unknown placeholders {leftover}"
 

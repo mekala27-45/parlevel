@@ -8,4 +8,4 @@
 -- dry_run_reason: creates a model
 CREATE OR REPLACE MODEL `{dataset}.embedding_model`
 REMOTE WITH CONNECTION `{project}.us.parlevel-vertex`
-OPTIONS (ENDPOINT = "gemini-embedding-001")
+OPTIONS (ENDPOINT = "{embedding_endpoint}")

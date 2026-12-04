@@ -1,7 +1,7 @@
 -- name: v02_item_rolling_7d
 -- purpose: view, cases per item per day with a trailing seven day average
 -- inputs: none
--- partition_filter: order_date within 400 days of today
+-- partition_filter: order_date within 730 days of today
 -- expected_bytes: 0
 -- max_bytes: 10485760
 -- dry_run: skip
@@ -12,7 +12,7 @@ AS
 WITH daily AS (
   SELECT item_number, order_date, SUM(cases) AS cases
   FROM `{dataset}.orders`
-  WHERE order_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 400 DAY)
+  WHERE order_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 730 DAY)
   GROUP BY item_number, order_date
 )
 SELECT

@@ -1,14 +1,15 @@
 -- name: q_seed_items
 -- purpose: items that make up most of the volume, with average weekly cases over the last 8 weeks
--- inputs: none (keeps the top 2000 items by 52 week cases)
--- partition_filter: order_date within 400 days of today
+-- inputs: as_of DATE (keeps the top 2000 items by 52 week cases)
+-- partition_filter: order_date within 370 days before as_of
 -- expected_bytes: 500000000
 -- max_bytes: 1500000000
-WITH w AS (SELECT last_week_start FROM `{dataset}.data_window`),
+WITH w AS (SELECT DATE_TRUNC(DATE_SUB(@as_of, INTERVAL 1 DAY), WEEK(MONDAY)) AS last_week_start),
 weekly AS (
   SELECT o.item_number, o.week_start, SUM(o.cases) AS cases
   FROM `{dataset}.orders` AS o, w
-  WHERE o.order_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 400 DAY)
+  WHERE o.order_date >= DATE_SUB(@as_of, INTERVAL 370 DAY)
+    AND o.order_date < @as_of
     AND o.week_start > DATE_SUB(w.last_week_start, INTERVAL 52 WEEK)
   GROUP BY o.item_number, o.week_start
 ),

@@ -118,7 +118,9 @@ def build() -> None:
     )
     job.result()
     timings: dict[str, float] = {}
-    for name in ("g01_embedding_model", "g02_policy_chunks", "g03_catalog", "g04_catalog_index"):
+    endpoint, tried = pick_embedding_endpoint(client, cfg.dataset_ref)
+    print(f"embedding endpoint {endpoint}; tried {tried}")
+    for name in ("g02_policy_chunks", "g03_catalog", "g04_catalog_index"):
         started = time.monotonic()
         bq.run(name)
         timings[name] = round(time.monotonic() - started, 1)
@@ -155,6 +157,33 @@ def build() -> None:
         resources=[f"{cfg.dataset_ref}.policy_chunks", f"{cfg.dataset_ref}.catalog"],
         workflow_run=os.environ.get("PARLEVEL_WORKFLOW_RUN"),
     )
+
+
+ENDPOINTS = ("gemini-embedding-001", "text-embedding-005", "gemini-embedding-2")
+
+
+def pick_embedding_endpoint(client: Any, dataset_ref: str) -> tuple[str, list[dict[str, str]]]:
+    """Create the remote model with the first endpoint that answers a 768 dimension query."""
+    from parlevel.data import bq
+
+    tried: list[dict[str, str]] = []
+    for endpoint in ENDPOINTS:
+        os.environ["PARLEVEL_EMBEDDING_ENDPOINT"] = endpoint
+        try:
+            bq.run("g01_embedding_model")
+            probe = (
+                "SELECT ARRAY_LENGTH(embedding) AS dims FROM AI.GENERATE_EMBEDDING("
+                f"MODEL `{dataset_ref}.embedding_model`, (SELECT 'reorder point' AS content), "
+                "STRUCT('RETRIEVAL_QUERY' AS task_type, 768 AS output_dimensionality))"
+            )
+            dims = next(iter(client.query(probe).result()))[0]
+            if dims == 768:
+                tried.append({"endpoint": endpoint, "result": "ok"})
+                return endpoint, tried
+            tried.append({"endpoint": endpoint, "result": f"dims {dims}"})
+        except Exception as exc:  # noqa: BLE001  record and try the next endpoint
+            tried.append({"endpoint": endpoint, "result": str(exc)[:300]})
+    raise RuntimeError(f"no embedding endpoint worked: {tried}")
 
 
 def wait_for_index(client: Any, dataset_ref: str, timeout_s: int = 900) -> dict[str, Any]:
