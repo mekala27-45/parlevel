@@ -41,17 +41,19 @@ if [ "${linked}" != "billingAccounts/${BILLING_ACCOUNT}" ]; then
 fi
 
 log "services"
+# The API takes at most 20 services per call.
 gcloud services enable \
   iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com \
   cloudresourcemanager.googleapis.com serviceusage.googleapis.com \
   billingbudgets.googleapis.com cloudbilling.googleapis.com \
   bigquery.googleapis.com bigqueryconnection.googleapis.com bigquerystorage.googleapis.com \
   spanner.googleapis.com alloydb.googleapis.com servicenetworking.googleapis.com \
-  compute.googleapis.com run.googleapis.com artifactregistry.googleapis.com \
-  cloudbuild.googleapis.com secretmanager.googleapis.com pubsub.googleapis.com \
-  dataflow.googleapis.com aiplatform.googleapis.com storage.googleapis.com \
-  cloudtrace.googleapis.com telemetry.googleapis.com logging.googleapis.com \
-  monitoring.googleapis.com
+  compute.googleapis.com run.googleapis.com
+gcloud services enable \
+  artifactregistry.googleapis.com cloudbuild.googleapis.com secretmanager.googleapis.com \
+  pubsub.googleapis.com dataflow.googleapis.com aiplatform.googleapis.com \
+  storage.googleapis.com cloudtrace.googleapis.com telemetry.googleapis.com \
+  logging.googleapis.com monitoring.googleapis.com
 
 log "budget"
 budget_count="$(gcloud billing budgets list --billing-account="${BILLING_ACCOUNT}" \
