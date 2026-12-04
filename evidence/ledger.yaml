@@ -137,9 +137,17 @@ entries:
       claimed as a live result.'
   golden_eval:
     capability: Golden question set scored against reference query truths
-    status: not_built
+    status: ran_on_gcp
+    date: '2026-12-04'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442582363
     resources: []
-    numbers: {}
+    numbers:
+      questions: 60
+      accuracy: 0.067
+      held_out_accuracy: 0.05
+      median_seconds: 40.2
+      cost_usd_per_question: 0.0
+    raw: evidence/runs/golden-eval-20261204T2257.json
   features_no_leak:
     capability: Weekly demand features that cannot see the target week; baselines
     status: not_built
