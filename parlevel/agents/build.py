@@ -196,6 +196,15 @@ def make_verify(judge: verifier.ModelJudge | None) -> Any:
     return verify_answer
 
 
+def _usage(ledger: run_state.RunLedger) -> dict[str, Any]:
+    return {
+        "prompt_tokens": ledger.prompt_tokens,
+        "output_tokens": ledger.output_tokens,
+        "model_calls": ledger.model_calls,
+        "tools": [c.tool for c in ledger.calls],
+    }
+
+
 def finish(ctx: Context, answer: str) -> Event:
     ledger = run_state.bind(ctx.session.id)
     note = ""

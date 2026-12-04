@@ -84,7 +84,7 @@ async def run(
     final = await app.async_get_session(user_id=planner, session_id=session_id)
     state_now = final["state"] if isinstance(final, dict) else final.state
     out["state"] = {
-        k: state_now.get(k) for k in ("verdict", "final", "injection_flags", "drafts", "decisions")
+        k: state_now.get(k) for k in ("verdict", "final", "injection_flags", "drafts", "decisions", "usage")
     }
     cfg = settings()
     out["trace_link"] = f"https://console.cloud.google.com/traces/explorer?project={cfg.project_id}"

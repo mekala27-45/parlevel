@@ -67,6 +67,8 @@ def main() -> None:
         "PARLEVEL_TOOLBOX_READ_URL": service_url("toolbox-read"),
         "PARLEVEL_TOOLBOX_WRITE_URL": service_url("toolbox-write"),
         "PARLEVEL_AS_OF": bq.as_of_date().isoformat(),
+        "GOOGLE_GENAI_USE_VERTEXAI": "TRUE",
+        "GOOGLE_CLOUD_LOCATION": "global",
         "GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY": "true",
         "ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS": "false",
     }
