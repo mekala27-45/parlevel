@@ -1,0 +1,669 @@
+task runtime-logs started 2026-12-04T22:37:49Z
+2026-12-04T22:36:10.128410Z		INFO:     169.254.169.126:58746 - "POST /api/reasoning_engine HTTP/1.1" 200 OK
+2026-12-04T22:36:09.675859Z	ERROR	Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 429, in __call__
+    await app(
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 645, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 611, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 163, in app
+    await response(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 278, in __call__
+    async with create_collapsing_task_group() as task_group:
+  File "/usr/local/lib/python3.11/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "/home/myuser/.local/lib/python3.11/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+    retval = await self._coro
+             ^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 281, in wrap
+    await func()
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 255, in stream_response
+    async for chunk in self.body_iterator:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/fast_api.py", line 592, in json_generator
+    async for chunk in output:
+  File "/home/myuser/.local/lib/python3.11/site-packages/agentplatform/frameworks/adk.py", line 1483, in async_stream_query
+    async for event in events_async:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 1255, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 581, in _run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 327, in run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 306, in _run
+    await runner._cleanup_root_task(  # pylint: disable=protected-access
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_function_node.py", line 865, in _run_impl
+    async for item in items:
+  File "/app/agents/parlevel_agent/parlevel/agents/build.py", line 181, in verify_answer
+    verdict = await verifier.verify(answer, ledger, question, judge)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/parlevel_agent/parlevel/agents/verifier.py", line 119, in verify
+    result = await judge(question, answer, ledger.results_text()[:12000])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/parlevel_agent/parlevel/agents/verifier.py", line 152, in judge
+    response = await client.aio.models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 8447, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 8246, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 6838, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2432, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2365, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2286, in _async_request_once
+    await errors.APIError.raise_for_async_response(response)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Access requires an eligible paid billing account in a supported region, subject to our terms and policies.', 'status': 'PERMISSION_DENIED'}}
+2026-12-04T22:36:09.675857Z		The above exception was the direct cause of the following exception:
+2026-12-04T22:36:09.675854Z	ERROR	Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node parlevel failed
+2026-12-04T22:36:09.675847Z		ERROR:    Exception in ASGI application
+2026-12-04T22:36:09.667157Z		2026-12-04 22:36:09,664 - ERROR - http.py:213 - Failed to export metrics batch code: 403, reason: Forbidden
+2026-12-04T22:36:09.665670191Z	ERROR	Unhandled exception in FastAPI request
+2026-12-04T22:36:08.850151Z	ERROR	Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_function_node.py", line 865, in _run_impl
+    async for item in items:
+  File "/app/agents/parlevel_agent/parlevel/agents/build.py", line 181, in verify_answer
+    verdict = await verifier.verify(answer, ledger, question, judge)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/parlevel_agent/parlevel/agents/verifier.py", line 119, in verify
+    result = await judge(question, answer, ledger.results_text()[:12000])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/parlevel_agent/parlevel/agents/verifier.py", line 152, in judge
+    response = await client.aio.models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 8447, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 8246, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 6838, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2432, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2365, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2286, in _async_request_once
+    await errors.APIError.raise_for_async_response(response)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Access requires an eligible paid billing account in a supported region, subject to our terms and policies.', 'status': 'PERMISSION_DENIED'}}
+2026-12-04T22:36:08.850148Z		During handling of the above exception, another exception occurred:
+2026-12-04T22:36:08.850145Z	ERROR	Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node parlevel failed
+2026-12-04T22:36:08.850136Z		2026-12-04 22:36:08,845 - ERROR - runners.py:884 - Root node parlevel failed.
+2026-12-04T22:36:08.752550Z	ERROR	Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_function_node.py", line 865, in _run_impl
+    async for item in items:
+  File "/app/agents/parlevel_agent/parlevel/agents/build.py", line 181, in verify_answer
+    verdict = await verifier.verify(answer, ledger, question, judge)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/parlevel_agent/parlevel/agents/verifier.py", line 119, in verify
+    result = await judge(question, answer, ledger.results_text()[:12000])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/parlevel_agent/parlevel/agents/verifier.py", line 152, in judge
+    response = await client.aio.models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 8447, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 8246, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 6838, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2432, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2365, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2286, in _async_request_once
+    await errors.APIError.raise_for_async_response(response)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Access requires an eligible paid billing account in a supported region, subject to our terms and policies.', 'status': 'PERMISSION_DENIED'}}
+2026-12-04T22:36:08.752542Z		2026-12-04 22:36:08,748 - ERROR - _node_runner.py:204 - Node execution failed with exception
+2026-12-04T22:36:08.657344Z		2026-12-04 22:36:08,654 - INFO - models.py:8414 - AFC is enabled with max remote calls: 10.
+2026-12-04T22:36:08.514053Z		2026-12-04 22:36:08,511 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-04T22:36:08.512082470Z		
+2026-12-04T22:36:05.853176Z		2026-12-04 22:36:05,851 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.8-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-04T22:36:05.783189Z		2026-12-04 22:36:05,781 - INFO - runners.py:2324 - Runner closed.
+2026-12-04T22:36:05.783109Z		2026-12-04 22:36:05,781 - INFO - runners.py:2241 - Successfully closed toolset: ToolboxToolset
+2026-12-04T22:36:05.782523Z		2026-12-04 22:36:05,780 - INFO - runners.py:2239 - Closing toolset: ToolboxToolset
+2026-12-04T22:36:05.782516Z		2026-12-04 22:36:05,780 - INFO - runners.py:2298 - Closing runner...
+2026-12-04T22:36:05.779388Z		2026-12-04 22:36:05,777 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-04T22:36:05.777717507Z		
+2026-12-04T22:36:05.063219Z		2026-12-04 22:36:05,061 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.5-flash-lite, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-04T22:36:04.860764Z		2026-12-04 22:36:04,858 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-04T22:36:04.859281604Z		
+2026-12-04T22:36:04.297436Z		2026-12-04 22:36:04,295 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.5-flash-lite, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-04T22:35:59.033305Z		2026-12-04 22:35:59,031 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-04T22:35:59.032627263Z		
+2026-12-04T22:35:57.028061Z		2026-12-04 22:35:57,026 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.8-flash, backend: GoogleLLMVariant.VERTEX_AI, stream: False
+2026-12-04T22:35:56.621815Z		INFO:     169.254.169.126:62876 - "POST /api/stream_reasoning_engine HTTP/1.1" 200 OK
+2026-12-04T22:35:56.411996Z		2026-12-04 22:35:56,410 - ERROR - http.py:213 - Failed to export metrics batch code: 403, reason: Forbidden
+2026-12-04T22:35:56.334397Z		INFO:     169.254.169.126:62864 - "POST /api/reasoning_engine HTTP/1.1" 200 OK
+2026-12-04T22:30:10.643770Z		INFO:     169.254.169.126:16454 - "POST /api/reasoning_engine HTTP/1.1" 200 OK
+2026-12-04T22:30:10.273445Z	ERROR	Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 429, in __call__
+    await app(
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 645, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 611, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 163, in app
+    await response(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 278, in __call__
+    async with create_collapsing_task_group() as task_group:
+  File "/usr/local/lib/python3.11/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "/home/myuser/.local/lib/python3.11/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+    retval = await self._coro
+             ^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 281, in wrap
+    await func()
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 255, in stream_response
+    async for chunk in self.body_iterator:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/fast_api.py", line 592, in json_generator
+    async for chunk in output:
+  File "/home/myuser/.local/lib/python3.11/site-packages/agentplatform/frameworks/adk.py", line 1483, in async_stream_query
+    async for event in events_async:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 1255, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 581, in _run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 327, in run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 306, in _run
+    await runner._cleanup_root_task(  # pylint: disable=protected-access
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 415, in generate_content_async
+    raise ce
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 8407, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 8246, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 6838, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2432, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2365, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2286, in _async_request_once
+    await errors.APIError.raise_for_async_response(response)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Access requires an eligible paid billing account in a supported region, subject to our terms and policies.', 'status': 'PERMISSION_DENIED'}}
+2026-12-04T22:30:10.273443Z		The above exception was the direct cause of the following exception:
+2026-12-04T22:30:10.273440Z	ERROR	Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node parlevel failed
+2026-12-04T22:30:10.273432Z		ERROR:    Exception in ASGI application
+2026-12-04T22:30:10.250691182Z	ERROR	Unhandled exception in FastAPI request
+2026-12-04T22:30:10.123441Z	ERROR	Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 415, in generate_content_async
+    raise ce
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 8407, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 8246, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/models.py", line 6838, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2432, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2365, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/myuser/.local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/_api_client.py", line 2286, in _async_request_once
+    await errors.APIError.raise_for_async_response(response)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Access requires an eligible paid billing account in a supported region, subject to our terms and policies.', 'status': 'PERMISSION_DENIED'}}
+task runtime-logs finished 2026-12-04T22:37:51Z
