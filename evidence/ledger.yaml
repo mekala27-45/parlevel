@@ -140,16 +140,16 @@ entries:
   golden_eval:
     capability: Golden question set scored against reference query truths
     status: ran_on_gcp
-    date: '2026-12-04'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442582363
+    date: '2026-12-05'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47581772091
     resources: []
     numbers:
       questions: 60
-      accuracy: 0.067
-      held_out_accuracy: 0.05
-      median_seconds: 40.2
-      cost_usd_per_question: 0.0
-    raw: evidence/runs/golden-eval-20261204T2257.json
+      accuracy: 0.15
+      held_out_accuracy: 0.1
+      median_seconds: 0.0
+      cost_usd_per_question: 0.00039
+    raw: evidence/runs/golden-eval-20261205T2319.json
     note: 'First full run, 2026-12-04. Accuracy is low and the cause is known: inside Agent Runtime the
       tools that take secure parameters (planner id, planning date) often failed, so the agents answered
       that records were unavailable. The verifier passed those honest answers and refused 17 runs that

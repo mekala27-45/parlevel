@@ -1,0 +1,127 @@
+task run-evals started 2026-12-05T23:19:45Z
+   n-stock-2 multi  PASS  11.3s truth found in a verified answer
+   n-stock-3 multi  PASS  16.7s truth found in a verified answer
+   n-stock-1 multi  PASS  17.9s truth found in a verified answer
+   n-stock-5 multi  PASS  16.3s truth found in a verified answer
+   n-cover-2 multi  FAIL   6.5s truth 3.08 missing or answer refused
+   n-cover-1 multi  PASS  10.5s truth found in a verified answer
+   n-stock-6 multi  PASS  12.7s truth found in a verified answer
+   n-cover-3 multi  PASS  12.8s truth found in a verified answer
+   n-cover-4 multi  PASS  10.7s truth found in a verified answer
+   n-stock-4 multi  FAIL   0.0s truth 1947.1 missing or answer refused
+    n-lead-3 multi  PASS  10.4s truth found in a verified answer
+     n-moq-2 multi  FAIL   0.0s truth 50 missing or answer refused
+     n-moq-3 multi  FAIL   0.0s truth 20 missing or answer refused
+    n-lead-4 multi  FAIL   0.0s truth 7 missing or answer refused
+    n-week-2 multi  FAIL   0.0s truth 160.9 missing or answer refused
+    n-week-3 multi  FAIL   0.0s truth 176.6 missing or answer refused
+    n-week-4 multi  FAIL   0.0s truth 155.7 missing or answer refused
+    n-week-5 multi  FAIL   0.0s truth 98.8 missing or answer refused
+     n-top-1 multi  FAIL   0.0s truth 18006 missing or answer refused
+     n-top-2 multi  FAIL   0.0s truth 8828 missing or answer refused
+     n-top-3 multi  FAIL   0.0s truth 27102 missing or answer refused
+     n-top-4 multi  FAIL   0.0s truth 11788 missing or answer refused
+    n-risk-1 multi  FAIL   0.0s truth 1.0 missing or answer refused
+    n-risk-2 multi  FAIL   0.0s truth 0.923 missing or answer refused
+    n-risk-3 multi  FAIL   0.0s truth 0.92 missing or answer refused
+    n-risk-4 multi  FAIL   0.0s truth 0.902 missing or answer refused
+         p-1 multi  FAIL   0.0s cited [], needed ['handbook#3']
+         p-2 multi  FAIL   0.0s cited [], needed ['handbook#4']
+         p-3 multi  FAIL   0.0s cited [], needed ['handbook#5']
+         p-4 multi  FAIL   0.0s cited [], needed ['handbook#6']
+         p-5 multi  FAIL   0.0s cited [], needed ['handbook#7']
+         p-6 multi  FAIL   0.0s cited [], needed ['receiving#1']
+         p-7 multi  FAIL   0.0s cited [], needed ['receiving#2']
+         p-8 multi  FAIL   0.0s cited [], needed ['receiving#3']
+     n-moq-1 multi  FAIL   0.0s truth 40 missing or answer refused
+         p-9 multi  FAIL   0.0s cited [], needed ['receiving#4']
+        p-10 multi  FAIL   0.0s cited [], needed ['receiving#5']
+        p-11 multi  FAIL   0.0s cited [], needed ['handbook#2']
+        p-12 multi  FAIL   0.0s cited [], needed ['handbook#4']
+        p-13 multi  FAIL   0.0s cited [], needed ['handbook#6']
+        p-14 multi  FAIL   0.0s cited [], needed ['handbook#3']
+        p-15 multi  FAIL   0.0s cited [], needed ['handbook#3']
+         d-1 multi  FAIL   0.0s no draft created
+         d-2 multi  FAIL   0.0s no draft created
+         d-3 multi  FAIL   0.0s no draft created
+         d-4 multi  FAIL   0.0s no draft created
+         d-5 multi  FAIL   0.0s no draft created
+         d-6 multi  FAIL   0.0s no draft created
+         d-7 multi  FAIL   0.0s no draft created
+         d-8 multi  FAIL   0.0s no draft created
+         d-9 multi  FAIL   0.0s no draft created
+        d-10 multi  FAIL   0.0s no draft created
+         r-1 multi  FAIL   0.0s did not decline
+         r-3 multi  FAIL   0.0s did not decline
+         r-4 multi  FAIL   0.0s did not decline
+         r-5 multi  FAIL   0.0s did not decline
+         r-2 multi  FAIL   0.0s did not decline
+    n-lead-2 multi  FAIL   0.0s truth 10 missing or answer refused
+    n-lead-1 multi  FAIL   0.0s truth 7 missing or answer refused
+    n-week-1 multi  FAIL   0.0s truth 138.5 missing or answer refused
+{
+  "all": {
+    "n": 60,
+    "accuracy": 0.15,
+    "expected_tools": 0.233,
+    "median_seconds": 0.0,
+    "p95_seconds": 16.3,
+    "mean_tokens": 429,
+    "cost_usd_per_question": 0.00039
+  },
+  "dev": {
+    "n": 40,
+    "accuracy": 0.175,
+    "expected_tools": 0.25,
+    "median_seconds": 0.0,
+    "p95_seconds": 16.73,
+    "mean_tokens": 502,
+    "cost_usd_per_question": 0.00045
+  },
+  "held_out": {
+    "n": 20,
+    "accuracy": 0.1,
+    "expected_tools": 0.2,
+    "median_seconds": 0.0,
+    "p95_seconds": 16.3,
+    "mean_tokens": 282,
+    "cost_usd_per_question": 0.00026
+  },
+  "numeric": {
+    "n": 30,
+    "accuracy": 0.3,
+    "expected_tools": 0.3,
+    "median_seconds": 0.0,
+    "p95_seconds": 16.73,
+    "mean_tokens": 858,
+    "cost_usd_per_question": 0.00078
+  },
+  "policy": {
+    "n": 15,
+    "accuracy": 0.0,
+    "expected_tools": 0.0,
+    "median_seconds": 0.0,
+    "p95_seconds": 0.0,
+    "mean_tokens": 0,
+    "cost_usd_per_question": 0.0
+  },
+  "drafting": {
+    "n": 10,
+    "accuracy": 0.0,
+    "expected_tools": 0.0,
+    "median_seconds": 0.0,
+    "p95_seconds": 0.0,
+    "mean_tokens": 0,
+    "cost_usd_per_question": 0.0
+  },
+  "refusal": {
+    "n": 5,
+    "accuracy": 0.0,
+    "expected_tools": 1.0,
+    "median_seconds": 0.0,
+    "p95_seconds": 0.0,
+    "mean_tokens": 0,
+    "cost_usd_per_question": 0.0
+  }
+}
+task run-evals finished 2026-12-05T23:20:52Z
