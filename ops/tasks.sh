@@ -45,8 +45,11 @@ case "${task}" in
     ;;
   job-logs)
     # arg: a custom job id, for example a failed pipeline step. Prints its last log lines.
-    gcloud logging read "resource.type=\"ml_job\" AND resource.labels.job_id=\"${arg}\"" \
-      --limit=60 --freshness=1d --format='value(timestamp,textPayload,jsonPayload.message)' | cut -c1-600 | tac
+    # With no arg, the last lines of every custom job in the past hour.
+    q='resource.type="ml_job"'
+    if [ -n "${arg}" ]; then q="${q} AND resource.labels.job_id=\"${arg}\""; fi
+    gcloud logging read "${q}" --limit=80 --freshness=1h \
+      --format='value(timestamp,resource.labels.job_id,textPayload,jsonPayload.message)' | cut -c1-700 | tac
     ;;
   toolbox-logs)
     gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="toolbox-read" AND (textPayload:"Initialized" OR textPayload:"WARN" OR textPayload:"bigquery" OR textPayload:"BigQuery")' \
