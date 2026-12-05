@@ -1,10 +1,13 @@
 import re
 
-import numpy as np
-import pandas as pd
+import pytest
 
-from parlevel.data import bq
-from parlevel.model import core
+np = pytest.importorskip("numpy")
+pd = pytest.importorskip("pandas")
+pytest.importorskip("sklearn")
+
+from parlevel.data import bq  # noqa: E402
+from parlevel.model import core  # noqa: E402
 
 
 def _frame(items: int = 6, weeks: int = 140) -> pd.DataFrame:
