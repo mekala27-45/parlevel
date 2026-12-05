@@ -5,6 +5,7 @@
 | Read on | Period | Total shown | Note |
 |---|---|---|---|
 | 2026-12-05 about 00:05 local | 1 to 4 December 2026 | 0.00 dollars | the console says costs take a few hours to show and can take more than 24 hours |
+| 2026-12-05 about 13:10 local | 1 to 5 December 2026 | 0.00 dollars after credits | usage 2.26 dollars on Vertex AI (the Gemini platform), all of it covered by credits; Cloud Run 0.00; Cloud Text-to-Speech 0.00 (the first model probe). Training, tuning and the endpoint may still be landing |
 
 This file is updated from Billing, Reports once the day's usage has landed. No figure here is an
 estimate dressed as a bill.
