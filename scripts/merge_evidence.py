@@ -2,7 +2,7 @@
 
 Each ops workflow run pushes a branch with its raw output files and its ledger entries.
 Merging those branches one by one conflicts on the ledger, so this copies the run files and
-takes, for each ledger key, the entry from the branch whose entry is newer.
+takes only the ledger entries each run changed. Give branches oldest run first.
 
 usage: python scripts/merge_evidence.py origin/ops/curate-123 [origin/ops/other-456 ...]
 """
@@ -38,18 +38,20 @@ def merge(branch: str) -> list[str]:
         except subprocess.CalledProcessError:
             continue
     theirs = yaml.safe_load(git("show", f"{branch}:evidence/ledger.yaml")) or {}
+    # The branch is one commit on top of main as it was when the run pushed. Only the entries that
+    # commit changed belong to this run; the rest are main's entries of that moment and may be stale.
+    base = yaml.safe_load(git("show", f"{branch}^:evidence/ledger.yaml")) or {}
+    base_entries = base.get("entries") or {}
     ledger = evidence.load()
     updated = []
     for key, entry in (theirs.get("entries") or {}).items():
-        mine = ledger.entries.get(key)
+        if base_entries.get(key) == entry:
+            continue
         candidate = evidence.Entry(**entry)
-        if (
-            candidate.status != "not_built"
-            and (mine is None or mine.raw != candidate.raw or (candidate.date or "") >= (mine.date or ""))
-            and (mine is None or mine.model_dump() != candidate.model_dump())
-        ):
-            ledger.entries[key] = candidate
-            updated.append(key)
+        if candidate.status == "not_built":
+            continue
+        ledger.entries[key] = candidate
+        updated.append(key)
     evidence.save(ledger)
     return updated
 
