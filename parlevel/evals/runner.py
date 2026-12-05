@@ -1,7 +1,7 @@
 """Run the golden set against the deployed agent, or replay the last recording with no cloud call.
 
 python -m parlevel.evals.runner --live                 all 60 questions, multi agent
-python -m parlevel.evals.runner --live --compare-single  dev questions, multi and single agent
+python -m parlevel.evals.compare                       models and single agent (parlevel/evals/compare.py)
 python -m parlevel.evals.runner --replay               the regression gate used in CI
 """
 
@@ -118,7 +118,6 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--replay", action="store_true")
-    parser.add_argument("--compare-single", action="store_true")
     parser.add_argument("--split", default="all", choices=["all", "dev", "held_out"])
     args = parser.parse_args(argv)
     if args.replay:
@@ -130,26 +129,6 @@ def main(argv: list[str] | None = None) -> int:
     questions = [q for q in golden["questions"] if args.split == "all" or q["split"] == args.split]
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M")
     RECORDINGS.mkdir(parents=True, exist_ok=True)
-    if args.compare_single:
-        dev = [q for q in golden["questions"] if q["split"] == "dev"]
-        multi = asyncio.run(run_live(dev, "multi"))
-        single = asyncio.run(run_live(dev, "single"))
-        table = {"multi": evaluate(dev, multi)[1], "single": evaluate(dev, single)[1]}
-        print(json.dumps(table, indent=2))
-        evidence.record(
-            "single_vs_multi",
-            status="ran_on_gcp",
-            raw_name=f"single-vs-multi-{stamp}.json",
-            raw_payload={"table": table, "multi_runs": multi, "single_runs": single},
-            numbers={
-                "multi_accuracy": table["multi"]["all"]["accuracy"],
-                "single_accuracy": table["single"]["all"]["accuracy"],
-                "multi_mean_tokens": table["multi"]["all"]["mean_tokens"],
-                "single_mean_tokens": table["single"]["all"]["mean_tokens"],
-            },
-            workflow_run=os.environ.get("PARLEVEL_WORKFLOW_RUN"),
-        )
-        return 0
     runs = asyncio.run(run_live(questions, "multi"))
     scores, summary = evaluate(questions, runs)
     recording = {"as_of": golden.get("as_of"), "taken": stamp, "summary": summary, "runs": runs}

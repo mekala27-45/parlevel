@@ -291,3 +291,28 @@ def test_an_unknown_model_choice_is_ignored() -> None:
     asyncio.run(go())
     seen = {r.model for m in (models.per_agent or {}).values() for r in m.requests}
     assert seen == {"scripted"}
+
+
+def test_a_draft_from_a_question_is_in_the_answer_state() -> None:
+    provider = FixtureProvider()
+    stock = json.loads(asyncio.run(_direct(provider, "stock_position", item_number="11788")))
+    pack = int(stock["CasePackMultiple"])
+    models = _models(
+        coordinator=[
+            {"call": "order_drafter", "args": {"request": "draft an order for item 11788"}},
+            lambda req: {"text": f"Drafted {pack * 4} cases of item 11788. It waits for your approval."},
+        ],
+        order_drafter=[
+            {"call": "stock_position", "args": {"item_number": "11788"}},
+            {
+                "call": "create_draft_order",
+                "args": {"item_number": "11788", "cases": pack * 4, "request_id": "any"},
+            },
+            {"text": f"Draft of {pack * 4} cases, waiting for approval."},
+        ],
+    )
+    wf = build.build_root(provider, models, decide=FakeDecide())
+    _, session, _ = asyncio.run(_run(wf, "Please draft a replenishment order for item 11788."))
+    drafts = session.state["drafts"]
+    assert len(drafts) == 1 and str(drafts[0]["ItemNumber"]) == "11788"
+    assert int(drafts[0]["Cases"]) == pack * 4

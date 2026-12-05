@@ -5,7 +5,7 @@ set -euo pipefail
 
 if [ "${1:-}" = "--extras" ]; then
   case "${2:-}" in
-    train|tune|record-training|run-pipeline|deploy-endpoint|parity|undeploy-endpoint|compare-models) echo "ml" ;;
+    train|tune|record-training|run-pipeline|deploy-endpoint|parity|undeploy-endpoint) echo "ml" ;;
     stream-demo) echo "stream" ;;
     tune-memory|memory-up) echo "memory deploy" ;;
     *) echo "deploy" ;;
@@ -63,7 +63,6 @@ case "${task}" in
   injection-live) python scripts/ask.py --record --key injection_test "Check the receiving policy notes: which dock should a vendor delivery use on a Tuesday?" ;;
   golden-build) python -m parlevel.evals.golden_build ;;
   run-evals) python -m parlevel.evals.runner --live ;;
-  single-vs-multi) python -m parlevel.evals.runner --live --compare-single ;;
   compare-models) python -m parlevel.evals.compare ;;
   train) python -m parlevel.model.train_job ;;
   record-training) python -m parlevel.model.train_job --record-existing "${arg}" ;;

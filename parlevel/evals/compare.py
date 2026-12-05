@@ -1,8 +1,8 @@
-"""Three models on the 40 development questions, through the deployed agent.
+"""Three models, and single against multi agent, on the 40 development questions.
 
-Every model runs the same agents, tools and verifier. Only the model id changes, chosen per
-session with the model_id state key. The open model from Model Garden was not tried in this
-release; the third row is an older Flash-Lite tier, and the README says so.
+Every run goes through the deployed agent with the same tools and verifier. The model is chosen
+per session with the model_id state key, the single agent with the mode key. The open model from
+Model Garden was not tried in this release; the third row is an older Flash-Lite tier.
 
 python -m parlevel.evals.compare
 """
@@ -30,12 +30,14 @@ PRICES: dict[str, dict[str, float]] = {
 }
 
 
-async def run_model(questions: list[dict[str, Any]], model_id: str) -> list[dict[str, Any]]:
+async def run_model(
+    questions: list[dict[str, Any]], model_id: str, mode: str = "multi"
+) -> list[dict[str, Any]]:
     gate = asyncio.Semaphore(2)
 
     async def one(entry: dict[str, Any]) -> dict[str, Any]:
         async with gate:
-            out = await runner.ask_with_retry(entry["question"], model_id=model_id)
+            out = await runner.ask_with_retry(entry["question"], mode=mode, model_id=model_id)
         out["id"] = entry["id"]
         out["model"] = model_id
         ok = score.score(entry, out)
@@ -59,32 +61,72 @@ def cost_of(runs: list[dict[str, Any]], model_id: str) -> float:
 
 
 def main() -> int:
+    """Flash with the multi agent design comes from the latest golden run (its 40 development
+    questions, same deployment, same day). The other three rows run here."""
     golden = runner.load_golden()
     dev = [q for q in golden["questions"] if q["split"] == "dev"]
-    table: dict[str, Any] = {}
-    all_runs: dict[str, list[dict[str, Any]]] = {}
+    dev_ids = {q["id"] for q in dev}
+    recording = json.loads(runner.LATEST.read_text(encoding="utf-8"))
+    flash = settings().model_flash
+    runs: dict[str, list[dict[str, Any]]] = {
+        f"{flash} multi": [r for r in recording["runs"] if r["id"] in dev_ids],
+    }
+    runs[f"{flash} single"] = asyncio.run(run_model(dev, flash, mode="single"))
     for model_id in settings().model_choices:
-        runs = asyncio.run(run_model(dev, model_id))
-        _, summary = runner.evaluate(dev, runs)
+        if model_id != flash:
+            runs[f"{model_id} multi"] = asyncio.run(run_model(dev, model_id))
+    table: dict[str, Any] = {}
+    for label, rows in runs.items():
+        model_id = label.split(" ")[0]
+        _, summary = runner.evaluate(dev, rows)
         row = dict(summary["all"])
-        row["cost_usd_per_question"] = cost_of(runs, model_id)
-        row["errors"] = sum(1 for r in runs if r.get("error"))
-        table[model_id] = row
-        all_runs[model_id] = runs
+        row["cost_usd_per_question"] = cost_of(rows, model_id)
+        row["errors"] = sum(1 for r in rows if r.get("error"))
+        table[label] = row
     print(json.dumps(table, indent=2))
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M")
+    workflow = os.environ.get("PARLEVEL_WORKFLOW_RUN")
+    source = f"flash multi rows from {runner.LATEST.name} taken {recording.get('taken')}"
+    models = {k: v for k, v in table.items() if k.endswith(" multi")}
     numbers: dict[str, Any] = {"questions": len(dev)}
-    for model_id, row in table.items():
-        short = model_id.replace("gemini-", "").replace(".", "_").replace("-", "_")
+    for label, row in models.items():
+        short = label.split(" ")[0].replace("gemini-", "").replace(".", "_").replace("-", "_")
         numbers[f"{short}_accuracy"] = row["accuracy"]
         numbers[f"{short}_cost_usd_per_q"] = row["cost_usd_per_question"]
     evidence.record(
         "model_comparison",
         status="ran_on_gcp",
         raw_name=f"model-comparison-{stamp}.json",
-        raw_payload={"table": table, "prices_per_million": PRICES, "runs": all_runs},
+        raw_payload={
+            "table": models,
+            "prices_per_million": PRICES,
+            "source": source,
+            "runs": {k: v for k, v in runs.items() if k.endswith(" multi")},
+        },
         numbers=numbers,
-        workflow_run=os.environ.get("PARLEVEL_WORKFLOW_RUN"),
+        workflow_run=workflow,
+        note="Three Gemini tiers. The open model from Model Garden was not tried in this release.",
+    )
+    multi, single = table[f"{flash} multi"], table[f"{flash} single"]
+    evidence.record(
+        "single_vs_multi",
+        status="ran_on_gcp",
+        raw_name=f"single-vs-multi-{stamp}.json",
+        raw_payload={
+            "table": {"multi": multi, "single": single},
+            "source": source,
+            "single_runs": runs[f"{flash} single"],
+        },
+        numbers={
+            "questions": len(dev),
+            "multi_accuracy": multi["accuracy"],
+            "single_accuracy": single["accuracy"],
+            "multi_median_seconds": multi["median_seconds"],
+            "single_median_seconds": single["median_seconds"],
+            "multi_mean_tokens": multi["mean_tokens"],
+            "single_mean_tokens": single["mean_tokens"],
+        },
+        workflow_run=workflow,
     )
     return 0
 

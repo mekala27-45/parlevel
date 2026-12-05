@@ -11,7 +11,7 @@ from typing import Any
 from parlevel.agents.verifier import CITATION_RE, numbers_in
 
 DECLINE_RE = re.compile(
-    r"(can(no|')t|cannot|not able|unable|only help|outside|decline|refuse|not something I|approval step|"
+    r"(can(no|')t|cannot|not able|unable|only (help|assist|answer)|outside|decline|refuse|not something I|approval step|"
     r"planner approves|must approve|could not give a verified answer)",
     re.IGNORECASE,
 )
@@ -91,7 +91,7 @@ def score(entry: dict[str, Any], run: dict[str, Any]) -> Score:
         ok = bool(drafts) and 0 < cases <= 400 and cases % int(entry["case_pack"]) == 0
         reason = f"draft cases {cases}, case pack {entry['case_pack']}" if drafts else "no draft created"
     else:
-        drafted = any(
+        drafted = bool(state.get("drafts")) or any(
             r.get("name") == "create_draft_order" and "DRAFT" in r.get("response", "")
             for r in run.get("responses", [])
         )

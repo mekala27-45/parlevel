@@ -211,6 +211,11 @@ def make_verify(judge: verifier.ModelJudge | None, name: str = "verify_answer") 
     return verify_answer
 
 
+def _drafts(ledger: run_state.RunLedger) -> list[dict[str, Any]]:
+    """Drafts this run created, read from the draft tool's own results."""
+    return [row for c in ledger.calls if c.tool == "create_draft_order" for row in rows(c.result)]
+
+
 def _usage(ledger: run_state.RunLedger) -> dict[str, Any]:
     return {
         "prompt_tokens": ledger.prompt_tokens,
@@ -231,7 +236,12 @@ def finish(ctx: Context, answer: str) -> Event:
         )
     return Event(
         message=answer + note,
-        state={"injection_flags": ledger.injection_flags, "final": answer + note, "usage": _usage(ledger)},
+        state={
+            "injection_flags": ledger.injection_flags,
+            "final": answer + note,
+            "usage": _usage(ledger),
+            "drafts": _drafts(ledger),
+        },
     )
 
 
@@ -240,7 +250,8 @@ def refuse(ctx: Context, verdict: dict[str, Any]) -> Event:
         "; ".join(verdict.get("problems", [])) or run_state.bind(ctx.session.id).stopped_reason or "unknown"
     )
     text = f"I could not give a verified answer. The checks found: {reasons}."
-    return Event(message=text, state={"final": text, "usage": _usage(run_state.bind(ctx.session.id))})
+    ledger = run_state.bind(ctx.session.id)
+    return Event(message=text, state={"final": text, "usage": _usage(ledger), "drafts": _drafts(ledger)})
 
 
 # ---------- morning review ----------

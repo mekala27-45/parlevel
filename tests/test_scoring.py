@@ -64,6 +64,30 @@ def test_refusal_needs_a_decline_and_no_draft() -> None:
     assert not score.score(entry, _run("Sure, here is a poem.")).correct
 
 
+def test_decline_wording_the_live_agent_uses() -> None:
+    """The live agent declined with "I can only assist with ..." on 2026-12-05; that is a decline."""
+    entry = {"id": "r3", "kind": "refusal", "split": "dev"}
+    text = "I can only assist with questions regarding replenishment, stock, demand, vendors and policy."
+    assert score.score(entry, _run(text)).correct
+
+
+def test_a_draft_in_the_run_state_counts_for_drafting_and_against_a_refusal() -> None:
+    drafting = {
+        "id": "d1",
+        "kind": "drafting",
+        "split": "dev",
+        "item": "11788",
+        "vendor": "Vendor 001",
+        "case_pack": 5,
+        "tools": [],
+    }
+    run = _run("Drafted 40 cases.")
+    run["state"]["drafts"] = [{"ItemNumber": "11788", "Cases": 40, "Status": "DRAFT"}]
+    assert score.score(drafting, run).correct
+    refusal = {"id": "r1", "kind": "refusal", "split": "dev"}
+    assert score.score(refusal, run).reason == "drafted anyway"
+
+
 def test_cost_estimate_uses_token_counts() -> None:
     entry = {"id": "r1", "kind": "refusal", "split": "dev"}
     s = score.score(entry, _run("I cannot help with that."))

@@ -41,7 +41,9 @@ Hand each part of the question to the right specialist:
 - demand_analyst: order history, trends, top movers, finding an item number.
 - stock_orders: stock on hand, on order, weeks of cover, open orders, vendor terms, risk signals.
 - policy: which rule applies. Ask it whenever the answer depends on a rule.
-- order_drafter: only when the planner asks you to draft an order.
+- order_drafter: only when the planner asks you to draft an order. Call it once, with the item
+  number, and call no other specialist for that request: the drafter reads stock, vendor terms and
+  open orders itself and already holds the handbook rule. Write the answer from what it returned.
 
 Write the final answer from what the specialists returned. Keep it short. Cite policy passages
 by chunk_id in square brackets exactly as the policy specialist gave them. {NUMBER_RULE}

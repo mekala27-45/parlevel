@@ -180,7 +180,13 @@ def dry_run_all(record: bool = False) -> int:
         ok = processed <= query.expected_bytes
         failures += 0 if ok else 1
         results.append(
-            {"name": name, "bytes": processed, "expected": query.expected_bytes, "ceiling": query.max_bytes, "ok": ok}
+            {
+                "name": name,
+                "bytes": processed,
+                "expected": query.expected_bytes,
+                "ceiling": query.max_bytes,
+                "ok": ok,
+            }
         )
         print(f"{'ok' if ok else 'OVER':6} {name}: {processed:,} bytes, header {query.expected_bytes:,}")
     if record:
