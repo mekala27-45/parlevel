@@ -43,6 +43,11 @@ case "${task}" in
     gcloud logging read "${q}" --limit=12 --freshness=3d --format=json > /tmp/runtime-logs.json
     python -c "import json; [print(e.get('timestamp'), e.get('severity'), (e.get('textPayload') or json.dumps(e.get('jsonPayload')))[:6000], '\n---') for e in json.load(open('/tmp/runtime-logs.json'))]"
     ;;
+  job-logs)
+    # arg: a custom job id, for example a failed pipeline step. Prints its last log lines.
+    gcloud logging read "resource.type=\"ml_job\" AND resource.labels.job_id=\"${arg}\"" \
+      --limit=60 --freshness=1d --format='value(timestamp,textPayload,jsonPayload.message)' | cut -c1-600 | tac
+    ;;
   toolbox-logs)
     gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="toolbox-read" AND (textPayload:"Initialized" OR textPayload:"WARN" OR textPayload:"bigquery" OR textPayload:"BigQuery")' \
       --limit=40 --freshness=3h --format='value(timestamp,textPayload)' | grep -v wildcard | cut -c1-500
