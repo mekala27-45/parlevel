@@ -1,0 +1,29 @@
+task deploy-runtime started 2026-12-05T23:11:00Z
+Agent Runtime deployment uses relative paths; temporarily switching working directory to: /tmp/tmpax49de02
+Copying agent source code...
+Copying agent source code complete.
+Resolving files and dependencies...
+Reading agent platform config from /tmp/tmpax49de02/agent_engine_config.json
+Reading environment variables from /tmp/tmpax49de02/parlevel_agent/.env
+Ignoring GOOGLE_CLOUD_LOCATION in .env as `--region` was explicitly passed and takes precedence
+Ignoring GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY in .env as `--otel_to_cloud` was explicitly passed and takes precedence
+Initializing Agent Platform client...
+Agent Platform client initialized with project and region.
+Deploying to Agent Platform...
+Updating existing instance with display name "parlevel": projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632
+Creating Dockerfile...
+Dockerfile created at /tmp/tmpax49de02/parlevel_agent_tmp20261205_231105/Dockerfile.
+Deployed to Agent Platform: projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632
+
+🎉 View your deployed agent here:
+https://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/183468083623493632/playground?project=264863945418
+
+To make this agent available in Gemini Enterprise, register it by following:
+https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent
+
+Cleaning up the temp folder: /tmp/tmpax49de02/parlevel_agent_tmp20261205_231105
+
+WARNING: --<Option trace_to_cloud> is deprecated and will be removed. Please use --otel_to_cloud instead.
+WARNING: --<Option trace_to_cloud> is deprecated and will be removed. Please use --otel_to_cloud instead.
+
+task deploy-runtime finished 2026-12-05T23:14:01Z
