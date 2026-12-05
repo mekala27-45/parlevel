@@ -64,18 +64,37 @@ def rows(raw: Any) -> list[dict[str, Any]]:
     return []
 
 
+def shared_toolset_class() -> type:
+    """A ToolboxToolset that outlives one runner.
+
+    AgentTool runs each specialist in its own runner and closes that runner when the specialist
+    returns. Closing a runner closes every toolset of the agent, and ToolboxToolset.close closes
+    its HTTP session but keeps the client. The agents are built once per process, so the next
+    specialist call found a closed session and ran with no tools ("Session is closed" in the
+    Agent Runtime logs). The session now lives as long as the process.
+    """
+    from toolbox_adk import ToolboxToolset
+
+    class SharedToolboxToolset(ToolboxToolset):  # type: ignore[misc]
+        async def close(self) -> None:
+            return None
+
+    return SharedToolboxToolset
+
+
 class ToolboxProvider:
     def __init__(self, read_url: str, write_url: str) -> None:
         self.urls = {"read": read_url, "write": write_url}
         self._core_tools: dict[str, Any] = {}
 
     def adk_tools(self, toolset: str) -> list[Any]:
-        from toolbox_adk import CredentialStrategy, ToolboxToolset
+        from toolbox_adk import CredentialStrategy
 
+        toolset_class = shared_toolset_class()
         service, secure = TOOLSETS[toolset]
         url = self.urls[service]
         return [
-            ToolboxToolset(
+            toolset_class(
                 server_url=url,
                 toolset_name=toolset,
                 credentials=CredentialStrategy.workload_identity(target_audience=url),

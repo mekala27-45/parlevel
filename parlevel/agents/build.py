@@ -226,7 +226,8 @@ def finish(ctx: Context, answer: str) -> Event:
             f"(from {', '.join(sources)}). It was treated as data and ignored."
         )
     return Event(
-        message=answer + note, state={"injection_flags": ledger.injection_flags, "final": answer + note}
+        message=answer + note,
+        state={"injection_flags": ledger.injection_flags, "final": answer + note, "usage": _usage(ledger)},
     )
 
 
@@ -235,7 +236,7 @@ def refuse(ctx: Context, verdict: dict[str, Any]) -> Event:
         "; ".join(verdict.get("problems", [])) or run_state.bind(ctx.session.id).stopped_reason or "unknown"
     )
     text = f"I could not give a verified answer. The checks found: {reasons}."
-    return Event(message=text, state={"final": text})
+    return Event(message=text, state={"final": text, "usage": _usage(run_state.bind(ctx.session.id))})
 
 
 # ---------- morning review ----------
