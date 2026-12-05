@@ -90,3 +90,19 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Dry runs every named query that reads curated tables, on each push to main. Fails when a query
+  # would read more bytes than its header allows. Needs the cloud sign in, so not on pull requests.
+  dry-run:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/gcp
+        with:
+          extras: ""
+      - run: python -m parlevel.data.bq dry-run-all

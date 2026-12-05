@@ -164,12 +164,14 @@ DRY_RUN_PARAMS: dict[str, Any] = {
 }
 
 
-def dry_run_all() -> int:
+def dry_run_all(record: bool = False) -> int:
     """Dry run every named query that reads curated tables, and compare with its header."""
     failures = 0
+    results: list[dict[str, Any]] = []
     for name, query in load_all().items():
         if query.extra.get("dry_run") == "skip":
             print(f"skip   {name}: {query.extra.get('dry_run_reason', '')}")
+            results.append({"name": name, "skipped": query.extra.get("dry_run_reason", "")})
             continue
         wanted = set(re.findall(r"@([a-z_]+)", query.statement))
         params = {k: v for k, v in DRY_RUN_PARAMS.items() if k in wanted}
@@ -177,19 +179,43 @@ def dry_run_all() -> int:
         processed = int(job.total_bytes_processed or 0)
         ok = processed <= query.expected_bytes
         failures += 0 if ok else 1
+        results.append(
+            {"name": name, "bytes": processed, "expected": query.expected_bytes, "ceiling": query.max_bytes, "ok": ok}
+        )
         print(f"{'ok' if ok else 'OVER':6} {name}: {processed:,} bytes, header {query.expected_bytes:,}")
+    if record:
+        from parlevel import evidence
+
+        checked = [r for r in results if "bytes" in r]
+        evidence.record(
+            "bq_cost_guard",
+            status="ran_on_gcp",
+            raw_name="bq-dry-run.json",
+            raw_payload={"results": results, "hard_max_bytes": HARD_MAX_BYTES},
+            numbers={
+                "queries_dry_run": len(checked),
+                "queries_skipped": len(results) - len(checked),
+                "over_header": failures,
+                "largest_bytes": max((r["bytes"] for r in checked), default=0),
+                "hard_max_bytes": HARD_MAX_BYTES,
+            },
+            workflow_run=os.environ.get("PARLEVEL_WORKFLOW_RUN"),
+            note="Every job sets maximum bytes billed from its header. CI dry runs every reading query on "
+            "each push to main and fails when one reads more than its header says.",
+        )
     return 1 if failures else 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["dry-run-all", "list"])
+    parser.add_argument("--record", action="store_true")
     args = parser.parse_args(argv)
     if args.command == "list":
         for name, q in load_all().items():
             print(f"{name}: {q.purpose} (expected {q.expected_bytes:,} bytes)")
         return 0
-    return dry_run_all()
+    return dry_run_all(record=args.record)
 
 
 if __name__ == "__main__":

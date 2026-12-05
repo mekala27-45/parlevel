@@ -23,7 +23,7 @@ case "${task}" in
   model-probe) python -m parlevel.infra.probe gemini-3.8-flash gemini-3.5-flash-lite gemini-3.1-flash-lite ;;
   core-up) bash infra/up.sh core ;;
   curate) python -m parlevel.data.curate ;;
-  dry-run-queries) python -m parlevel.data.bq dry-run-all ;;
+  dry-run-queries) python -m parlevel.data.bq dry-run-all --record ;;
   sql-tests) python -m parlevel.data.sqltest ;;
   seed-spanner) python -m parlevel.data.spanner_seed ;;
   grounding) python -m parlevel.data.grounding build ;;
