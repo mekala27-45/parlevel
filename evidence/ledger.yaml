@@ -33,9 +33,19 @@ entries:
     raw: evidence/runs/bq-curation.json
   bq_cost_guard:
     capability: Every named query runs under a byte limit; dry run check in CI
-    status: not_built
+    status: ran_on_gcp
+    date: '2026-12-05'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47584334582
     resources: []
-    numbers: {}
+    numbers:
+      queries_dry_run: 5
+      queries_skipped: 18
+      over_header: 0
+      largest_bytes: 77761505
+      hard_max_bytes: 21474836480
+    raw: evidence/runs/bq-dry-run.json
+    note: Every job sets maximum bytes billed from its header. CI dry runs every reading query on each
+      push to main and fails when one reads more than its header says.
   spanner_ops:
     capability: Spanner operations schema with an idempotent draft insert
     status: ran_on_gcp

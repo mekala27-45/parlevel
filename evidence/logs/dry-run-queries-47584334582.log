@@ -1,0 +1,25 @@
+task dry-run-queries started 2026-12-05T23:48:29Z
+skip   c01_vendor_map: creates a table
+skip   c02_orders: creates a table
+skip   c03_quarantine: creates a table
+skip   c04_items: creates a table
+skip   c05_stores: creates a table
+skip   c06_vendors: creates a table
+skip   c07_calendar: creates a table
+skip   c08_quality_counts: run once after curation
+skip   c09_data_window: creates a table
+skip   f01_features: creates a table
+skip   g01_embedding_model: creates a model
+skip   g02_policy_chunks: creates a table
+skip   g03_catalog: creates a table
+skip   g04_catalog_index: creates an index
+skip   g05_catalog_recall: measurement, run by the grounding task
+skip   m01_memory_corpus: creates a table
+ok     q_demand_history: 21,187,332 bytes, header 400,000,000
+ok     q_search_catalog: 35,206,558 bytes, header 60,000,000
+ok     q_search_policy: 284,100 bytes, header 5,000,000
+ok     q_seed_items: 77,761,505 bytes, header 500,000,000
+ok     q_top_movers: 61,992,600 bytes, header 400,000,000
+skip   v01_latest_order_per_item_store: creates a view
+skip   v02_item_rolling_7d: creates a view
+task dry-run-queries finished 2026-12-05T23:48:36Z
