@@ -83,7 +83,9 @@ def leakage(frame: pd.DataFrame, as_of: str) -> dict[str, Any]:
     by_item = target.groupby(f["item_number"])
     expect_lag_1 = by_item.shift(1)
     expect_lag_52 = by_item.shift(52)
-    expect_mean_4 = by_item.transform(lambda s: s.shift(1).rolling(4, min_periods=1).mean())
+    # Only rows with four earlier weeks inside the frame are compared. The pipeline reads from 2019,
+    # so the first weeks of an item that started in 2018 have earlier weeks the frame does not hold.
+    expect_mean_4 = by_item.transform(lambda s: s.shift(1).rolling(4, min_periods=4).mean())
 
     def disagree(stored: pd.Series, expected: pd.Series) -> int:
         a = pd.to_numeric(stored, errors="coerce")

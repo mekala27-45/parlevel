@@ -93,3 +93,11 @@ def test_schema_and_missing_rates() -> None:
     rates = checks.missing_rates(frame)
     assert {"mean_8", "std_8"} <= rates["over_limit"].keys()
     assert rates["ok"] is False
+
+
+def test_a_frame_that_starts_mid_series_is_not_a_leak() -> None:
+    """The pipeline reads from 2019; items that started earlier must not count as mismatches."""
+    frame = _frame()
+    later = frame[frame["week_start"] >= "2024-03-04"]
+    out = checks.leakage(later, as_of="2026-05-01")
+    assert out["mean_4_mismatches"] == 0 and out["ok"] is True
