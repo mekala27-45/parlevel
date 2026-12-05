@@ -9,10 +9,12 @@ import pytest
 
 pytest.importorskip("sklearn")
 
-from parlevel.model import pipeline  # noqa: E402
+from parlevel.model import pipeline
 
 
-def test_compiled_graph_trains_only_after_the_data_passes_and_registers_only_on_promote(tmp_path: Path) -> None:
+def test_compiled_graph_trains_only_after_the_data_passes_and_registers_only_on_promote(
+    tmp_path: Path,
+) -> None:
     pytest.importorskip("kfp")
     spec_path = tmp_path / "spec.json"
     pipeline.compile_pipeline(spec_path)
@@ -27,7 +29,9 @@ def test_compiled_graph_trains_only_after_the_data_passes_and_registers_only_on_
     assert set(register) == {"register"}
 
 
-def test_step_entry_point_passes_pairs_and_writes_the_word(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_step_entry_point_passes_pairs_and_writes_the_word(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     seen = {}
 
     def fake(run_dir: str, state_dir: str, margin: float) -> str:
@@ -45,3 +49,23 @@ def test_step_arguments_refuse_spaces() -> None:
     assert pipeline._pairs(a="x", b=1) == "a=x b=1"
     with pytest.raises(ValueError):
         pipeline._pairs(a="two words")
+
+
+def test_the_bundle_holds_every_module_a_step_imports(tmp_path: Path) -> None:
+    """A step container has only the bundled files, so the step entry point must import from them."""
+    import shutil
+    import subprocess
+    import sys
+
+    for rel in pipeline.BUNDLE_FILES:
+        target = tmp_path / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(pipeline.ROOT / rel, target)
+    code = (
+        "import sys; sys.path.insert(0, '.'); import parlevel.model.pipeline as p, parlevel.model.checks, "
+        "parlevel.model.task; print(p.__file__); print(sorted(p.STEPS))"
+    )
+    out = subprocess.run([sys.executable, "-c", code], cwd=tmp_path, capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.startswith(str(tmp_path))
+    assert "validate" in out.stdout

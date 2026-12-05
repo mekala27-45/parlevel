@@ -65,6 +65,8 @@ ignore = ["S101", "S608", "E501"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "B", "E501", "RUF015", "RUF043", "RUF059", "RUF012"]
 "practice/**" = ["S"]
+# Beam declares state and timers as parameter defaults; that is the documented form.
+"parlevel/stream/pipeline.py" = ["B008"]
 
 [tool.mypy]
 python_version = "3.12"

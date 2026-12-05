@@ -40,6 +40,7 @@ BUNDLE_FILES = [
     *train_job.BUNDLE_FILES,
     "parlevel/model/checks.py",
     "parlevel/model/pipeline.py",
+    "parlevel/model/train_job.py",
     "parlevel/config.py",
     "parlevel/evidence.py",
 ]
