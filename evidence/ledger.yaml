@@ -234,12 +234,13 @@ entries:
   registry_endpoint:
     capability: Model registry and an online endpoint serving the trained model
     status: ran_on_gcp
-    date: '2026-12-04'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442296564
+    date: '2026-12-05'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47583049714
     resources:
-    - projects/264863945418/locations/us-central1/models/3512166144314179584
+    - projects/264863945418/locations/us-central1/models/609033234520473600
     - projects/264863945418/locations/us-central1/endpoints/7177995085924007936
     numbers:
-      deploy_minutes: 22.4
+      deploy_minutes: 16.0
       replicas: 1
     raw: evidence/runs/endpoint-deploy.json
+    note: registry and endpoint ran; the pipeline gate is recorded separately when the pipeline runs
