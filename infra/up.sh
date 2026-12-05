@@ -104,13 +104,11 @@ up_memory() {
     gcloud alloydb clusters create "${ALLOYDB_CLUSTER}" --region="${REGION}" \
       --subscription-type=TRIAL --network=default --database-version=POSTGRES_16 \
       --password="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
-    gcloud alloydb clusters update "${ALLOYDB_CLUSTER}" --region="${REGION}" \
-      --update-labels="${LABELS}" --quiet || true
   fi
   if ! gcloud alloydb instances describe "${ALLOYDB_INSTANCE}" --cluster="${ALLOYDB_CLUSTER}" --region="${REGION}" >/dev/null 2>&1; then
     gcloud alloydb instances create "${ALLOYDB_INSTANCE}" --cluster="${ALLOYDB_CLUSTER}" \
       --region="${REGION}" --instance-type=PRIMARY --cpu-count=8 \
-      --database-flags=alloydb.iam_authentication=on \
+      --database-flags=alloydb.iam_authentication=on,password.enforce_complexity=on \
       --assign-inbound-public-ip=ASSIGN_IPV4
   fi
   # The deployer signs in from the workflows through the AlloyDB connector, with IAM. It needs
