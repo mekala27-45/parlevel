@@ -65,12 +65,17 @@ def summarize(event: dict[str, Any], out: dict[str, Any]) -> None:
 
 
 async def run(
-    question: str, planner: str, session_id: str | None = None, message: Any = None, mode: str = "multi"
+    question: str,
+    planner: str,
+    session_id: str | None = None,
+    message: Any = None,
+    mode: str = "multi",
+    model_id: str = "",
 ) -> dict[str, Any]:
     from parlevel.data import bq
 
     app = remote_app()
-    state = {"planner_id": planner, "as_of": bq.as_of_date().isoformat(), "mode": mode}
+    state = {"planner_id": planner, "as_of": bq.as_of_date().isoformat(), "mode": mode, "model_id": model_id}
     if session_id is None:
         session = app.create_session(user_id=planner, state=state)
         session_id = session["id"] if isinstance(session, dict) else session.id

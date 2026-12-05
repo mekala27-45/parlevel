@@ -27,8 +27,8 @@ def make_root() -> Any:
         read_url=os.environ.get("PARLEVEL_TOOLBOX_READ_URL", ""),
         write_url=os.environ.get("PARLEVEL_TOOLBOX_WRITE_URL", ""),
     )
-    # Flash-Lite answered 403 for this project on 2026-12-05 even after the billing upgrade
-    # (engagement/02-decisions/008), so every role runs on Flash for now.
+    # Every role runs on Flash. The model comparison (parlevel/evals/compare.py) runs the same
+    # agents on other models by session, through the model_id state key.
     models = build.Models(coordinator=cfg.model_flash, specialist=cfg.model_flash, drafter=cfg.model_flash)
     judge = verifier.gemini_judge(cfg.model_flash, cfg.project_id)
     return build.build_root(provider, models, decide=_decide, judge=judge)

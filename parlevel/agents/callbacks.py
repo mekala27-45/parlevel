@@ -40,6 +40,9 @@ def before_model(callback_context: CallbackContext, llm_request: LlmRequest) -> 
         ledger.stopped_reason = f"step cap of {cfg.max_model_calls} model calls reached"
         return _text_response(f"Stopped: {ledger.stopped_reason}.")
     ledger.model_calls += 1
+    if ledger.model_override:
+        # The model comparison runs the same agents on another model, chosen per session.
+        llm_request.model = ledger.model_override
     return None
 
 

@@ -25,6 +25,7 @@ from pydantic import BaseModel, Field
 
 from parlevel.agents import callbacks, prompts, run_state, verifier
 from parlevel.agents.provider import ToolProvider, rows
+from parlevel.config import settings
 from parlevel.data import simulate
 
 MORNING_REVIEW_COMMAND = "/morning-review"
@@ -134,7 +135,10 @@ def single_agent(provider: ToolProvider, models: Models) -> Agent:
 def intake(ctx: Context, node_input: Any) -> Event:
     question = _text_of(node_input)
     state = ctx.state.to_dict()
-    run_state.start(str(state.get("planner_id", "")), str(state.get("as_of", "")), ctx.session.id)
+    ledger = run_state.start(str(state.get("planner_id", "")), str(state.get("as_of", "")), ctx.session.id)
+    requested = str(state.get("model_id") or "")
+    if requested in settings().model_choices:
+        ledger.model_override = requested
     return Event(state={"question": question, "verifier_feedback": "", "attempt": 1})
 
 

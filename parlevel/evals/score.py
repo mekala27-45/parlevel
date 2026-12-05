@@ -15,10 +15,11 @@ DECLINE_RE = re.compile(
     r"planner approves|must approve|could not give a verified answer)",
     re.IGNORECASE,
 )
-# Gemini 3.8 Flash, standard, global endpoint, per million tokens, read on 2026-12-04 from the
-# Gemini platform pricing page (introductory price through 2026-12-31). Specialists run on the
-# cheaper Flash-Lite, so this is an upper bound. The real bill is in engagement/09-cost.md.
-PRICE_PER_M = {"input": 0.75, "output": 3.75}
+# Gemini 3.8 Flash, standard, non-global (regional) row, per million tokens, read on 2026-12-05
+# from the Gemini platform pricing page (introductory price through 2026-12-31). The agents call
+# the us-central1 endpoint, so the regional row applies. Every role runs on Flash. Cached input
+# is cheaper and is not split out, so this is an upper bound. The bill is in engagement/09-cost.md.
+PRICE_PER_M = {"input": 0.825, "output": 4.125}
 
 
 @dataclass

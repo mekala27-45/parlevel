@@ -37,6 +37,7 @@ class RunLedger:
     planner_id: str = ""
     as_of: str = ""
     session_id: str = ""
+    model_override: str = ""
     calls: list[ToolCall] = field(default_factory=list)
     injection_flags: list[dict[str, str]] = field(default_factory=list)
     prompt_tokens: int = 0

@@ -245,3 +245,49 @@ def test_token_budget_stops_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
     assert "Stopped: token budget" in session.state["final"] or "token budget" in json.dumps(
         session.state.get("verdict", {})
     )
+
+
+def test_a_session_can_run_the_same_agents_on_another_model() -> None:
+    provider = FixtureProvider()
+    stock = json.loads(asyncio.run(_direct(provider, "stock_position", item_number="11788")))
+    models = _models(
+        coordinator=[
+            {"call": "stock_orders", "args": {"request": "stock position for item 11788"}},
+            {"text": f"Item 11788 has {stock['OnHandCases']} cases on hand (simulated)."},
+        ],
+        stock_orders=[
+            {"call": "stock_position", "args": {"item_number": "11788"}},
+            {"text": f"On hand {stock['OnHandCases']}."},
+        ],
+    )
+    wf = build.build_root(provider, models, decide=FakeDecide())
+    ss = InMemorySessionService()
+
+    async def go() -> Any:
+        session = await ss.create_session(
+            app_name="parlevel", user_id="pl-01", state={**STATE, "model_id": "gemini-3.5-flash-lite"}
+        )
+        return await _run(wf, "How much stock of 11788?", session_service=ss, session_id=session.id)
+
+    _, session, _ = asyncio.run(go())
+    assert session.state["verdict"]["ok"] is True
+    seen = {r.model for m in (models.per_agent or {}).values() for r in m.requests}
+    assert seen == {"gemini-3.5-flash-lite"}
+    assert session.state["usage"]["model_calls"] == 4
+    assert "stock_position" in session.state["usage"]["tools"]
+
+
+def test_an_unknown_model_choice_is_ignored() -> None:
+    models = _models(coordinator=[{"text": "I can only help with replenishment for this distributor."}])
+    wf = build.build_root(FixtureProvider(), models, decide=FakeDecide())
+    ss = InMemorySessionService()
+
+    async def go() -> Any:
+        session = await ss.create_session(
+            app_name="parlevel", user_id="pl-01", state={**STATE, "model_id": "some-other-model"}
+        )
+        return await _run(wf, "Tell me a joke", session_service=ss, session_id=session.id)
+
+    asyncio.run(go())
+    seen = {r.model for m in (models.per_agent or {}).values() for r in m.requests}
+    assert seen == {"scripted"}
