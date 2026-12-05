@@ -1,0 +1,25 @@
+task job-logs started 2026-12-05T23:40:27Z
+2026-12-05T23:31:47.376221545Z	4143337847891427328	Waiting for job to be provisioned.	
+2026-12-05T23:31:47.392022818Z	4143337847891427328	Waiting for job to be provisioned.	
+2026-12-05T23:34:25.114091235Z	4143337847891427328	Job is running.	
+2026-12-05T23:34:29.281550405Z	4143337847891427328	Job is running.	
+2026-12-05T23:34:33.777577765Z	4143337847891427328	Job is running.	
+2026-12-05T23:34:38.522927276Z	4143337847891427328	Job is running.	
+2026-12-05T23:34:45.450313858Z	4143337847891427328	Job is running.	
+2026-12-05T23:34:53.875596938Z	4143337847891427328	Job is running.	
+2026-12-05T23:35:01.753517286Z	4143337847891427328		WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-12-05T23:35:02.440158804Z	4143337847891427328	Job is running.	
+2026-12-05T23:35:02.754529254Z	4143337847891427328		
+2026-12-05T23:35:02.754595944Z	4143337847891427328		[notice] A new release of pip is available: 25.0.1 -> 26.3
+2026-12-05T23:35:02.754616849Z	4143337847891427328		[notice] To update, run: pip install --upgrade pip
+2026-12-05T23:35:03.761035388Z	4143337847891427328		<string>:1: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+2026-12-05T23:35:03.761051381Z	4143337847891427328		Traceback (most recent call last):
+2026-12-05T23:35:03.761064799Z	4143337847891427328		  File "<frozen runpy>", line 198, in _run_module_as_main
+2026-12-05T23:35:03.761072276Z	4143337847891427328		  File "<frozen runpy>", line 88, in _run_code
+2026-12-05T23:35:03.761080205Z	4143337847891427328		  File "/app/parlevel/model/pipeline.py", line 33, in <module>
+2026-12-05T23:35:03.761091079Z	4143337847891427328		    from parlevel.model import train_job
+2026-12-05T23:35:03.761099063Z	4143337847891427328		ImportError: cannot import name 'train_job' from 'parlevel.model' (/app/parlevel/model/__init__.py)
+2026-12-05T23:35:16.183918178Z	4143337847891427328	Job is running.	
+2026-12-05T23:35:16.381835116Z	4143337847891427328	The replica workerpool0-0 exited with a non-zero status of 1. To find out more about why your job exited please check the logs: https://console.cloud.google.com/logs/viewer?project=264863945418&resource=ml_job%2Fjob_id%2F4143337847891427328&advancedFilter=resource.type%3D%22ml_job%22%0Aresource.labels.job_id%3D%224143337847891427328%22	
+2026-12-05T23:39:56.789049859Z	4143337847891427328	Job failed.	
+task job-logs finished 2026-12-05T23:40:29Z
