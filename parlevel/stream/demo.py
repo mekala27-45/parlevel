@@ -276,18 +276,33 @@ def risk_rows(model_version: str) -> int:
 
 
 def code_package() -> str:
-    """A setup.py that ships only parlevel/stream to the workers, with no dependencies."""
-    tmp = Path(tempfile.mkdtemp())
-    (tmp / "parlevel" / "stream").mkdir(parents=True)
-    (tmp / "parlevel" / "__init__.py").write_text("", "utf-8")
-    for name in ("__init__.py", "logic.py", "pipeline.py"):
-        shutil.copy(ROOT / "parlevel" / "stream" / name, tmp / "parlevel" / "stream" / name)
-    (tmp / "setup.py").write_text(
-        "import setuptools\n"
-        "setuptools.setup(name='parlevel-stream', version='1.0', packages=['parlevel', 'parlevel.stream'])\n",
-        "utf-8",
+    """A wheel that ships only parlevel/stream to the workers, with no dependencies.
+
+    Built by hand (a wheel is a zip with a dist-info folder), so the runner needs no setuptools.
+    """
+    import base64
+    import zipfile
+
+    name, version = "parlevel_stream", "1.0"
+    files = {"parlevel/__init__.py": b""}
+    for module in ("__init__.py", "logic.py", "pipeline.py"):
+        files[f"parlevel/stream/{module}"] = (ROOT / "parlevel" / "stream" / module).read_bytes()
+    info = f"{name}-{version}.dist-info"
+    files[f"{info}/METADATA"] = f"Metadata-Version: 2.1\nName: parlevel-stream\nVersion: {version}\n".encode()
+    files[f"{info}/WHEEL"] = (
+        b"Wheel-Version: 1.0\nGenerator: parlevel\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
     )
-    return str(tmp / "setup.py")
+    record = []
+    for path, data in files.items():
+        digest = base64.urlsafe_b64encode(hashlib.sha256(data).digest()).rstrip(b"=").decode()
+        record.append(f"{path},sha256={digest},{len(data)}")
+    record.append(f"{info}/RECORD,,")
+    files[f"{info}/RECORD"] = ("\n".join(record) + "\n").encode()
+    out = Path(tempfile.mkdtemp()) / f"{name}-{version}-py3-none-any.whl"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as whl:
+        for path, data in files.items():
+            whl.writestr(path, data)
+    return str(out)
 
 
 def job_state(job_id: str) -> str:
@@ -380,7 +395,7 @@ def main() -> int:
         "--enable_streaming_engine",
         "--machine_type=n1-standard-2",
         "--labels=app=parlevel",
-        f"--setup_file={code_package()}",
+        f"--extra_package={code_package()}",
     ]
     s = {
         "project": cfg.project_id,
