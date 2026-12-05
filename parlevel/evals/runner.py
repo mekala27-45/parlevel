@@ -32,30 +32,35 @@ def load_golden() -> dict[str, Any]:
     return dict(yaml.safe_load(GOLDEN.read_text(encoding="utf-8")))
 
 
-async def run_live(questions: list[dict[str, Any]], mode: str) -> list[dict[str, Any]]:
+async def run_live(questions: list[dict[str, Any]], mode: str, concurrency: int = 5) -> list[dict[str, Any]]:
+    """Each question gets its own session. A few run at once; Agent Runtime scales out."""
     from scripts.ask import run
 
-    runs = []
-    for entry in questions:
-        try:
-            out = await run(entry["question"], "pl-01", mode=mode)
-        except Exception as exc:  # noqa: BLE001  a failed question is scored as wrong, the run goes on
-            out = {
-                "question": entry["question"],
-                "error": str(exc)[:500],
-                "calls": [],
-                "responses": [],
-                "messages": [],
-                "state": {},
-            }
+    gate = asyncio.Semaphore(concurrency)
+
+    async def one(entry: dict[str, Any]) -> dict[str, Any]:
+        async with gate:
+            try:
+                out = await run(entry["question"], "pl-01", mode=mode)
+            except Exception as exc:  # noqa: BLE001  a failed question is scored as wrong, the run goes on
+                out = {
+                    "question": entry["question"],
+                    "error": str(exc)[:500],
+                    "calls": [],
+                    "responses": [],
+                    "messages": [],
+                    "state": {},
+                }
         out["id"] = entry["id"]
         out["mode"] = mode
-        runs.append(out)
         ok = score.score(entry, out)
         print(
-            f"{entry['id']:>12} {mode:6} {'PASS' if ok.correct else 'FAIL'} {ok.seconds:5.1f}s {ok.reason[:90]}"
+            f"{entry['id']:>12} {mode:6} {'PASS' if ok.correct else 'FAIL'} {ok.seconds:5.1f}s {ok.reason[:90]}",
+            flush=True,
         )
-    return runs
+        return out
+
+    return list(await asyncio.gather(*(one(q) for q in questions)))
 
 
 def evaluate(
