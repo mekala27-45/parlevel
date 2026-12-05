@@ -32,25 +32,41 @@ def load_golden() -> dict[str, Any]:
     return dict(yaml.safe_load(GOLDEN.read_text(encoding="utf-8")))
 
 
-async def run_live(questions: list[dict[str, Any]], mode: str, concurrency: int = 5) -> list[dict[str, Any]]:
-    """Each question gets its own session. A few run at once; Agent Runtime scales out."""
+# Agent Runtime limits query requests per minute per region for this project. A question that
+# hits the limit waits and starts again in a new session; it is not scored until it has run.
+RETRY_WAITS = (20, 40, 60, 90, 120)
+
+
+async def ask_with_retry(question: str, mode: str = "multi", model_id: str = "") -> dict[str, Any]:
     from scripts.ask import run
 
+    for wait in (*RETRY_WAITS, None):
+        try:
+            out = await run(question, "pl-01", mode=mode, model_id=model_id)
+            return out
+        except Exception as exc:  # noqa: BLE001  scored as wrong if it never runs
+            text = str(exc)
+            if wait is not None and ("429" in text or "RESOURCE_EXHAUSTED" in text):
+                await asyncio.sleep(wait)
+                continue
+            return {
+                "question": question,
+                "error": text[:500],
+                "calls": [],
+                "responses": [],
+                "messages": [],
+                "state": {},
+            }
+    raise AssertionError("unreachable")
+
+
+async def run_live(questions: list[dict[str, Any]], mode: str, concurrency: int = 2) -> list[dict[str, Any]]:
+    """Each question gets its own session, two at a time."""
     gate = asyncio.Semaphore(concurrency)
 
     async def one(entry: dict[str, Any]) -> dict[str, Any]:
         async with gate:
-            try:
-                out = await run(entry["question"], "pl-01", mode=mode)
-            except Exception as exc:  # noqa: BLE001  a failed question is scored as wrong, the run goes on
-                out = {
-                    "question": entry["question"],
-                    "error": str(exc)[:500],
-                    "calls": [],
-                    "responses": [],
-                    "messages": [],
-                    "state": {},
-                }
+            out = await ask_with_retry(entry["question"], mode=mode)
         out["id"] = entry["id"]
         out["mode"] = mode
         ok = score.score(entry, out)

@@ -31,16 +31,11 @@ PRICES: dict[str, dict[str, float]] = {
 
 
 async def run_model(questions: list[dict[str, Any]], model_id: str) -> list[dict[str, Any]]:
-    from scripts.ask import run
-
-    gate = asyncio.Semaphore(5)
+    gate = asyncio.Semaphore(2)
 
     async def one(entry: dict[str, Any]) -> dict[str, Any]:
         async with gate:
-            try:
-                out = await run(entry["question"], "pl-01", model_id=model_id)
-            except Exception as exc:  # noqa: BLE001  scored as wrong, the run goes on
-                out = {"question": entry["question"], "error": str(exc)[:500], "calls": [], "state": {}}
+            out = await runner.ask_with_retry(entry["question"], model_id=model_id)
         out["id"] = entry["id"]
         out["model"] = model_id
         ok = score.score(entry, out)
