@@ -1,0 +1,382 @@
+{
+  "components": {
+    "comp-condition-1": {
+      "dag": {
+        "tasks": {
+          "condition-2": {
+            "componentRef": {
+              "name": "comp-condition-2"
+            },
+            "dependentTasks": [
+              "gate"
+            ],
+            "inputs": {
+              "parameters": {
+                "pipelinechannel--bundle": {
+                  "componentInputParameter": "pipelinechannel--bundle"
+                },
+                "pipelinechannel--gate-result": {
+                  "taskOutputParameter": {
+                    "outputParameterKey": "result",
+                    "producerTask": "gate"
+                  }
+                },
+                "pipelinechannel--register_args": {
+                  "componentInputParameter": "pipelinechannel--register_args"
+                },
+                "pipelinechannel--validate-result": {
+                  "componentInputParameter": "pipelinechannel--validate-result"
+                }
+              }
+            },
+            "taskInfo": {
+              "name": "gate-promoted"
+            },
+            "triggerPolicy": {
+              "condition": "inputs.parameter_values['pipelinechannel--gate-result'] == 'promote'"
+            }
+          },
+          "gate": {
+            "cachingOptions": {},
+            "componentRef": {
+              "name": "comp-gate"
+            },
+            "dependentTasks": [
+              "train"
+            ],
+            "inputs": {
+              "parameters": {
+                "bundle": {
+                  "componentInputParameter": "pipelinechannel--bundle"
+                },
+                "step_args": {
+                  "componentInputParameter": "pipelinechannel--gate_args"
+                }
+              }
+            },
+            "taskInfo": {
+              "name": "gate"
+            }
+          },
+          "train": {
+            "cachingOptions": {},
+            "componentRef": {
+              "name": "comp-train"
+            },
+            "inputs": {
+              "parameters": {
+                "bundle": {
+                  "componentInputParameter": "pipelinechannel--bundle"
+                },
+                "step_args": {
+                  "componentInputParameter": "pipelinechannel--train_args"
+                }
+              }
+            },
+            "taskInfo": {
+              "name": "train"
+            }
+          }
+        }
+      },
+      "inputDefinitions": {
+        "parameters": {
+          "pipelinechannel--bundle": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--gate_args": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--register_args": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--train_args": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--validate-result": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    },
+    "comp-condition-2": {
+      "dag": {
+        "tasks": {
+          "register": {
+            "cachingOptions": {},
+            "componentRef": {
+              "name": "comp-register"
+            },
+            "inputs": {
+              "parameters": {
+                "bundle": {
+                  "componentInputParameter": "pipelinechannel--bundle"
+                },
+                "step_args": {
+                  "componentInputParameter": "pipelinechannel--register_args"
+                }
+              }
+            },
+            "taskInfo": {
+              "name": "register"
+            }
+          }
+        }
+      },
+      "inputDefinitions": {
+        "parameters": {
+          "pipelinechannel--bundle": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--gate-result": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--register_args": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--validate-result": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    },
+    "comp-gate": {
+      "executorLabel": "exec-gate",
+      "inputDefinitions": {
+        "parameters": {
+          "bundle": {
+            "parameterType": "STRING"
+          },
+          "step_args": {
+            "parameterType": "STRING"
+          }
+        }
+      },
+      "outputDefinitions": {
+        "parameters": {
+          "result": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    },
+    "comp-register": {
+      "executorLabel": "exec-register",
+      "inputDefinitions": {
+        "parameters": {
+          "bundle": {
+            "parameterType": "STRING"
+          },
+          "step_args": {
+            "parameterType": "STRING"
+          }
+        }
+      },
+      "outputDefinitions": {
+        "parameters": {
+          "result": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    },
+    "comp-train": {
+      "executorLabel": "exec-train",
+      "inputDefinitions": {
+        "parameters": {
+          "bundle": {
+            "parameterType": "STRING"
+          },
+          "step_args": {
+            "parameterType": "STRING"
+          }
+        }
+      },
+      "outputDefinitions": {
+        "parameters": {
+          "result": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    },
+    "comp-validate": {
+      "executorLabel": "exec-validate",
+      "inputDefinitions": {
+        "parameters": {
+          "bundle": {
+            "parameterType": "STRING"
+          },
+          "step_args": {
+            "parameterType": "STRING"
+          }
+        }
+      },
+      "outputDefinitions": {
+        "parameters": {
+          "result": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    }
+  },
+  "deploymentSpec": {
+    "executors": {
+      "exec-gate": {
+        "container": {
+          "args": [
+            "{{$.inputs.parameters['bundle']}}",
+            "gate",
+            "{{$.outputs.parameters['result'].output_file}}",
+            "{{$.inputs.parameters['step_args']}}"
+          ],
+          "command": [
+            "bash",
+            "-c",
+            "pip install -q --no-cache-dir scikit-learn==1.9.1 numpy pandas pyarrow db-dtypes joblib google-cloud-bigquery google-cloud-storage cloudml-hypertune pyyaml pydantic  && python -c \"import io,tarfile,sys; from google.cloud import storage; b,_,p=sys.argv[1].removeprefix('gs://').partition('/'); tarfile.open(fileobj=io.BytesIO(storage.Client().bucket(b).blob(p).download_as_bytes())).extractall('/app')\" \"$1\" && cd /app && python -m parlevel.model.pipeline step \"$2\" \"$3\" $4",
+            "_"
+          ],
+          "image": "python:3.12-slim"
+        }
+      },
+      "exec-register": {
+        "container": {
+          "args": [
+            "{{$.inputs.parameters['bundle']}}",
+            "register",
+            "{{$.outputs.parameters['result'].output_file}}",
+            "{{$.inputs.parameters['step_args']}}"
+          ],
+          "command": [
+            "bash",
+            "-c",
+            "pip install -q --no-cache-dir scikit-learn==1.9.1 numpy pandas pyarrow db-dtypes joblib google-cloud-bigquery google-cloud-storage cloudml-hypertune pyyaml pydantic google-cloud-aiplatform==1.* && python -c \"import io,tarfile,sys; from google.cloud import storage; b,_,p=sys.argv[1].removeprefix('gs://').partition('/'); tarfile.open(fileobj=io.BytesIO(storage.Client().bucket(b).blob(p).download_as_bytes())).extractall('/app')\" \"$1\" && cd /app && python -m parlevel.model.pipeline step \"$2\" \"$3\" $4",
+            "_"
+          ],
+          "image": "python:3.12-slim"
+        }
+      },
+      "exec-train": {
+        "container": {
+          "args": [
+            "{{$.inputs.parameters['bundle']}}",
+            "train",
+            "{{$.outputs.parameters['result'].output_file}}",
+            "{{$.inputs.parameters['step_args']}}"
+          ],
+          "command": [
+            "bash",
+            "-c",
+            "pip install -q --no-cache-dir scikit-learn==1.9.1 numpy pandas pyarrow db-dtypes joblib google-cloud-bigquery google-cloud-storage cloudml-hypertune pyyaml pydantic  && python -c \"import io,tarfile,sys; from google.cloud import storage; b,_,p=sys.argv[1].removeprefix('gs://').partition('/'); tarfile.open(fileobj=io.BytesIO(storage.Client().bucket(b).blob(p).download_as_bytes())).extractall('/app')\" \"$1\" && cd /app && python -m parlevel.model.pipeline step \"$2\" \"$3\" $4",
+            "_"
+          ],
+          "image": "python:3.12-slim"
+        }
+      },
+      "exec-validate": {
+        "container": {
+          "args": [
+            "{{$.inputs.parameters['bundle']}}",
+            "validate",
+            "{{$.outputs.parameters['result'].output_file}}",
+            "{{$.inputs.parameters['step_args']}}"
+          ],
+          "command": [
+            "bash",
+            "-c",
+            "pip install -q --no-cache-dir scikit-learn==1.9.1 numpy pandas pyarrow db-dtypes joblib google-cloud-bigquery google-cloud-storage cloudml-hypertune pyyaml pydantic  && python -c \"import io,tarfile,sys; from google.cloud import storage; b,_,p=sys.argv[1].removeprefix('gs://').partition('/'); tarfile.open(fileobj=io.BytesIO(storage.Client().bucket(b).blob(p).download_as_bytes())).extractall('/app')\" \"$1\" && cd /app && python -m parlevel.model.pipeline step \"$2\" \"$3\" $4",
+            "_"
+          ],
+          "image": "python:3.12-slim"
+        }
+      }
+    }
+  },
+  "pipelineInfo": {
+    "description": "validate, train, gate, register",
+    "name": "parlevel-demand"
+  },
+  "root": {
+    "dag": {
+      "tasks": {
+        "condition-1": {
+          "componentRef": {
+            "name": "comp-condition-1"
+          },
+          "dependentTasks": [
+            "validate"
+          ],
+          "inputs": {
+            "parameters": {
+              "pipelinechannel--bundle": {
+                "componentInputParameter": "bundle"
+              },
+              "pipelinechannel--gate_args": {
+                "componentInputParameter": "gate_args"
+              },
+              "pipelinechannel--register_args": {
+                "componentInputParameter": "register_args"
+              },
+              "pipelinechannel--train_args": {
+                "componentInputParameter": "train_args"
+              },
+              "pipelinechannel--validate-result": {
+                "taskOutputParameter": {
+                  "outputParameterKey": "result",
+                  "producerTask": "validate"
+                }
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "data-passed"
+          },
+          "triggerPolicy": {
+            "condition": "inputs.parameter_values['pipelinechannel--validate-result'] == 'pass'"
+          }
+        },
+        "validate": {
+          "cachingOptions": {},
+          "componentRef": {
+            "name": "comp-validate"
+          },
+          "inputs": {
+            "parameters": {
+              "bundle": {
+                "componentInputParameter": "bundle"
+              },
+              "step_args": {
+                "componentInputParameter": "validate_args"
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "validate"
+          }
+        }
+      }
+    },
+    "inputDefinitions": {
+      "parameters": {
+        "bundle": {
+          "parameterType": "STRING"
+        },
+        "gate_args": {
+          "parameterType": "STRING"
+        },
+        "register_args": {
+          "parameterType": "STRING"
+        },
+        "train_args": {
+          "parameterType": "STRING"
+        },
+        "validate_args": {
+          "parameterType": "STRING"
+        }
+      }
+    }
+  },
+  "schemaVersion": "2.1.0",
+  "sdkVersion": "kfp-2.18.3"
+}

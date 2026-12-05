@@ -1,0 +1,26 @@
+task run-pipeline started 2026-12-05T23:42:13Z
+Creating PipelineJob
+PipelineJob created. Resource name: projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234224
+To use this PipelineJob in another session:
+pipeline_job = aiplatform.PipelineJob.get('projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234224')
+View Pipeline Job:
+https://console.cloud.google.com/vertex-ai/locations/us-central1/pipelines/runs/parlevel-demand-20261205234224?project=264863945418
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234224 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234224 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234224 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234224 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob run completed. Resource name: projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234224
+{
+  "state": "4",
+  "minutes": 2.7,
+  "run_dir": "gs://parlevel-am-1204-parlevel/pipeline/runs/1796514139"
+}
+{
+  "validate_ok": false,
+  "gate": {},
+  "register": {}
+}

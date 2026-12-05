@@ -157,9 +157,19 @@ entries:
       this run is the baseline the regression gate replays.'
   features_no_leak:
     capability: Weekly demand features that cannot see the target week; baselines
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-05'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47583792788
+    resources:
+    - parlevel-am-1204.parlevel.features_weekly
+    numbers:
+      rows_checked: 104091
+      lag_1_mismatches: 0
+      lag_52_mismatches: 0
+      mean_4_mismatches: 692
+      last_target_week: '2026-04-20'
+      passed: false
+    raw: evidence/runs/features-leak-check-1796514139.json
   managed_training:
     capability: Managed training job and tuning job with an evaluation report
     status: ran_on_gcp
@@ -177,9 +187,21 @@ entries:
     raw: evidence/runs/training-job.json
   pipeline_gate:
     capability: Pipeline with data checks, a promotion gate and registration on promote
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-05'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47583792788
+    resources:
+    - projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234224
+    numbers:
+      data_checks_passed: false
+      candidate_validation_wape: null
+      same_week_last_year_wape: null
+      champion_validation_wape: null
+      margin: null
+      promoted: null
+      registered_version: null
+      minutes: 2.7
+    raw: evidence/runs/pipeline-run-1796514139.json
     note: The gate logic is written and tested (parlevel/model/core.py gate); the Agent Platform Pipelines
       run is not built yet.
   parity_test:
