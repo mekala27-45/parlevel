@@ -176,7 +176,7 @@ entries:
       minutes: null
     raw: evidence/runs/training-job.json
   pipeline_gate:
-    capability: Pipeline with a promotion gate, model registry and online endpoint
+    capability: Pipeline with data checks, a promotion gate and registration on promote
     status: not_built
     resources: []
     numbers: {}

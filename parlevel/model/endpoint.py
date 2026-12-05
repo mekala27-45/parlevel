@@ -100,7 +100,7 @@ def deploy() -> None:
     print(f"deployed {model.resource_name} to {ep.resource_name} in {minutes} min")
     (ROOT / "infra" / "endpoint.env").write_text(f"PARLEVEL_ENDPOINT={ep.resource_name}\n", "utf-8")
     evidence.record(
-        "pipeline_gate",
+        "registry_endpoint",
         status="ran_on_gcp",
         raw_name="endpoint-deploy.json",
         raw_payload={
