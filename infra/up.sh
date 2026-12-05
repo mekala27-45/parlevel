@@ -96,29 +96,31 @@ up_memory() {
   if ! gcloud compute addresses describe parlevel-alloydb-range --global >/dev/null 2>&1; then
     gcloud compute addresses create parlevel-alloydb-range --global --purpose=VPC_PEERING \
       --prefix-length=20 --network=default
-    gcloud services vpc-peerings connect --service=servicenetworking.googleapis.com \
-      --ranges=parlevel-alloydb-range --network=default
   fi
+  gcloud services vpc-peerings connect --service=servicenetworking.googleapis.com \
+    --ranges=parlevel-alloydb-range --network=default 2>/dev/null || true
   if ! gcloud alloydb clusters describe "${ALLOYDB_CLUSTER}" --region="${REGION}" >/dev/null 2>&1; then
+    # The postgres password is random and never stored: every sign in uses IAM.
     gcloud alloydb clusters create "${ALLOYDB_CLUSTER}" --region="${REGION}" \
-      --subscription-type=TRIAL --network=default --enable-private-service-connect=false \
-      --database-version=POSTGRES_16 --labels="${LABELS}" \
+      --subscription-type=TRIAL --network=default --database-version=POSTGRES_16 \
       --password="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
+    gcloud alloydb clusters update "${ALLOYDB_CLUSTER}" --region="${REGION}" \
+      --update-labels="${LABELS}" --quiet || true
   fi
   if ! gcloud alloydb instances describe "${ALLOYDB_INSTANCE}" --cluster="${ALLOYDB_CLUSTER}" --region="${REGION}" >/dev/null 2>&1; then
     gcloud alloydb instances create "${ALLOYDB_INSTANCE}" --cluster="${ALLOYDB_CLUSTER}" \
       --region="${REGION}" --instance-type=PRIMARY --cpu-count=8 \
-      --database-flags=alloydb.iam_authentication=on,password.enforce_complexity=on \
-      --assign-inbound-public-ip=ASSIGN_IPV4 --labels="${LABELS}"
+      --database-flags=alloydb.iam_authentication=on \
+      --assign-inbound-public-ip=ASSIGN_IPV4
   fi
-  for who in parlevel-agent parlevel-deployer; do
-    gcloud alloydb users create "$(sa "${who}" | sed 's/\.gserviceaccount\.com$//')" \
-      --cluster="${ALLOYDB_CLUSTER}" --region="${REGION}" --type=IAM_BASED >/dev/null 2>&1 || true
-  done
-  for role in roles/alloydb.client roles/alloydb.databaseUser roles/serviceusage.serviceUsageConsumer; do
-    gcloud projects add-iam-policy-binding "${PROJECT_ID}" --condition=None --quiet \
-      --member="serviceAccount:$(sa parlevel-agent)" --role="${role}" >/dev/null
-  done
+  # The deployer signs in from the workflows through the AlloyDB connector, with IAM. It needs
+  # the superuser role once, to create the vector and alloydb_scann extensions.
+  local user
+  user="$(sa parlevel-deployer | sed 's/\.gserviceaccount\.com$//')"
+  if ! gcloud alloydb users describe "${user}" --cluster="${ALLOYDB_CLUSTER}" --region="${REGION}" >/dev/null 2>&1; then
+    gcloud alloydb users create "${user}" --cluster="${ALLOYDB_CLUSTER}" --region="${REGION}" \
+      --type=IAM_BASED --db-roles=alloydbsuperuser
+  fi
 }
 
 case "${tier}" in
