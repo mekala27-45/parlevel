@@ -1,0 +1,76 @@
+{
+  "made_at": "2026-12-06T02:05:53.467424+00:00",
+  "bill_readings": [
+    {
+      "read_at": "2026-12-05 00:05 America/New_York",
+      "period": "2026-12-01 to 2026-12-04",
+      "total_after_credits_usd": 0.0,
+      "usage_usd": null,
+      "note": "the console said costs take a few hours to show"
+    },
+    {
+      "read_at": "2026-12-05 13:10 America/New_York",
+      "period": "2026-12-01 to 2026-12-05",
+      "total_after_credits_usd": 0.0,
+      "usage_usd": 2.26,
+      "note": "usage on Vertex AI (the Gemini platform), all covered by credits; Cloud Run 0.00"
+    }
+  ],
+  "measured_model_tokens": {
+    "by_run": {
+      "golden-eval-20261204T2257.json": 0.0,
+      "golden-eval-20261205T2319.json": 0.0233,
+      "golden-eval-20261205T2327.json": 0.6917,
+      "golden-eval-20261206T0023.json": 0.3758,
+      "golden-eval-20261206T0049.json": 0.3857,
+      "model-comparison-20261206T0135.json gemini-3.5-flash-lite multi": 0.0795,
+      "model-comparison-20261206T0135.json gemini-3.1-flash-lite multi": 0.0601,
+      "single-vs-multi-20261206T0135.json single": 0.2704,
+      "single-vs-multi-20261206T0148.json single": 0.1916,
+      "single-vs-multi-20261206T0205.json single": 0.2264
+    },
+    "total_usd": 2.3
+  },
+  "machine_time": [
+    {
+      "what": "training job, n1-standard-4",
+      "minutes": null,
+      "file": "training-job.json"
+    },
+    {
+      "what": "tuning job, 8 trials, 2 at a time",
+      "minutes": 30.7,
+      "file": "tuning-job.json"
+    },
+    {
+      "what": "pipeline run",
+      "minutes": 2.7,
+      "file": "pipeline-run-1796514139.json"
+    },
+    {
+      "what": "pipeline run",
+      "minutes": 9.9,
+      "file": "pipeline-run-1796514470.json"
+    },
+    {
+      "what": "Dataflow job, one n1-standard-2 worker",
+      "job": "2026-12-05_15_55_01-4287041487884907019",
+      "final_state": "cancelled after drain timeout",
+      "file": "stream-proof-1796514898.json"
+    },
+    {
+      "what": "Dataflow job, one n1-standard-2 worker",
+      "job": "2026-12-05_16_40_37-8662173921274647681",
+      "final_state": "JOB_STATE_DRAINED",
+      "file": "stream-proof-1796517633.json"
+    },
+    {
+      "what": "Dataflow job, one n1-standard-2 worker",
+      "job": "2026-12-05_17_13_02-6808727431901002132",
+      "final_state": "JOB_STATE_DRAINED",
+      "file": "stream-proof-1796519577.json"
+    }
+  ],
+  "budget_usd": 30,
+  "note": "The last bill reading came before session two. Session two usage lands on the bill over the next day; the next reading is added to evidence/bill-readings.yaml and this report is made again."
+}

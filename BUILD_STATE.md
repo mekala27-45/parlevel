@@ -1,22 +1,25 @@
 # Build state
 
-Updated: 2026-12-05 (session one, still running)
+Updated: 2026-12-06 (end of session two)
 
 ## Reached
 
-Phase 1 steps 1 to 10 built and deployed on Google Cloud: bootstrap, curation, Spanner, grounding,
-Toolbox on Cloud Run, agents on Agent Runtime, approval flow, golden set (first run: 4 of 60; tools with secure parameters fail often inside Agent Runtime, fix is the first next step).
-Phase 2: features and model core (local tests), managed training job ran, tuning job and endpoint
-deploy in progress.
+Phase 1 and Phase 2 built and run on Google Cloud, with evidence for each part in
+evidence/ledger.yaml: bootstrap, curation, Spanner, grounding, Toolbox on Cloud Run, agents on
+Agent Runtime, approval flow, golden set, training and tuning jobs, pipeline with a gate, registry
+and endpoint, parity test, Dataflow stream with its proof, AlloyDB memory with ScaNN tuning, model
+comparison, single against multi agent, byte check in CI, cost report.
+
+Local only: the planted instruction test and the verifier's wrong number test (recorded tests).
 
 ## Next
 
-1. Fix the secure parameter binding inside Agent Runtime, then rerun the golden set.
-2. Done: endpoint parity passed and the endpoint is undeployed.
-3. Single against multi agent on the 40 development questions.
-4. Phase 2 still to build: pipeline with a gate (code not written), Dataflow stream and its proof,
-   AlloyDB memory, three model comparison.
+1. A held out golden run on gemini-3.5-flash-lite, then move the agents to it (decision 011).
+2. An AlloyDB role for the agent identity (project owner), then decision recall in the drafter.
+3. The order quantity formula inside the draft statement.
+4. A bill reading that includes session two, then run python -m parlevel.infra.cost again.
 
 ## Blocked
 
-Nothing. Billing was upgraded on 2026-12-04 at about 22:28 UTC.
+Nothing. Everything that bills while idle is down: endpoint undeployed, Dataflow jobs drained,
+AlloyDB cluster deleted. Agent Runtime and Cloud Run run with zero minimum instances.

@@ -23,9 +23,26 @@ estimate dressed as a bill.
 | Spanner | free trial instance | evidence/runs/spanner-seed.json |
 | Gemini tokens | counted per question in the golden set run | evidence/runs/golden-eval-*.json |
 
+## Session two, measured (not a bill)
+
+From python -m parlevel.infra.cost on 2026-12-06 (evidence/runs/cost-report.json).
+
+| What | Measured |
+|---|---|
+| Agent model tokens, golden runs and experiments of 2026-12-05 and 06 | about 2.30 dollars at the regional list price, an upper bound |
+| Not in that figure | the verifier's model checks, the embeddings for the AlloyDB corpus, single questions asked through the ask task, and the session one golden run (it recorded no token counts) |
+| Online endpoint, n1-standard-2, one replica | deployed 23:51 to 01:33 UTC, about 1.7 hours |
+| Pipeline runs | 2.7 and 9.9 minutes, plus a first run that stopped at the validate step |
+| Dataflow, one n1-standard-2 worker with Streaming Engine | three jobs, each drained or cancelled by the demo |
+| AlloyDB | free trial cluster, deleted after the measurements |
+
+The last bill reading (above) came before session two. The next reading goes into
+evidence/bill-readings.yaml, and the cost report is made again from it.
+
 ## After a session
 
-The down task reported "nothing billable is up, total about 0.00 USD per hour" on 2026-12-05.
+The down task reported "nothing billable is up, total about 0.00 USD per hour" on 2026-12-05 and
+again on 2026-12-06 after session two.
 
 ## A month of light use
 
