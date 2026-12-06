@@ -1,0 +1,43 @@
+{
+  "leakage": {
+    "rows_checked": 104091,
+    "lag_1_mismatches": 0,
+    "lag_52_mismatches": 0,
+    "mean_4_mismatches": 0,
+    "lag_1_equals_same_week_target": 368,
+    "last_target_week": "2026-04-20",
+    "planning_date": "2026-05-01",
+    "last_week_ends_before_planning_date": true,
+    "ok": true
+  },
+  "missing": {
+    "ok": true,
+    "over_limit": {},
+    "rates": {
+      "lag_1": 0.0006,
+      "lag_2": 0.0012,
+      "lag_4": 0.0025,
+      "lag_8": 0.005,
+      "lag_52": 0.0335,
+      "mean_4": 0.0006,
+      "mean_8": 0.0006,
+      "std_8": 0.0012,
+      "unit_cost": 0.0006,
+      "pack": 0.0,
+      "trend": 0.0056,
+      "weeks_since_order": 0.0006,
+      "new_item": 0.0,
+      "is_holiday_week": 0.0,
+      "category": 0.0,
+      "vendor_code": 0.0,
+      "item_number": 0.0
+    }
+  },
+  "drift": {
+    "ok": true,
+    "checked": false,
+    "reason": "no previous run; this run's deciles are saved"
+  },
+  "rows": 104091,
+  "items": 300
+}

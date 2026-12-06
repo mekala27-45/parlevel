@@ -94,9 +94,14 @@ def replay(path: Path = LATEST) -> dict[str, Any]:
     changed = []
     for run in recording["runs"]:
         ledger = run_state.RunLedger(planner_id="pl-01", as_of=recording.get("as_of", ""))
-        for resp in run.get("responses", []):
-            ledger.record(str(resp.get("name")), {}, resp.get("response"), agent=str(resp.get("agent")))
         state = run.get("state") or {}
+        if state.get("tool_results") is not None:
+            # Recordings from 2026-12-06 on keep the tool results the verifier saw.
+            for call in state["tool_results"]:
+                ledger.record(str(call["tool"]), dict(call.get("args") or {}), call["result"], agent="replay")
+        else:
+            for resp in run.get("responses", []):
+                ledger.record(str(resp.get("name")), {}, resp.get("response"), agent=str(resp.get("agent")))
         recorded_ok = (state.get("verdict") or {}).get("ok")
         if recorded_ok and state.get("final"):
             answer = str(state["final"]).split("\n\nNote: a retrieved passage")[0]

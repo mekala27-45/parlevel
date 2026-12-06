@@ -216,6 +216,11 @@ def _drafts(ledger: run_state.RunLedger) -> list[dict[str, Any]]:
     return [row for c in ledger.calls if c.tool == "create_draft_order" for row in rows(c.result)]
 
 
+def _tool_results(ledger: run_state.RunLedger) -> list[dict[str, Any]]:
+    """What the verifier saw, kept with the answer so the regression gate can replay it offline."""
+    return [{"tool": c.tool, "args": c.args, "result": str(c.result)[:4000]} for c in ledger.calls]
+
+
 def _usage(ledger: run_state.RunLedger) -> dict[str, Any]:
     return {
         "prompt_tokens": ledger.prompt_tokens,
@@ -241,6 +246,7 @@ def finish(ctx: Context, answer: str) -> Event:
             "final": answer + note,
             "usage": _usage(ledger),
             "drafts": _drafts(ledger),
+            "tool_results": _tool_results(ledger),
         },
     )
 
@@ -251,7 +257,15 @@ def refuse(ctx: Context, verdict: dict[str, Any]) -> Event:
     )
     text = f"I could not give a verified answer. The checks found: {reasons}."
     ledger = run_state.bind(ctx.session.id)
-    return Event(message=text, state={"final": text, "usage": _usage(ledger), "drafts": _drafts(ledger)})
+    return Event(
+        message=text,
+        state={
+            "final": text,
+            "usage": _usage(ledger),
+            "drafts": _drafts(ledger),
+            "tool_results": _tool_results(ledger),
+        },
+    )
 
 
 # ---------- morning review ----------

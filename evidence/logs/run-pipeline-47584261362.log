@@ -1,0 +1,50 @@
+task run-pipeline started 2026-12-05T23:47:43Z
+Creating PipelineJob
+PipelineJob created. Resource name: projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754
+To use this PipelineJob in another session:
+pipeline_job = aiplatform.PipelineJob.get('projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754')
+View Pipeline Job:
+https://console.cloud.google.com/vertex-ai/locations/us-central1/pipelines/runs/parlevel-demand-20261205234754?project=264863945418
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob run completed. Resource name: projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754
+{
+  "state": "4",
+  "minutes": 9.9,
+  "run_dir": "gs://parlevel-am-1204-parlevel/pipeline/runs/1796514470"
+}
+{
+  "validate_ok": true,
+  "gate": {
+    "promote": true,
+    "beats_baseline": true,
+    "no_worse_than_champion": true,
+    "candidate_wape": 0.2915,
+    "baseline_wape": 0.3532,
+    "champion_wape": 0.2984,
+    "margin": 0.05,
+    "candidate": "gbm",
+    "champion": {
+      "model_dir": "gs://parlevel-am-1204-parlevel/models/demand-1796422953",
+      "validation_wape": 0.2984,
+      "seeded_from": "the managed training job (infra/model.env)"
+    }
+  },
+  "register": {
+    "model": "projects/264863945418/locations/us-central1/models/3512166144314179584",
+    "version": "2",
+    "model_dir": "gs://parlevel-am-1204-parlevel/pipeline/runs/1796514470/model",
+    "validation_wape": 0.2915,
+    "promoted_at": "2026-12-05T23:57:05.189379+00:00"
+  }
+}

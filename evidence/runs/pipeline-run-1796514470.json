@@ -1,0 +1,96 @@
+{
+  "pipeline_job": "projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754",
+  "state": "4",
+  "minutes": 9.9,
+  "commit": "6112e2db9cef01e3464b169f53212812a0c222f4",
+  "parameters": {
+    "as_of": "2026-05-01",
+    "table": "parlevel-am-1204.parlevel.features_weekly",
+    "margin": 0.05,
+    "params": {
+      "gbm": {
+        "learning_rate": 0.2,
+        "max_leaf_nodes": 19,
+        "min_samples_leaf": 95
+      }
+    }
+  },
+  "run_dir": "gs://parlevel-am-1204-parlevel/pipeline/runs/1796514470",
+  "champion_before": {
+    "model_dir": "gs://parlevel-am-1204-parlevel/models/demand-1796422953",
+    "validation_wape": 0.2984,
+    "seeded_from": "the managed training job (infra/model.env)"
+  },
+  "validate": {
+    "rows": 104091,
+    "items": 300,
+    "snapshot_read_at": "2026-12-05T23:50:03.892918+00:00",
+    "schema": {
+      "ok": true,
+      "missing_columns": [],
+      "columns": 19
+    },
+    "missing": {
+      "ok": true,
+      "over_limit": {},
+      "rates": {
+        "lag_1": 0.0006,
+        "lag_2": 0.0012,
+        "lag_4": 0.0025,
+        "lag_8": 0.005,
+        "lag_52": 0.0335,
+        "mean_4": 0.0006,
+        "mean_8": 0.0006,
+        "std_8": 0.0012,
+        "unit_cost": 0.0006,
+        "pack": 0.0,
+        "trend": 0.0056,
+        "weeks_since_order": 0.0006,
+        "new_item": 0.0,
+        "is_holiday_week": 0.0,
+        "category": 0.0,
+        "vendor_code": 0.0,
+        "item_number": 0.0
+      }
+    },
+    "drift": {
+      "ok": true,
+      "checked": false,
+      "reason": "no previous run; this run's deciles are saved"
+    },
+    "leakage": {
+      "rows_checked": 104091,
+      "lag_1_mismatches": 0,
+      "lag_52_mismatches": 0,
+      "mean_4_mismatches": 0,
+      "lag_1_equals_same_week_target": 368,
+      "last_target_week": "2026-04-20",
+      "planning_date": "2026-05-01",
+      "last_week_ends_before_planning_date": true,
+      "ok": true
+    },
+    "ok": true
+  },
+  "gate": {
+    "promote": true,
+    "beats_baseline": true,
+    "no_worse_than_champion": true,
+    "candidate_wape": 0.2915,
+    "baseline_wape": 0.3532,
+    "champion_wape": 0.2984,
+    "margin": 0.05,
+    "candidate": "gbm",
+    "champion": {
+      "model_dir": "gs://parlevel-am-1204-parlevel/models/demand-1796422953",
+      "validation_wape": 0.2984,
+      "seeded_from": "the managed training job (infra/model.env)"
+    }
+  },
+  "register": {
+    "model": "projects/264863945418/locations/us-central1/models/3512166144314179584",
+    "version": "2",
+    "model_dir": "gs://parlevel-am-1204-parlevel/pipeline/runs/1796514470/model",
+    "validation_wape": 0.2915,
+    "promoted_at": "2026-12-05T23:57:05.189379+00:00"
+  }
+}

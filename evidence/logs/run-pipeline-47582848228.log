@@ -1,0 +1,36 @@
+task run-pipeline started 2026-12-05T23:31:31Z
+Creating PipelineJob
+PipelineJob created. Resource name: projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205233142
+To use this PipelineJob in another session:
+pipeline_job = aiplatform.PipelineJob.get('projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205233142')
+View Pipeline Job:
+https://console.cloud.google.com/vertex-ai/locations/us-central1/pipelines/runs/parlevel-demand-20261205233142?project=264863945418
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205233142 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205233142 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205233142 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205233142 current state:
+PIPELINE_STATE_RUNNING
+PipelineJob projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205233142 current state:
+PIPELINE_STATE_RUNNING
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/parlevel/parlevel/parlevel/model/pipeline.py", line 405, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/model/pipeline.py", line 399, in main
+    out = run()
+          ^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/model/pipeline.py", line 301, in run
+    job.wait()
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/cloud/aiplatform/pipeline_jobs.py", line 637, in wait
+    self._block_until_complete()
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/google/cloud/aiplatform/pipeline_jobs.py", line 802, in _block_until_complete
+    raise RuntimeError("Job failed with:\n%s" % self._gca_resource.error)
+RuntimeError: Job failed with:
+code: 9
+message: " The DAG failed because some tasks failed. The failed tasks are: [validate].; Job (project_id = parlevel-am-1204, job_id = 7224062492824043520) is failed due to the above error.; Failed to handle the job: {project_number = 264863945418, job_id = 7224062492824043520}"
+

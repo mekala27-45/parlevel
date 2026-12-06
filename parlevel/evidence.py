@@ -94,7 +94,8 @@ def record(
             "numbers": numbers or {},
             "resources": resources or [],
             "workflow_run": workflow_run,
-            "note": note if note is not None else current.note,
+            # A note belongs to the run it describes; a new run starts without the old note.
+            "note": note,
         }
     )
     ledger.entries[key] = entry

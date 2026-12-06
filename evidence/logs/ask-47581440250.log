@@ -1,0 +1,26 @@
+task ask started 2026-12-05T23:16:02Z
+call       coordinator -> stock_orders {"request": "items at risk of running short this week"}
+call       coordinator -> policy {"request": "safety stock for fast movers"}
+
+The items most at risk of running short this week (having under 1 week of cover) include:
+
+* **21480** – BENCHMARK OLD NO 8: 0.0 weeks cover (Risk Score: 1)
+* **87063** – OLE SMOKY PEANUT BUTTER WHISKEY MINI: 0.41 weeks cover (Risk Score: 0.88)
+* **86692** – JACK DANIELS TENNESSEE FIRE: 0.45 weeks cover (Risk Score: 0.869)
+* **80129** – EZRA BROOKS BOURBON CREAM: 0.46 weeks cover (Risk Score: 0.923)
+* **21687** – 2XO OAK SERIES: 0.47 weeks cover (Risk Score: 0.863)
+* **28278** – JIM BEAM PEACH: 0.47 weeks cover (Risk Score: 0.836)
+* **21460** – BENCHMARK BONDED: 0.48 weeks cover (Risk Score: 0.901)
+* **12863** – RICH & RARE APPLE: 0.53 weeks cover (Risk Score: 0.891)
+
+---
+
+### Policy on Safety Stock for Fast Movers
+* **Standard Safety Stock:** For fast-moving items (Band A, selling more than 100 cases per week), standard safety stock is **1.0 week** of expected demand [handbook#3].
+* **Planner Discretion:** Planners may increase safety stock by up to 1.0 additional week if documented in the approval note [handbook#3].
+* **Holiday Adjustments:** During Thanksgiving and Christmas weeks and the week preceding each, safety stock is increased by an additional half-week (0.5 week) for Band A and Band B items [receiving#3].
+
+verdict: {'numbers_checked': 30, 'attempt': 1, 'citations_checked': 3, 'ok': True, 'model_checked': True, 'problems': []}
+seconds: 65.57  session: 8233622696374566912
+trace: https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204
+task ask finished 2026-12-05T23:17:14Z

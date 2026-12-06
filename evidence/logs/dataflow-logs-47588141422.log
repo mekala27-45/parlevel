@@ -1,0 +1,72 @@
+task dataflow-logs started 2026-12-06T00:31:13Z
+2026-12-05T23:55:04.436756930Z	WARNING		The requested max number of workers (1) is ignored as autoscaling is explicitly disabled (autoscalingAlgorithm=NONE).
+2026-12-05T23:55:16.072586756Z	INFO		Worker configuration: n1-standard-2 in us-central1-f.
+2026-12-05T23:55:16.861914500Z	DEBUG		Expanding SplittableParDo operations into optimizable parts.
+2026-12-05T23:55:16.886541923Z	DEBUG		Expanding CollectionToSingleton operations into optimizable parts.
+2026-12-05T23:55:16.939113377Z	DEBUG		Expanding CoGroupByKey operations into optimizable parts.
+2026-12-05T23:55:16.977281931Z	DEBUG		Combiner lifting skipped for step scored to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey: GroupByKey not followed by a combiner.
+2026-12-05T23:55:17.010759874Z	DEBUG		Combiner lifting skipped for step dropped to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey: GroupByKey not followed by a combiner.
+2026-12-05T23:55:17.041434217Z	DEBUG		Combiner lifting skipped for step dead to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey: GroupByKey not followed by a combiner.
+2026-12-05T23:55:17.089511161Z	DEBUG		Expanding SplittableProcessKeyed operations into optimizable parts.
+2026-12-05T23:55:17.115747303Z	DEBUG		Expanding GroupByKey operations into streaming Read/Write steps
+2026-12-05T23:55:17.313371982Z	DEBUG		Lifting ValueCombiningMappingFns into MergeBucketsMappingFns
+2026-12-05T23:55:17.431874762Z	DEBUG		Annotating graph with Autotuner information.
+2026-12-05T23:55:17.494708808Z	DEBUG		Fusing adjacent ParDo, Read, Write, and Flatten operations
+2026-12-05T23:55:17.523223001Z	WARNING		Streaming job has set up its own fixed sharding configuration. Liquid sharding will be disabled. Parallelism will be set to default
+2026-12-05T23:55:17.554200313Z	WARNING		DoFn uses keyed state. Liquid sharding will be disabled. Parallelism will be set to default
+2026-12-05T23:55:17.579924186Z	DEBUG		Unzipping flatten ref_AppliedPTransform_dead-letters_21 for input ref_AppliedPTransform_features-ParDo-AttachFeatures-_14.no_features
+2026-12-05T23:55:17.611422339Z	DEBUG		Fusing unzipped copy of stamp dead, through flatten dead letters, into producer features/ParDo(AttachFeatures)
+2026-12-05T23:55:17.645383382Z	DEBUG		Unzipping flatten ref_AppliedPTransform_dead-letters_21 for input ref_AppliedPTransform_parse-ParDo-Parse-_6.dead
+2026-12-05T23:55:17.677781655Z	DEBUG		Fusing unzipped copy of stamp dead, through flatten dead letters, into producer parse/ParDo(Parse)
+2026-12-05T23:55:17.708211318Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/AddInsertIds into dead to bq/_StreamToBigQuery/AppendDestination
+2026-12-05T23:55:17.738934050Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/ToHashableTableRef into dead to bq/_StreamToBigQuery/AddInsertIds
+2026-12-05T23:55:17.765088333Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/WithFixedSharding into dead to bq/_StreamToBigQuery/ToHashableTableRef
+2026-12-05T23:55:17.793540395Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/CommitInsertIds/Map(reify_metadata_default_window) into dead to bq/_StreamToBigQuery/WithFixedSharding
+2026-12-05T23:55:17.819611298Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/WriteStream into dead to bq/_StreamToBigQuery/CommitInsertIds/Map(reify_metadata_default_window)
+2026-12-05T23:55:17.847371470Z	DEBUG		Unzipping flatten ref_AppliedPTransform_dead-letters_21-u19 for input ref_AppliedPTransform_stamp-dead_36.None-c17
+2026-12-05T23:55:17.868936142Z	DEBUG		Fusing unzipped copy of dead to bq/_StreamToBigQuery/AppendDestination, through flatten dead letters/Unzipped-1, into producer stamp dead
+2026-12-05T23:55:17.894589084Z	DEBUG		Unzipping flatten ref_AppliedPTransform_dead-letters_21-u19 for input ref_AppliedPTransform_stamp-dead_36.None-c21
+2026-12-05T23:55:17.917713237Z	DEBUG		Fusing unzipped copy of dead to bq/_StreamToBigQuery/AppendDestination, through flatten dead letters/Unzipped-1, into producer stamp dead
+2026-12-05T23:55:17.942527269Z	DEBUG		Fusing consumer risk to spanner into score
+2026-12-05T23:55:17.966717711Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/AppendDestination into score
+2026-12-05T23:55:17.991211893Z	DEBUG		Fusing consumer stamp dead into rolling days/ParDo(RollingDays)
+2026-12-05T23:55:18.014180025Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/AppendDestination into stamp dead
+2026-12-05T23:55:18.036508808Z	DEBUG		Fusing consumer read/ParDo(_AddMetricsPassThrough) into read/Read
+2026-12-05T23:55:18.065653180Z	DEBUG		Fusing consumer parse/ParDo(Parse) into read/ParDo(_AddMetricsPassThrough)
+2026-12-05T23:55:18.090146842Z	DEBUG		Fusing consumer key by event into parse/ParDo(Parse)
+2026-12-05T23:55:18.116052815Z	DEBUG		Fusing consumer key by item into drop duplicates/ParDo(DropDuplicates)
+2026-12-05T23:55:18.135503366Z	DEBUG		Fusing consumer features/ParDo(AttachFeatures) into rolling days/ParDo(RollingDays)
+2026-12-05T23:55:18.159783789Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/MergeBuckets into dead to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/ReadStream
+2026-12-05T23:55:18.188261651Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/CommitInsertIds/FlatMap(restore_metadata_default_window) into dead to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/MergeBuckets
+2026-12-05T23:55:18.219422654Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/DropShard into dead to bq/_StreamToBigQuery/CommitInsertIds/FlatMap(restore_metadata_default_window)
+2026-12-05T23:55:18.242244436Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/FromHashableTableRef into dead to bq/_StreamToBigQuery/DropShard
+2026-12-05T23:55:18.269183979Z	DEBUG		Fusing consumer dead to bq/_StreamToBigQuery/StreamInsertRows/ParDo(BigQueryWriteFn) into dead to bq/_StreamToBigQuery/FromHashableTableRef
+2026-12-05T23:55:18.298443931Z	DEBUG		Fusing consumer stamp dropped into drop duplicates/ParDo(DropDuplicates)
+2026-12-05T23:55:18.321920243Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/AppendDestination into stamp dropped
+2026-12-05T23:55:18.341099775Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/AddInsertIds into dropped to bq/_StreamToBigQuery/AppendDestination
+2026-12-05T23:55:18.371191298Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/ToHashableTableRef into dropped to bq/_StreamToBigQuery/AddInsertIds
+2026-12-05T23:55:18.401173351Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/WithFixedSharding into dropped to bq/_StreamToBigQuery/ToHashableTableRef
+2026-12-05T23:55:18.431408824Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/CommitInsertIds/Map(reify_metadata_default_window) into dropped to bq/_StreamToBigQuery/WithFixedSharding
+2026-12-05T23:55:18.459417596Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/WriteStream into dropped to bq/_StreamToBigQuery/CommitInsertIds/Map(reify_metadata_default_window)
+2026-12-05T23:55:18.495708862Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/MergeBuckets into dropped to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/ReadStream
+2026-12-05T23:55:18.523586292Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/CommitInsertIds/FlatMap(restore_metadata_default_window) into dropped to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/MergeBuckets
+2026-12-05T23:55:18.544778035Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/DropShard into dropped to bq/_StreamToBigQuery/CommitInsertIds/FlatMap(restore_metadata_default_window)
+2026-12-05T23:55:18.570750115Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/FromHashableTableRef into dropped to bq/_StreamToBigQuery/DropShard
+2026-12-05T23:55:18.598322576Z	DEBUG		Fusing consumer dropped to bq/_StreamToBigQuery/StreamInsertRows/ParDo(BigQueryWriteFn) into dropped to bq/_StreamToBigQuery/FromHashableTableRef
+2026-12-05T23:55:18.621846137Z	DEBUG		Fusing consumer predict/BatchElements/ParDo(WithSharedKey) into features/ParDo(AttachFeatures)
+2026-12-05T23:55:18.649186987Z	DEBUG		Fusing consumer predict/BeamML_RunInference into predict/BatchElements/ParDo(_StatefulBatchElementsDoFn)
+2026-12-05T23:55:18.680255016Z	DEBUG		Fusing consumer score into predict/BeamML_RunInference
+2026-12-05T23:55:18.711584235Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/AddInsertIds into scored to bq/_StreamToBigQuery/AppendDestination
+2026-12-05T23:55:18.737187395Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/ToHashableTableRef into scored to bq/_StreamToBigQuery/AddInsertIds
+2026-12-05T23:55:18.768639204Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/WithFixedSharding into scored to bq/_StreamToBigQuery/ToHashableTableRef
+2026-12-05T23:55:18.800908092Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/CommitInsertIds/Map(reify_metadata_default_window) into scored to bq/_StreamToBigQuery/WithFixedSharding
+2026-12-05T23:55:18.830296052Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/WriteStream into scored to bq/_StreamToBigQuery/CommitInsertIds/Map(reify_metadata_default_window)
+2026-12-05T23:55:18.859502521Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/MergeBuckets into scored to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/ReadStream
+2026-12-05T23:55:18.884770462Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/CommitInsertIds/FlatMap(restore_metadata_default_window) into scored to bq/_StreamToBigQuery/CommitInsertIds/GroupByKey/MergeBuckets
+2026-12-05T23:55:18.908420984Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/DropShard into scored to bq/_StreamToBigQuery/CommitInsertIds/FlatMap(restore_metadata_default_window)
+2026-12-05T23:55:18.936859123Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/FromHashableTableRef into scored to bq/_StreamToBigQuery/DropShard
+2026-12-05T23:55:18.967760482Z	DEBUG		Fusing consumer scored to bq/_StreamToBigQuery/StreamInsertRows/ParDo(BigQueryWriteFn) into scored to bq/_StreamToBigQuery/FromHashableTableRef
+2026-12-05T23:55:19.222419330Z	DEBUG		Workflow config is missing a default resource spec.
+2026-12-05T23:55:19.247780531Z	DEBUG		Adding StepResource setup and teardown to workflow graph.
+2026-12-05T23:55:19.285391257Z	INFO		Running job using Streaming Engine
+task dataflow-logs finished 2026-12-06T00:31:34Z

@@ -1,0 +1,9 @@
+task ask started 2026-12-06T00:10:29Z
+call       coordinator -> order_drafter {"request": "item 64865"}
+
+I could not give a verified answer. The checks found: token budget of 60000 spent.
+
+verdict: {'model_checked': False, 'attempt': 1, 'problems': ['token budget of 60000 spent'], 'citations_checked': 0, 'numbers_checked': 0, 'ok': False}
+seconds: 261.12  session: 7207153825054982144
+trace: https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204
+task ask finished 2026-12-06T00:14:57Z

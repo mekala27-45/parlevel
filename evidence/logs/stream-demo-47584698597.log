@@ -1,0 +1,139 @@
+task stream-demo started 2026-12-05T23:52:40Z
+Created topic [projects/parlevel-am-1204/topics/parlevel-orders].
+Created subscription [projects/parlevel-am-1204/subscriptions/parlevel-orders-dataflow].
+Updated IAM policy for topic [parlevel-orders].
+Updated IAM policy for subscription [parlevel-orders-dataflow].
+WARNING:apache_beam.options.pipeline_options:Bucket gs://parlevel-am-1204-parlevel/dataflow/temp used as temp_location has soft-delete policy enabled. To avoid being billed for unnecessary storage costs, turn off the soft delete feature on buckets that your Dataflow jobs use for temporary and staging storage. For more information, see https://cloud.google.com/storage/docs/use-soft-delete#remove-soft-delete-policy.
+WARNING:apache_beam.transforms.core:Key coder FastPrimitivesCoder for transform <ParDo(PTransform) label=[ParDo(DropDuplicates)]> with stateful DoFn may not be deterministic. This may cause incorrect behavior for complex key types. Consider adding an input type hint for this transform.
+WARNING:apache_beam.transforms.core:Key coder FastPrimitivesCoder for transform <ParDo(PTransform) label=[ParDo(RollingDays)]> with stateful DoFn may not be deterministic. This may cause incorrect behavior for complex key types. Consider adding an input type hint for this transform.
+WARNING:apache_beam.transforms.core:Key coder FastPrimitivesCoder for transform <ParDo(PTransform) label=[ParDo(_StatefulBatchElementsDoFn)]> with stateful DoFn may not be deterministic. This may cause incorrect behavior for complex key types. Consider adding an input type hint for this transform.
+/home/runner/work/parlevel/parlevel/.venv/bin/python: No module named build
+Traceback (most recent call last):
+  File "/tmp/tmp3tfosc1s/setup.py", line 1, in <module>
+    import setuptools
+ModuleNotFoundError: No module named 'setuptools'
+Traceback (most recent call last):
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/utils/processes.py", line 89, in check_output
+    out = subprocess.check_output(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/runner/work/parlevel/parlevel/.venv/bin/python', '-m', 'build', '--no-isolation', '--sdist', '--outdir', '/tmp/tmp4pgf7trk', '/tmp/tmp3tfosc1s']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/runners/portability/stager.py", line 876, in _build_setup_package
+    processes.check_output(build_setup_args)
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/utils/processes.py", line 99, in check_output
+    raise RuntimeError("Full trace: {}, \
+RuntimeError: Full trace: Traceback (most recent call last):
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/utils/processes.py", line 89, in check_output
+    out = subprocess.check_output(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/runner/work/parlevel/parlevel/.venv/bin/python', '-m', 'build', '--no-isolation', '--sdist', '--outdir', '/tmp/tmp4pgf7trk', '/tmp/tmp3tfosc1s']' returned non-zero exit status 1.
+,            output of the failed child process b'' 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/utils/processes.py", line 89, in check_output
+    out = subprocess.check_output(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/runner/work/parlevel/parlevel/.venv/bin/python', 'setup.py', 'sdist', '--dist-dir', '/tmp/tmp4pgf7trk']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/parlevel/parlevel/parlevel/stream/demo.py", line 471, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/stream/demo.py", line 396, in main
+    result = pipeline.run(argv, s)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/parlevel/stream/pipeline.py", line 334, in run
+    return p.run()
+           ^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/pipeline.py", line 565, in run
+    return self._run_internal(test_runner_api)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/pipeline.py", line 607, in _run_internal
+    self._options).run(False)
+                   ^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/pipeline.py", line 565, in run
+    return self._run_internal(test_runner_api)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/pipeline.py", line 631, in _run_internal
+    return self.runner.run_pipeline(self, self._options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/runners/dataflow/dataflow_runner.py", line 425, in run_pipeline
+    artifacts = environments.python_sdk_dependencies(options)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/transforms/environments.py", line 932, in python_sdk_dependencies
+    return stager.Stager.create_job_resources(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/runners/portability/stager.py", line 310, in create_job_resources
+    tarball_file = Stager._build_setup_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/runners/portability/stager.py", line 887, in _build_setup_package
+    processes.check_output(build_setup_args)
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/utils/processes.py", line 99, in check_output
+    raise RuntimeError("Full trace: {}, \
+RuntimeError: Full trace: Traceback (most recent call last):
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/utils/processes.py", line 89, in check_output
+    out = subprocess.check_output(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/runner/work/parlevel/parlevel/.venv/bin/python', '-m', 'build', '--no-isolation', '--sdist', '--outdir', '/tmp/tmp4pgf7trk', '/tmp/tmp3tfosc1s']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/runners/portability/stager.py", line 876, in _build_setup_package
+    processes.check_output(build_setup_args)
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/utils/processes.py", line 99, in check_output
+    raise RuntimeError("Full trace: {}, \
+RuntimeError: Full trace: Traceback (most recent call last):
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/utils/processes.py", line 89, in check_output
+    out = subprocess.check_output(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/runner/work/parlevel/parlevel/.venv/bin/python', '-m', 'build', '--no-isolation', '--sdist', '--outdir', '/tmp/tmp4pgf7trk', '/tmp/tmp3tfosc1s']' returned non-zero exit status 1.
+,            output of the failed child process b'' 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/parlevel/parlevel/.venv/lib/python3.12/site-packages/apache_beam/utils/processes.py", line 89, in check_output
+    out = subprocess.check_output(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/uv-python-dir/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/runner/work/parlevel/parlevel/.venv/bin/python', 'setup.py', 'sdist', '--dist-dir', '/tmp/tmp4pgf7trk']' returned non-zero exit status 1.
+,            output of the failed child process b'' 

@@ -1,0 +1,23 @@
+task ask started 2026-12-06T00:20:47Z
+call       coordinator -> order_drafter {"request": "64865"}
+
+Here are the details for the drafted replenishment order:
+
+- **Item:** 64865 (FIREBALL CINNAMON WHISKEY PET)
+- **Vendor:** Vendor 002
+- **Draft Order Quantity:** 400 cases
+- **On Hand Cases:** 260.6
+- **On Order Cases:** 143.2
+- **Average Weekly Cases:** 143.16
+- **Weeks of Cover:** 2.82
+- **Lead Time Days:** 10
+- **Minimum Order Cases:** 25
+- **Case Pack Multiple:** 2
+- **Unit Cost:** 9
+
+This draft order is not placed and waits for the planner's approval.
+
+verdict: {'ok': True, 'model_checked': True, 'citations_checked': 0, 'problems': [], 'attempt': 1, 'numbers_checked': 11}
+seconds: 90.96  session: 4966050060484739072
+trace: https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204
+task ask finished 2026-12-06T00:22:27Z

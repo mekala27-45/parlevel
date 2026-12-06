@@ -1,0 +1,69 @@
+task dataflow-logs started 2026-12-06T00:37:35Z
+2026-12-06T00:09:56.600678Z	INFO	dataflow.googleapis.com%2Fharness	Recreating unhealthy channel with endpoint us-central1-dataflowstreaming-pa.googleapis.com	
+2026-12-06T00:09:31.942022Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.115.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:09:01.769586Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.115.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:08:31.134554Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.115.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:08:00.571830Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.115.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:07:30.534786Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.115.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:07:00.116773Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.115.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:06:55.203583Z	INFO	dataflow.googleapis.com%2Fharness	Recreating unhealthy channel with endpoint us-central1-dataflowstreaming-pa.googleapis.com	
+2026-12-06T00:06:30.057080Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:06:00.014201Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:05:29.683448Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:04:59.213033Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:04:28.739674Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:03:58.481952Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:03:54.143892Z	INFO	dataflow.googleapis.com%2Fharness	Recreating unhealthy channel with endpoint us-central1-dataflowstreaming-pa.googleapis.com	
+2026-12-06T00:03:27.722002Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:02:56.990322Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:02:26.419036Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:01:56.309821Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:01:26.029257Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:00:55.745462Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.119.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-06T00:00:53.025602Z	INFO	dataflow.googleapis.com%2Fharness	Recreating unhealthy channel with endpoint us-central1-dataflowstreaming-pa.googleapis.com	
+2026-12-06T00:00:25.198386Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.114.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-05T23:59:54.873087Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.114.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+2026-12-05T23:59:24.369009Z	INFO	dataflow.googleapis.com%2Fharness	Streaming engine endpoint to ipv4:172.217.114.4:443 closed unexpectedly with error code, NOT_FOUND, and will be retried if necessary. This may occur due to autoscaling events. Full status: NOT_FOUND: Requested entity was not found.
+=== Source Location Trace: === 
+third_party/grpc/include/grpcpp/impl/status.h:194	
+task dataflow-logs finished 2026-12-06T00:37:36Z

@@ -1,0 +1,12 @@
+task ask started 2026-12-05T23:14:46Z
+call       coordinator -> stock_orders {"request": "Get stock on hand and vendor lead time for item 65013"}
+
+For item 65013 (FIREBALL CINNAMON WHISKEY MINI SLEEVE):
+
+- **Stock on hand:** 3,461.7 cases
+- **Vendor lead time:** 10 days (Vendor 002)
+
+verdict: {'numbers_checked': 4, 'attempt': 1, 'citations_checked': 0, 'model_checked': True, 'ok': True, 'problems': []}
+seconds: 15.17  session: 12864526563147776
+trace: https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204
+task ask finished 2026-12-05T23:15:09Z

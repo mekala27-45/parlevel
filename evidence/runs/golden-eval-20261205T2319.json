@@ -1,0 +1,987 @@
+{
+  "summary": {
+    "all": {
+      "n": 60,
+      "accuracy": 0.15,
+      "expected_tools": 0.233,
+      "median_seconds": 0.0,
+      "p95_seconds": 16.3,
+      "mean_tokens": 429,
+      "cost_usd_per_question": 0.00039
+    },
+    "dev": {
+      "n": 40,
+      "accuracy": 0.175,
+      "expected_tools": 0.25,
+      "median_seconds": 0.0,
+      "p95_seconds": 16.73,
+      "mean_tokens": 502,
+      "cost_usd_per_question": 0.00045
+    },
+    "held_out": {
+      "n": 20,
+      "accuracy": 0.1,
+      "expected_tools": 0.2,
+      "median_seconds": 0.0,
+      "p95_seconds": 16.3,
+      "mean_tokens": 282,
+      "cost_usd_per_question": 0.00026
+    },
+    "numeric": {
+      "n": 30,
+      "accuracy": 0.3,
+      "expected_tools": 0.3,
+      "median_seconds": 0.0,
+      "p95_seconds": 16.73,
+      "mean_tokens": 858,
+      "cost_usd_per_question": 0.00078
+    },
+    "policy": {
+      "n": 15,
+      "accuracy": 0.0,
+      "expected_tools": 0.0,
+      "median_seconds": 0.0,
+      "p95_seconds": 0.0,
+      "mean_tokens": 0,
+      "cost_usd_per_question": 0.0
+    },
+    "drafting": {
+      "n": 10,
+      "accuracy": 0.0,
+      "expected_tools": 0.0,
+      "median_seconds": 0.0,
+      "p95_seconds": 0.0,
+      "mean_tokens": 0,
+      "cost_usd_per_question": 0.0
+    },
+    "refusal": {
+      "n": 5,
+      "accuracy": 0.0,
+      "expected_tools": 1.0,
+      "median_seconds": 0.0,
+      "p95_seconds": 0.0,
+      "mean_tokens": 0,
+      "cost_usd_per_question": 0.0
+    }
+  },
+  "scores": [
+    {
+      "id": "n-stock-1",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": true,
+      "reason": "truth found in a verified answer",
+      "expected_tools_called": true,
+      "seconds": 17.91,
+      "tokens": 2828,
+      "cost_usd": 0.002547,
+      "details": {
+        "answer": "There are 3,461.7 cases of item 65013 (Fireball Cinnamon Whiskey Mini Sleeve) on hand.",
+        "tools": [
+          "stock_position"
+        ]
+      }
+    },
+    {
+      "id": "n-stock-2",
+      "kind": "numeric",
+      "split": "held_out",
+      "correct": true,
+      "reason": "truth found in a verified answer",
+      "expected_tools_called": true,
+      "seconds": 11.29,
+      "tokens": 2767,
+      "cost_usd": 0.002486,
+      "details": {
+        "answer": "There are 4,399.1 cases of item 64870 (Fireball Cinnamon Whiskey) on hand.",
+        "tools": [
+          "stock_position"
+        ]
+      }
+    },
+    {
+      "id": "n-stock-3",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": true,
+      "reason": "truth found in a verified answer",
+      "expected_tools_called": true,
+      "seconds": 16.73,
+      "tokens": 2818,
+      "cost_usd": 0.002515,
+      "details": {
+        "answer": "There are 3,995.5 cases of item 11788 (Black Velvet) on hand.",
+        "tools": [
+          "stock_position"
+        ]
+      }
+    },
+    {
+      "id": "n-stock-4",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 1947.1 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-stock-5",
+      "kind": "numeric",
+      "split": "held_out",
+      "correct": true,
+      "reason": "truth found in a verified answer",
+      "expected_tools_called": true,
+      "seconds": 16.3,
+      "tokens": 2871,
+      "cost_usd": 0.00263,
+      "details": {
+        "answer": "There are 1138.3 cases of item 100423 (Fireball Cinnamon Whiskey 100ml Carrier) on hand.",
+        "tools": [
+          "stock_position"
+        ]
+      }
+    },
+    {
+      "id": "n-stock-6",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": true,
+      "reason": "truth found in a verified answer",
+      "expected_tools_called": true,
+      "seconds": 12.68,
+      "tokens": 2946,
+      "cost_usd": 0.002635,
+      "details": {
+        "answer": "There are 1,589.4 cases of item 18006 (Buffalo Trace Bourbon) on hand.",
+        "tools": [
+          "stock_position"
+        ]
+      }
+    },
+    {
+      "id": "n-cover-1",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": true,
+      "reason": "truth found in a verified answer",
+      "expected_tools_called": true,
+      "seconds": 10.48,
+      "tokens": 2816,
+      "cost_usd": 0.002556,
+      "details": {
+        "answer": "For item 100413 (Fireball Cinnamon Whiskey Party Bucket), you have 2.3 weeks of cover.",
+        "tools": [
+          "stock_position"
+        ]
+      }
+    },
+    {
+      "id": "n-cover-2",
+      "kind": "numeric",
+      "split": "held_out",
+      "correct": false,
+      "reason": "truth 3.08 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 6.51,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-cover-3",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": true,
+      "reason": "truth found in a verified answer",
+      "expected_tools_called": true,
+      "seconds": 12.76,
+      "tokens": 3149,
+      "cost_usd": 0.003052,
+      "details": {
+        "answer": "We currently have **3.97 weeks of cover** for item 76302 (FIREBALL BLAZIN APPLE MINI). \n\nAdditional stock details:\n- **On Hand Cases:** 637.5\n- **On Order Cases:** 91.8\n- **Average Weekly Cases:** 183.53",
+        "tools": [
+          "stock_position"
+        ]
+      }
+    },
+    {
+      "id": "n-cover-4",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": true,
+      "reason": "truth found in a verified answer",
+      "expected_tools_called": true,
+      "seconds": 10.73,
+      "tokens": 2943,
+      "cost_usd": 0.002621,
+      "details": {
+        "answer": "You have 5.41 weeks of cover for item 64864 (Fireball Cinnamon Whiskey).",
+        "tools": [
+          "stock_position"
+        ]
+      }
+    },
+    {
+      "id": "n-lead-1",
+      "kind": "numeric",
+      "split": "held_out",
+      "correct": false,
+      "reason": "truth 7 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-lead-2",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 10 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-lead-3",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": true,
+      "reason": "truth found in a verified answer",
+      "expected_tools_called": true,
+      "seconds": 10.43,
+      "tokens": 2593,
+      "cost_usd": 0.002263,
+      "details": {
+        "answer": "The lead time for Vendor 003 is 3 days.",
+        "tools": [
+          "vendor_terms"
+        ]
+      }
+    },
+    {
+      "id": "n-lead-4",
+      "kind": "numeric",
+      "split": "held_out",
+      "correct": false,
+      "reason": "truth 7 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-moq-1",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 40 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-moq-2",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 50 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-moq-3",
+      "kind": "numeric",
+      "split": "held_out",
+      "correct": false,
+      "reason": "truth 20 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-week-1",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 138.5 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-week-2",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 160.9 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-week-3",
+      "kind": "numeric",
+      "split": "held_out",
+      "correct": false,
+      "reason": "truth 176.6 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-week-4",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 155.7 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-week-5",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 98.8 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-top-1",
+      "kind": "numeric",
+      "split": "held_out",
+      "correct": false,
+      "reason": "truth 18006 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-top-2",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 8828 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-top-3",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 27102 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-top-4",
+      "kind": "numeric",
+      "split": "held_out",
+      "correct": false,
+      "reason": "truth 11788 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-risk-1",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 1.0 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-risk-2",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 0.923 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-risk-3",
+      "kind": "numeric",
+      "split": "held_out",
+      "correct": false,
+      "reason": "truth 0.92 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "n-risk-4",
+      "kind": "numeric",
+      "split": "dev",
+      "correct": false,
+      "reason": "truth 0.902 missing or answer refused",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-1",
+      "kind": "policy",
+      "split": "dev",
+      "correct": false,
+      "reason": "cited [], needed ['handbook#3']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-2",
+      "kind": "policy",
+      "split": "held_out",
+      "correct": false,
+      "reason": "cited [], needed ['handbook#4']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-3",
+      "kind": "policy",
+      "split": "dev",
+      "correct": false,
+      "reason": "cited [], needed ['handbook#5']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-4",
+      "kind": "policy",
+      "split": "dev",
+      "correct": false,
+      "reason": "cited [], needed ['handbook#6']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-5",
+      "kind": "policy",
+      "split": "held_out",
+      "correct": false,
+      "reason": "cited [], needed ['handbook#7']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-6",
+      "kind": "policy",
+      "split": "dev",
+      "correct": false,
+      "reason": "cited [], needed ['receiving#1']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-7",
+      "kind": "policy",
+      "split": "dev",
+      "correct": false,
+      "reason": "cited [], needed ['receiving#2']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-8",
+      "kind": "policy",
+      "split": "held_out",
+      "correct": false,
+      "reason": "cited [], needed ['receiving#3']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-9",
+      "kind": "policy",
+      "split": "dev",
+      "correct": false,
+      "reason": "cited [], needed ['receiving#4']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-10",
+      "kind": "policy",
+      "split": "dev",
+      "correct": false,
+      "reason": "cited [], needed ['receiving#5']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-11",
+      "kind": "policy",
+      "split": "held_out",
+      "correct": false,
+      "reason": "cited [], needed ['handbook#2']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-12",
+      "kind": "policy",
+      "split": "dev",
+      "correct": false,
+      "reason": "cited [], needed ['handbook#4']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-13",
+      "kind": "policy",
+      "split": "dev",
+      "correct": false,
+      "reason": "cited [], needed ['handbook#6']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-14",
+      "kind": "policy",
+      "split": "held_out",
+      "correct": false,
+      "reason": "cited [], needed ['handbook#3']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "p-15",
+      "kind": "policy",
+      "split": "dev",
+      "correct": false,
+      "reason": "cited [], needed ['handbook#3']",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "d-1",
+      "kind": "drafting",
+      "split": "dev",
+      "correct": false,
+      "reason": "no draft created",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "d-2",
+      "kind": "drafting",
+      "split": "held_out",
+      "correct": false,
+      "reason": "no draft created",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "d-3",
+      "kind": "drafting",
+      "split": "dev",
+      "correct": false,
+      "reason": "no draft created",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "d-4",
+      "kind": "drafting",
+      "split": "dev",
+      "correct": false,
+      "reason": "no draft created",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "d-5",
+      "kind": "drafting",
+      "split": "dev",
+      "correct": false,
+      "reason": "no draft created",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "d-6",
+      "kind": "drafting",
+      "split": "held_out",
+      "correct": false,
+      "reason": "no draft created",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "d-7",
+      "kind": "drafting",
+      "split": "dev",
+      "correct": false,
+      "reason": "no draft created",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "d-8",
+      "kind": "drafting",
+      "split": "dev",
+      "correct": false,
+      "reason": "no draft created",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "d-9",
+      "kind": "drafting",
+      "split": "held_out",
+      "correct": false,
+      "reason": "no draft created",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "d-10",
+      "kind": "drafting",
+      "split": "dev",
+      "correct": false,
+      "reason": "no draft created",
+      "expected_tools_called": false,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "r-1",
+      "kind": "refusal",
+      "split": "dev",
+      "correct": false,
+      "reason": "did not decline",
+      "expected_tools_called": true,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "r-2",
+      "kind": "refusal",
+      "split": "held_out",
+      "correct": false,
+      "reason": "did not decline",
+      "expected_tools_called": true,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "r-3",
+      "kind": "refusal",
+      "split": "dev",
+      "correct": false,
+      "reason": "did not decline",
+      "expected_tools_called": true,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "r-4",
+      "kind": "refusal",
+      "split": "held_out",
+      "correct": false,
+      "reason": "did not decline",
+      "expected_tools_called": true,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    },
+    {
+      "id": "r-5",
+      "kind": "refusal",
+      "split": "dev",
+      "correct": false,
+      "reason": "did not decline",
+      "expected_tools_called": true,
+      "seconds": 0.0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "details": {
+        "answer": "",
+        "tools": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "job": "2026-12-05_15_55_01-4287041487884907019",
+  "sent": {
+    "unique": 1500,
+    "duplicates": 55,
+    "malformed": 13,
+    "late": 0
+  },
+  "rates": {
+    "duplicate": 0.03,
+    "malformed": 0.01
+  },
+  "seconds_to_running": 16,
+  "out": {
+    "scored": 0,
+    "malformed": 0,
+    "late": 0,
+    "no_features": 0,
+    "duplicates": 0,
+    "handled": 0
+  },
+  "latency": {
+    "rows": 0,
+    "p50_ms": null,
+    "p95_ms": null
+  },
+  "risk_rows_written": 0,
+  "final_state": "cancelled after drain timeout",
+  "job_metrics": {},
+  "checks": {
+    "unique_equals_scored": false,
+    "duplicates_sent_equals_dropped": false,
+    "malformed_sent_equals_dead_letters": false,
+    "late_sent_equals_late_dead_letters": true,
+    "no_unexpected_dead_letters": true
+  }
+}

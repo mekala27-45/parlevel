@@ -1,0 +1,80 @@
+{
+  "question": "Please draft a replenishment order for item 26827.",
+  "planner": "pl-01",
+  "session_id": "7622188678214844416",
+  "calls": [
+    {
+      "agent": "coordinator",
+      "name": "order_drafter",
+      "args": {
+        "request": "item 26827"
+      },
+      "id": "call_1326006981865137156"
+    },
+    {
+      "agent": "coordinator",
+      "name": "order_drafter",
+      "args": {
+        "request": "26827"
+      },
+      "id": "call_8938607741334756052"
+    }
+  ],
+  "responses": [
+    {
+      "agent": "coordinator",
+      "name": "order_drafter",
+      "response": "{'result': \"A draft purchase order has been created.\\n\\n### Draft Purchase Order Details\\n- **Item Number:** 26827 (JACK DANIELS OLD #7 BLACK LABEL)\\n- **Vendor:** Vendor 005\\n- **Draft Order ID:** `draft-1e36338dd6f0a43b235ff058`\\n- **Order Quantity:** 400 cases\\n\\n### Stock Figures & Calculations Used\\n- **On Hand Cases:** 154.5\\n- **On Order Cases:** 72.2\\n- **Available Stock:** 226.7 cases (154.5 + 72.2)\\n- **Average Weekly Demand:** 144.34 cases\\n- **Lead Time:** 5 days (~103.10 cases)\\n- **4 Weeks Demand:** 577.36 cases\\n- **Minimum Order:** 40 cases\\n- **Case Pack Multiple:** 1\\n- **Order Sizing:** The required quantity to bring available stock up to lead time demand plus four weeks exceeds 400 cases, so the order is capped at the maximum allowable limit of 400 cases.\\n\\n*Note: This"
+    },
+    {
+      "agent": "coordinator",
+      "name": "order_drafter",
+      "response": "{'result': \"A draft purchase order has been created:\\n\\n### Draft Purchase Order Details\\n- **Item Number:** 26827 (JACK DANIELS OLD #7 BLACK LABEL)\\n- **Vendor:** Vendor 005\\n- **Order Quantity:** 400 cases\\n\\n### Stock Figures Used\\n- **On Hand:** 154.5 cases\\n- **On Order:** 72.2 cases\\n- **Available Stock:** 226.7 cases\\n- **Average Weekly Demand:** 144.34 cases/week\\n- **Lead Time:** 5 days\\n- **Minimum Order Quantity:** 40 cases\\n- **Case Pack Multiple:** 1 case\\n- **Calculation:** Target stock (lead time demand + safety stock + 4 weeks demand) minus available stock exceeds 400 cases, so the order quantity is capped at the maximum limit of 400 cases.\\n\\n*Note: This draft order waits for the planner's approval.*\"}"
+    }
+  ],
+  "messages": [
+    "I could not give a verified answer. The checks found: number 226.7 does not appear in any tool result."
+  ],
+  "pause": null,
+  "seconds": 112.59,
+  "state": {
+    "verdict": {
+      "attempt": 2,
+      "model_checked": false,
+      "numbers_checked": 10,
+      "problems": [
+        "number 226.7 does not appear in any tool result"
+      ],
+      "citations_checked": 0,
+      "ok": false
+    },
+    "final": "I could not give a verified answer. The checks found: number 226.7 does not appear in any tool result.",
+    "injection_flags": null,
+    "drafts": [
+      {
+        "OrderId": "draft-1e36338dd6f0a43b235ff058",
+        "VendorCode": "Vendor 005",
+        "Cases": "400",
+        "Status": "DRAFT",
+        "ItemNumber": "26827"
+      }
+    ],
+    "decisions": null,
+    "usage": {
+      "model_calls": 14,
+      "output_tokens": 1210,
+      "tools": [
+        "stock_position",
+        "vendor_terms",
+        "open_orders",
+        "create_draft_order",
+        "stock_position",
+        "vendor_terms",
+        "open_orders",
+        "create_draft_order"
+      ],
+      "prompt_tokens": 17342
+    }
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}

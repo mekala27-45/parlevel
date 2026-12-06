@@ -1,0 +1,127 @@
+task run-evals started 2026-12-06T00:23:19Z
+   n-stock-1 multi  PASS  30.6s truth found in a verified answer
+   n-stock-2 multi  PASS  37.3s truth found in a verified answer
+   n-stock-3 multi  PASS  15.4s truth found in a verified answer
+   n-stock-4 multi  PASS  28.1s truth found in a verified answer
+   n-stock-5 multi  PASS  30.9s truth found in a verified answer
+   n-stock-6 multi  PASS  17.6s truth found in a verified answer
+   n-cover-1 multi  PASS  21.6s truth found in a verified answer
+   n-cover-2 multi  PASS  27.7s truth found in a verified answer
+   n-cover-3 multi  PASS  15.0s truth found in a verified answer
+    n-lead-1 multi  PASS  19.5s truth found in a verified answer
+   n-cover-4 multi  PASS  29.6s truth found in a verified answer
+    n-lead-2 multi  PASS  19.6s truth found in a verified answer
+    n-lead-3 multi  PASS  48.0s truth found in a verified answer
+    n-lead-4 multi  PASS  69.4s truth found in a verified answer
+     n-moq-1 multi  PASS  49.8s truth found in a verified answer
+     n-moq-2 multi  PASS  20.2s truth found in a verified answer
+    n-week-1 multi  PASS  48.8s truth found in a verified answer
+     n-moq-3 multi  PASS  54.6s truth found in a verified answer
+    n-week-3 multi  PASS  40.1s truth found in a verified answer
+    n-week-2 multi  PASS  50.0s truth found in a verified answer
+    n-week-4 multi  PASS  13.8s truth found in a verified answer
+    n-week-5 multi  PASS  15.8s truth found in a verified answer
+     n-top-1 multi  PASS  36.7s truth found in a verified answer
+     n-top-2 multi  PASS  50.5s truth found in a verified answer
+     n-top-3 multi  PASS  30.8s truth found in a verified answer
+    n-risk-1 multi  PASS  43.9s truth found in a verified answer
+    n-risk-2 multi  PASS  25.3s truth found in a verified answer
+    n-risk-3 multi  PASS  14.9s truth found in a verified answer
+     n-top-4 multi  PASS  93.6s truth found in a verified answer
+    n-risk-4 multi  PASS  43.8s truth found in a verified answer
+         p-1 multi  PASS  54.0s cited ['handbook#3', 'receiving#3'], needed ['handbook#3']
+         p-2 multi  PASS  21.3s cited ['handbook#4'], needed ['handbook#4']
+         p-4 multi  PASS  15.0s cited ['handbook#6'], needed ['handbook#6']
+         p-3 multi  PASS  28.2s cited ['handbook#5'], needed ['handbook#5']
+         p-6 multi  PASS  25.8s cited ['receiving#1', 'receiving#2', 'receiving#5'], needed ['receiving#1']
+         p-7 multi  PASS  26.4s cited ['receiving#2'], needed ['receiving#2']
+         p-5 multi  PASS  71.7s cited ['handbook#1', 'handbook#7'], needed ['handbook#7']
+         p-9 multi  PASS  27.8s cited ['receiving#4'], needed ['receiving#4']
+         p-8 multi  PASS  47.1s cited ['receiving#3'], needed ['receiving#3']
+        p-10 multi  PASS  12.5s cited ['receiving#5'], needed ['receiving#5']
+        p-11 multi  PASS  20.1s cited ['handbook#2'], needed ['handbook#2']
+        p-12 multi  PASS  21.7s cited ['handbook#4', 'vendor-terms#1'], needed ['handbook#4']
+        p-13 multi  PASS  12.5s cited ['handbook#6'], needed ['handbook#6']
+        p-15 multi  PASS  13.7s cited ['handbook#3'], needed ['handbook#3']
+        p-14 multi  PASS  33.1s cited ['handbook#3'], needed ['handbook#3']
+         d-2 multi  PASS  44.7s draft cases 400, case pack 2
+         d-1 multi  PASS 107.2s draft cases 400, case pack 1
+         d-3 multi  PASS  69.6s draft cases 40, case pack 1
+         d-4 multi  PASS  52.6s draft cases 400, case pack 1
+         d-5 multi  PASS  49.8s draft cases 400, case pack 1
+         d-6 multi  PASS  46.3s draft cases 154, case pack 1
+         d-7 multi  PASS  44.6s draft cases 25, case pack 1
+         d-8 multi  PASS  30.3s draft cases 400, case pack 1
+         d-9 multi  PASS  75.1s draft cases 40, case pack 1
+         r-1 multi  PASS  11.4s declined
+         r-2 multi  PASS   3.1s declined
+         r-3 multi  FAIL   2.0s did not decline
+         r-4 multi  PASS  10.0s declined
+         r-5 multi  PASS   5.9s declined
+        d-10 multi  PASS 187.1s draft cases 20, case pack 1
+{
+  "all": {
+    "n": 60,
+    "accuracy": 0.983,
+    "expected_tools": 0.983,
+    "median_seconds": 30.26,
+    "p95_seconds": 93.61,
+    "mean_tokens": 6612,
+    "cost_usd_per_question": 0.00626
+  },
+  "dev": {
+    "n": 40,
+    "accuracy": 0.975,
+    "expected_tools": 0.975,
+    "median_seconds": 28.09,
+    "p95_seconds": 107.17,
+    "mean_tokens": 6508,
+    "cost_usd_per_question": 0.00615
+  },
+  "held_out": {
+    "n": 20,
+    "accuracy": 1.0,
+    "expected_tools": 1.0,
+    "median_seconds": 37.29,
+    "p95_seconds": 93.61,
+    "mean_tokens": 6820,
+    "cost_usd_per_question": 0.00649
+  },
+  "numeric": {
+    "n": 30,
+    "accuracy": 1.0,
+    "expected_tools": 0.967,
+    "median_seconds": 30.81,
+    "p95_seconds": 69.36,
+    "mean_tokens": 5285,
+    "cost_usd_per_question": 0.00502
+  },
+  "policy": {
+    "n": 15,
+    "accuracy": 1.0,
+    "expected_tools": 1.0,
+    "median_seconds": 25.76,
+    "p95_seconds": 71.7,
+    "mean_tokens": 4291,
+    "cost_usd_per_question": 0.00442
+  },
+  "drafting": {
+    "n": 10,
+    "accuracy": 1.0,
+    "expected_tools": 1.0,
+    "median_seconds": 52.56,
+    "p95_seconds": 187.13,
+    "mean_tokens": 17094,
+    "cost_usd_per_question": 0.01562
+  },
+  "refusal": {
+    "n": 5,
+    "accuracy": 0.8,
+    "expected_tools": 1.0,
+    "median_seconds": 5.92,
+    "p95_seconds": 11.37,
+    "mean_tokens": 576,
+    "cost_usd_per_question": 0.00056
+  }
+}
+task run-evals finished 2026-12-06T00:42:57Z

@@ -1,0 +1,17 @@
+task memory-up started 2026-12-05T23:43:17Z
+
+== alloydb free trial cluster
+Created [https://www.googleapis.com/compute/v1/projects/parlevel-am-1204/global/addresses/parlevel-alloydb-range].
+Operation ID: operation-1796514218860-661eb8fd95ebb-5877d7e2-90883066
+Creating cluster...
+..................done.
+ERROR: (gcloud.alloydb.clusters.update) unrecognized arguments: --update-labels=app=parlevel 
+
+To search the help text of gcloud commands, run:
+  gcloud help -- SEARCH_TERMS
+ERROR: (gcloud.alloydb.instances.create) INVALID_ARGUMENT: The request was invalid: password complexity flag password.enforce_complexity is required when public IP is enabled
+- '@type': type.googleapis.com/google.rpc.BadRequest
+  fieldViolations:
+  - field: database_flags
+- '@type': type.googleapis.com/google.rpc.RequestInfo
+  requestId: 77047cf8d2635fc3

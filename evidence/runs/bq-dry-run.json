@@ -1,0 +1,112 @@
+{
+  "results": [
+    {
+      "name": "c01_vendor_map",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "c02_orders",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "c03_quarantine",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "c04_items",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "c05_stores",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "c06_vendors",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "c07_calendar",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "c08_quality_counts",
+      "skipped": "run once after curation"
+    },
+    {
+      "name": "c09_data_window",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "f01_features",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "g01_embedding_model",
+      "skipped": "creates a model"
+    },
+    {
+      "name": "g02_policy_chunks",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "g03_catalog",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "g04_catalog_index",
+      "skipped": "creates an index"
+    },
+    {
+      "name": "g05_catalog_recall",
+      "skipped": "measurement, run by the grounding task"
+    },
+    {
+      "name": "m01_memory_corpus",
+      "skipped": "creates a table"
+    },
+    {
+      "name": "q_demand_history",
+      "bytes": 21187332,
+      "expected": 400000000,
+      "ceiling": 1000000000,
+      "ok": true
+    },
+    {
+      "name": "q_search_catalog",
+      "bytes": 35206558,
+      "expected": 60000000,
+      "ceiling": 209715200,
+      "ok": true
+    },
+    {
+      "name": "q_search_policy",
+      "bytes": 284100,
+      "expected": 5000000,
+      "ceiling": 52428800,
+      "ok": true
+    },
+    {
+      "name": "q_seed_items",
+      "bytes": 77761505,
+      "expected": 500000000,
+      "ceiling": 1500000000,
+      "ok": true
+    },
+    {
+      "name": "q_top_movers",
+      "bytes": 61992600,
+      "expected": 400000000,
+      "ceiling": 1000000000,
+      "ok": true
+    },
+    {
+      "name": "v01_latest_order_per_item_store",
+      "skipped": "creates a view"
+    },
+    {
+      "name": "v02_item_rolling_7d",
+      "skipped": "creates a view"
+    }
+  ],
+  "hard_max_bytes": 21474836480
+}
