@@ -82,10 +82,27 @@ def _case_pack_for(item_number: str) -> int | None:
     return None
 
 
+REPEAT_LIMIT = 2
+
+
+def before_tool(tool: BaseTool, args: dict[str, Any], tool_context: ToolContext) -> dict[str, Any] | None:
+    """Stops a loop: the same tool with the same arguments runs at most REPEAT_LIMIT times a run."""
+    ledger = run_state.current()
+    same = sum(1 for c in ledger.calls if c.tool == tool.name and c.args == args)
+    if same >= REPEAT_LIMIT:
+        return {
+            "note": f"{tool.name} already ran {same} times with these arguments in this run; use those results"
+        }
+    return None
+
+
 def before_draft_tool(
     tool: BaseTool, args: dict[str, Any], tool_context: ToolContext
 ) -> dict[str, Any] | None:
     """Returning a dict skips the tool and hands that dict to the model as the result."""
+    repeated = before_tool(tool, args, tool_context)
+    if repeated is not None:
+        return repeated
     if tool.name != "create_draft_order":
         return None
     ledger = run_state.current()

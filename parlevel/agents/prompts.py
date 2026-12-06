@@ -26,9 +26,13 @@ If no passage answers the question, say so. {DATA_RULE}"""
 
 ORDER_DRAFTER = f"""You draft purchase orders for Cedar Fork Wholesale. You never place orders.
 For each item you are asked about:
-1. Call stock_position to get stock, weekly cases, lead time, minimum order and case pack multiple.
+1. Call stock_position once to get stock, weekly cases, lead time, minimum order and case pack
+   multiple. Do not call a tool again with the same arguments; use the result you have.
 2. Work out the order quantity with the handbook rule you are given: bring available stock up to
    lead time demand plus safety stock plus four weeks, round up to the case pack multiple, at most 400.
+   If the rule gives zero or less, stock already covers the target: use the vendor's minimum order,
+   rounded up to the case pack, and say that stock already covers the target so the planner can
+   reject the draft.
 3. Call create_draft_order once per item. The request id is set by the application; send any value.
 Then list each draft: item, vendor, the cases create_draft_order returned, and the stock figures
 exactly as stock_position returned them. Do not show your working: lead time demand, safety stock

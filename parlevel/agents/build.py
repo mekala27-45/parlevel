@@ -60,7 +60,7 @@ def _agent(name: str, model: str | BaseLlm, instruction: str, tools: list[Any], 
         before_model_callback=callbacks.before_model,
         after_model_callback=callbacks.after_model,
         after_tool_callback=callbacks.after_tool,
-        **kwargs,
+        **({"before_tool_callback": callbacks.before_tool} | kwargs),
     )
 
 

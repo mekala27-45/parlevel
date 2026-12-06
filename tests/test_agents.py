@@ -316,3 +316,24 @@ def test_a_draft_from_a_question_is_in_the_answer_state() -> None:
     drafts = session.state["drafts"]
     assert len(drafts) == 1 and str(drafts[0]["ItemNumber"]) == "11788"
     assert int(drafts[0]["Cases"]) == pack * 4
+
+
+def test_the_same_tool_call_runs_at_most_twice_a_run() -> None:
+    provider = FixtureProvider()
+    same = {"call": "stock_position", "args": {"item_number": "11788"}}
+    seen: list[str] = []
+
+    def last(req: Any) -> dict[str, Any]:
+        seen.append(last_tool_text(req))
+        return {"text": "done"}
+
+    models = _models(
+        coordinator=[
+            {"call": "stock_orders", "args": {"request": "stock 11788"}},
+            {"text": "I could not find it."},
+        ],
+        stock_orders=[same, same, same, last],
+    )
+    wf = build.build_root(provider, models, decide=FakeDecide())
+    asyncio.run(_run(wf, "stock of 11788?"))
+    assert "already ran 2 times" in seen[0]
