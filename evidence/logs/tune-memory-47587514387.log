@@ -1,0 +1,104 @@
+task tune-memory started 2026-12-06T00:24:15Z
+{
+  "rows_loaded": 20673,
+  "source_version": "bq-2026-12-06",
+  "scann": {
+    "num_leaves": 150,
+    "index_build_seconds": 1.2,
+    "table": [
+      {
+        "setting": "exact (no index)",
+        "recall_at_10": 1.0,
+        "p50_ms": 68.723,
+        "p95_ms": 76.451
+      },
+      {
+        "setting": "scann num_leaves_to_search=1",
+        "leaves": 1,
+        "recall_at_10": 0.459,
+        "p50_ms": 1.552,
+        "p95_ms": 2.508,
+        "index_used": true
+      },
+      {
+        "setting": "scann num_leaves_to_search=5",
+        "leaves": 5,
+        "recall_at_10": 0.872,
+        "p50_ms": 2.666,
+        "p95_ms": 3.445,
+        "index_used": true
+      },
+      {
+        "setting": "scann num_leaves_to_search=15",
+        "leaves": 15,
+        "recall_at_10": 0.947,
+        "p50_ms": 2.862,
+        "p95_ms": 3.157,
+        "index_used": true
+      },
+      {
+        "setting": "scann num_leaves_to_search=30",
+        "leaves": 30,
+        "recall_at_10": 0.965,
+        "p50_ms": 2.997,
+        "p95_ms": 3.762,
+        "index_used": true
+      },
+      {
+        "setting": "scann num_leaves_to_search=60",
+        "leaves": 60,
+        "recall_at_10": 0.972,
+        "p50_ms": 3.29,
+        "p95_ms": 4.053,
+        "index_used": true
+      }
+    ],
+    "chosen": {
+      "setting": "scann num_leaves_to_search=30",
+      "leaves": 30,
+      "recall_at_10": 0.965,
+      "p50_ms": 2.997,
+      "p95_ms": 3.762,
+      "index_used": true
+    },
+    "met_target": true,
+    "queries": 100
+  },
+  "cache": {
+    "queries": 20,
+    "first_pass_p50_ms": 1306.175,
+    "repeat_pass_p50_ms": 140.45,
+    "repeat_hits": 20,
+    "hit_after_source_version_change": false,
+    "note": "times are measured from the workflow runner and include the network round trip; a miss includes the embedding call and the search"
+  },
+  "bigquery_vs_alloydb": {
+    "queries": 8,
+    "bigquery_p50_ms": 1562.921,
+    "bigquery_bytes_billed_per_query": 127926272,
+    "alloydb_p50_ms": 194.618,
+    "note": "both measured from the workflow runner, end to end; BigQuery searched the same rows without an index, AlloyDB used the chosen ScaNN setting"
+  },
+  "decisions": {
+    "decisions_written": 5,
+    "recall_question": "Should I order more LARCENY SMALL BATCH? What did we decide last time?",
+    "recalled": [
+      {
+        "order_id": "draft-073b1de11ae1eef89a3a2189",
+        "decision": "APPROVED",
+        "text": "APPROVED a draft of 52 cases of LARCENY SMALL BATCH from Vendor 008. Reason: demo run by the operator, cover below lead time."
+      },
+      {
+        "order_id": "draft-6c9dba77543956053dda6f5f",
+        "decision": "APPROVED",
+        "text": "APPROVED a draft of 50 cases of EZRA BROOKS BOURBON CREAM from Vendor 006. Reason: demo run by the operator, cover below lead time."
+      },
+      {
+        "order_id": "draft-f20839f85f61ca146fa86575",
+        "decision": "APPROVED",
+        "text": "APPROVED a draft of 99 cases of TEMPLETON STRAIGHT RYE from Vendor 020. Reason: demo run by the operator, cover below lead time."
+      }
+    ]
+  }
+}
+task tune-memory finished 2026-12-06T00:29:26Z

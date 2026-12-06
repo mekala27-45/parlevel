@@ -202,9 +202,24 @@ entries:
     numbers: {}
   alloydb_memory:
     capability: AlloyDB decision memory with a tuned ScaNN index and a cache
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-06'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47587514387
+    resources:
+    - projects/parlevel-am-1204/locations/us-central1/clusters/parlevel-trial
+    numbers:
+      rows_loaded: 20673
+      queries: 100
+      chosen_setting: scann num_leaves_to_search=30
+      chosen_recall_at_10: 0.965
+      chosen_p50_ms: 2.997
+      exact_p50_ms: 68.723
+      cache_repeat_p50_ms: 140.45
+      cache_first_p50_ms: 1306.175
+      decisions_written: 5
+    raw: evidence/runs/alloydb-memory-1796516965.json
+    note: 'Measured from the workflow runner. The order drafter on Agent Runtime does not read this memory
+      yet: its identity has no AlloyDB role, and granting one needs the project owner.'
   model_comparison:
     capability: Three model comparison from Model Garden on the golden questions
     status: not_built
