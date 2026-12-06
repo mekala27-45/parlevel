@@ -140,21 +140,16 @@ entries:
   golden_eval:
     capability: Golden question set scored against reference query truths
     status: ran_on_gcp
-    date: '2026-12-04'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442582363
+    date: '2026-12-06'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47589796954
     resources: []
     numbers:
       questions: 60
-      accuracy: 0.067
-      held_out_accuracy: 0.05
-      median_seconds: 40.2
-      cost_usd_per_question: 0.0
-    raw: evidence/runs/golden-eval-20261204T2257.json
-    note: 'First full run, 2026-12-04. Accuracy is low and the cause is known: inside Agent Runtime the
-      tools that take secure parameters (planner id, planning date) often failed, so the agents answered
-      that records were unavailable. The verifier passed those honest answers and refused 17 runs that
-      hit the step cap. Policy search, which takes no secure parameter, worked. Fix is the next step;
-      this run is the baseline the regression gate replays.'
+      accuracy: 0.933
+      held_out_accuracy: 0.85
+      median_seconds: 13.48
+      cost_usd_per_question: 0.00643
+    raw: evidence/runs/golden-eval-20261206T0049.json
   features_no_leak:
     capability: Weekly demand features that cannot see the target week; baselines
     status: not_built
