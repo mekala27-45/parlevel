@@ -53,7 +53,7 @@ case "${task}" in
     ;;
   dataflow-logs)
     # arg: a Dataflow job id. Prints lines that mention an error, oldest first.
-    gcloud logging read "resource.type=\"dataflow_step\" AND resource.labels.job_id=\"${arg}\" AND logName=~\"(worker|harness)$\" AND severity>=WARNING AND NOT \"Querying the configuration\"" \
+    gcloud logging read "resource.type=\"dataflow_step\" AND resource.labels.job_id=\"${arg}\" AND logName=~\"(worker|harness)$\" AND severity>=INFO AND NOT \"Pipeline_options\" AND NOT \"Querying the configuration\"" \
       --limit=25 --order=desc --freshness=1d --format='value(timestamp,severity,logName.basename(),jsonPayload.message,textPayload)' | cut -c1-1200
     ;;
   toolbox-logs)
