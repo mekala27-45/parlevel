@@ -1,0 +1,72 @@
+task dataflow-logs started 2026-12-06T00:32:52Z
+2026-12-05T23:55:01.521738240Z	NOTICE		
+2026-12-05T23:55:04.436756930Z	WARNING		The requested max number of workers (1) is ignored as autoscaling is explicitly disabled (autoscalingAlgorithm=NONE).
+2026-12-05T23:55:16.072586756Z	INFO		Worker configuration: n1-standard-2 in us-central1-f.
+2026-12-05T23:55:17.523223001Z	WARNING		Streaming job has set up its own fixed sharding configuration. Liquid sharding will be disabled. Parallelism will be set to default
+2026-12-05T23:55:17.554200313Z	WARNING		DoFn uses keyed state. Liquid sharding will be disabled. Parallelism will be set to default
+2026-12-05T23:55:19.285391257Z	INFO		Running job using Streaming Engine
+2026-12-05T23:55:19.315124237Z	INFO		The pubsub read for: projects/parlevel-am-1204/subscriptions/parlevel-orders-dataflow is configured to compute input data watermarks based on custom timestamp attribute event_ts. Cloud Dataflow has created an additional tracking subscription to do this, which will be cleaned up automatically. For details, see: https://cloud.google.com/dataflow/docs/concepts/streaming-with-cloud-pubsub#high_watermark_accuracy
+2026-12-05T23:55:19.608165200Z	INFO		Starting 1 workers in us-central1...
+2026-12-05T23:55:57.188178Z	NOTICE	Linux version 6.12.114+ (builder@b322e6267c6c) (Chromium OS 17.0_pre498229-r33 clang version 17.0.0 (/mnt/host/source/src/third_party/llvm-project 14f0776550b5a49e1c42f49a00213f7f3fa047bf), LLD 17.0.0) #1 SMP Tue Nov 10 16:02:54 UTC 2026	
+2026-12-05T23:55:57.188266Z	INFO	Command line: BOOT_IMAGE=/syslinux/vmlinuz.A init=/usr/lib/systemd/systemd rootwait ro noresume loglevel=7 console=tty1 console=ttyS0,115200 security=apparmor virtio_net.napi_tx=1 nmi_watchdog=0 csm.disabled=1 loadpin.exclude=kernel-module,firmware modules-load=loadpin_trigger firmware_class.path=/var/lib/nvidia/firmware module.sig_enforce=1 dm_verity.error_behavior=3 dm_verity.max_bios=-1 dm_verity.dev_wait=1 i915.modeset=1 cros_efi root=/dev/dm-0 "dm-mod.create=vroot,,,ro,0 4077568 verity 0 PARTUUID=523FDE2B-82D0-534A-A593-20534FDD69CD PARTUUID=523FDE2B-82D0-534A-A593-20534FDD69CD 4096 4096 509696 509696 sha256 e9da9f252141c24af60446cb35db392e5dbc3bdcc0c49f1fb47ec980f3e7bbf6 bc65d0cb65364840d8c5c36155a06205800efa14ec6e7bebe348a154b140590e"	
+2026-12-05T23:55:57.188331Z	INFO	BIOS-provided physical RAM map:	
+2026-12-05T23:55:57.188362Z	INFO	BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff] usable	
+2026-12-05T23:55:57.188390Z	INFO	BIOS-e820: [mem 0x0000000000100000-0x00000000be24bfff] usable	
+2026-12-05T23:55:57.188419Z	INFO	BIOS-e820: [mem 0x00000000be24c000-0x00000000be252fff] ACPI data	
+2026-12-05T23:55:57.188452Z	INFO	BIOS-e820: [mem 0x00000000be253000-0x00000000bf8ecfff] usable	
+2026-12-05T23:55:57.188478Z	INFO	BIOS-e820: [mem 0x00000000bf8ed000-0x00000000bfb6cfff] reserved	
+2026-12-05T23:55:57.188507Z	INFO	BIOS-e820: [mem 0x00000000bfb6d000-0x00000000bfb7efff] ACPI data	
+2026-12-05T23:55:57.188533Z	INFO	BIOS-e820: [mem 0x00000000bfb7f000-0x00000000bfbfefff] ACPI NVS	
+2026-12-05T23:55:57.188578Z	INFO	BIOS-e820: [mem 0x00000000bfbff000-0x00000000bffdffff] usable	
+2026-12-05T23:55:57.188617Z	INFO	BIOS-e820: [mem 0x00000000bffe0000-0x00000000bfffffff] reserved	
+2026-12-05T23:55:57.188643Z	INFO	BIOS-e820: [mem 0x0000000100000000-0x000000021fffffff] usable	
+2026-12-05T23:55:57.188670Z	INFO	NX (Execute Disable) protection: active	
+2026-12-05T23:55:57.188702Z	INFO	APIC: Static calls initialized	
+2026-12-05T23:55:57.188728Z	INFO	efi: EFI v2.7 by EDK II	
+2026-12-05T23:55:57.188750Z	INFO	efi: TPMFinalLog=0xbfbf7000 ACPI=0xbfb7e000 ACPI 2.0=0xbfb7e014 SMBIOS=0xbf9ca000 MEMATTR=0xbe330018 MOKvar=0xbf9c8000 RNG=0xbfb73018 TPMEventLog=0xbe24c018 	
+2026-12-05T23:55:57.188777Z	NOTICE	random: crng init done	
+2026-12-05T23:55:57.188803Z	INFO	SMBIOS 2.4 present.	
+2026-12-05T23:55:57.188829Z	INFO	DMI: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026	
+2026-12-05T23:55:57.188856Z	INFO	DMI: Memory slots populated: 1/1	
+2026-12-05T23:55:57.188886Z	INFO	Hypervisor detected: KVM	
+2026-12-05T23:55:57.188913Z	INFO	last_pfn = 0xbffe0 max_arch_pfn = 0x400000000	
+2026-12-05T23:55:57.188939Z	INFO	kvm-clock: Using msrs 4b564d01 and 4b564d00	
+2026-12-05T23:55:57.188992Z	INFO	kvm-clock: using sched offset of 8190175939 cycles	
+2026-12-05T23:55:57.189019Z	INFO	clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns	
+2026-12-05T23:55:57.189043Z	INFO	tsc: Detected 2299.998 MHz processor	
+2026-12-05T23:55:57.189106Z	INFO	last_pfn = 0x220000 max_arch_pfn = 0x400000000	
+2026-12-05T23:55:57.189133Z	INFO	MTRR map: 3 entries (2 fixed + 1 variable; max 18), built from 8 variable MTRRs	
+2026-12-05T23:55:57.189159Z	INFO	x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  	
+2026-12-05T23:55:57.189186Z	INFO	last_pfn = 0xbffe0 max_arch_pfn = 0x400000000	
+2026-12-05T23:55:57.189211Z	INFO	Using GB pages for direct mapping	
+2026-12-05T23:55:57.189244Z	INFO	Secure boot enabled	
+2026-12-05T23:55:57.189273Z	INFO	ACPI: Early table checksum verification disabled	
+2026-12-05T23:55:57.189300Z	INFO	ACPI: RSDP 0x00000000BFB7E014 000024 (v02 Google)	
+2026-12-05T23:55:57.189328Z	INFO	ACPI: XSDT 0x00000000BFB7D0E8 00005C (v01 Google GOOGFACP 00000001      01000013)	
+2026-12-05T23:55:57.189355Z	INFO	ACPI: FACP 0x00000000BFB78000 0000F4 (v02 Google GOOGFACP 00000001 GOOG 00000001)	
+2026-12-05T23:55:57.189382Z	INFO	ACPI: DSDT 0x00000000BFB79000 001A93 (v01 Google GOOGDSDT 00000001 GOOG 00000001)	
+2026-12-05T23:55:57.189420Z	INFO	ACPI: FACS 0x00000000BFBF2000 000040	
+2026-12-05T23:55:57.189447Z	INFO	ACPI: SSDT 0x00000000BFB7C000 000316 (v02 GOOGLE Tpm2Tabl 00001000 INTL 20260408)	
+2026-12-05T23:55:57.189474Z	INFO	ACPI: TPM2 0x00000000BFB7B000 000034 (v04 GOOGLE          00000001 GOOG 00000001)	
+2026-12-05T23:55:57.189502Z	INFO	ACPI: SRAT 0x00000000BFB77000 0000C8 (v03 Google GOOGSRAT 00000001 GOOG 00000001)	
+2026-12-05T23:55:57.189530Z	INFO	ACPI: APIC 0x00000000BFB76000 000076 (v05 Google GOOGAPIC 00000001 GOOG 00000001)	
+2026-12-05T23:55:57.189587Z	INFO	ACPI: SSDT 0x00000000BFB75000 000980 (v01 Google GOOGSSDT 00000001 GOOG 00000001)	
+2026-12-05T23:55:57.189616Z	INFO	ACPI: WAET 0x00000000BFB74000 000028 (v01 Google GOOGWAET 00000001 GOOG 00000001)	
+2026-12-05T23:55:57.189643Z	INFO	ACPI: Reserving FACP table memory at [mem 0xbfb78000-0xbfb780f3]	
+2026-12-05T23:55:57.189677Z	INFO	ACPI: Reserving DSDT table memory at [mem 0xbfb79000-0xbfb7aa92]	
+2026-12-05T23:55:57.189704Z	INFO	ACPI: Reserving FACS table memory at [mem 0xbfbf2000-0xbfbf203f]	
+2026-12-05T23:55:57.189737Z	INFO	ACPI: Reserving SSDT table memory at [mem 0xbfb7c000-0xbfb7c315]	
+2026-12-05T23:55:57.189765Z	INFO	ACPI: Reserving TPM2 table memory at [mem 0xbfb7b000-0xbfb7b033]	
+2026-12-05T23:55:57.189794Z	INFO	ACPI: Reserving SRAT table memory at [mem 0xbfb77000-0xbfb770c7]	
+2026-12-05T23:55:57.189821Z	INFO	ACPI: Reserving APIC table memory at [mem 0xbfb76000-0xbfb76075]	
+2026-12-05T23:55:57.189850Z	INFO	ACPI: Reserving SSDT table memory at [mem 0xbfb75000-0xbfb7597f]	
+2026-12-05T23:55:57.189878Z	INFO	ACPI: Reserving WAET table memory at [mem 0xbfb74000-0xbfb74027]	
+2026-12-05T23:55:57.189904Z	INFO	ACPI: SRAT: Node 0 PXM 0 [mem 0x00000000-0x0009ffff]	
+2026-12-05T23:55:57.189934Z	INFO	ACPI: SRAT: Node 0 PXM 0 [mem 0x00100000-0xbfffffff]	
+2026-12-05T23:55:57.189982Z	INFO	ACPI: SRAT: Node 0 PXM 0 [mem 0x100000000-0x21fffffff]	
+2026-12-05T23:55:57.190021Z	INFO	NUMA: Node 0 [mem 0x00001000-0x0009ffff] + [mem 0x00100000-0xbfffffff] -> [mem 0x00001000-0xbfffffff]	
+2026-12-05T23:55:57.190051Z	INFO	NUMA: Node 0 [mem 0x00001000-0xbfffffff] + [mem 0x100000000-0x21fffffff] -> [mem 0x00001000-0x21fffffff]	
+2026-12-05T23:55:57.190081Z	INFO	NODE_DATA(0) allocated [mem 0x21fffba80-0x21fffffff]	
+2026-12-05T23:55:57.190109Z	INFO	Zone ranges:	
+2026-12-05T23:55:57.190138Z	INFO	  DMA      [mem 0x0000000000001000-0x0000000000ffffff]	
+task dataflow-logs finished 2026-12-06T00:33:02Z
