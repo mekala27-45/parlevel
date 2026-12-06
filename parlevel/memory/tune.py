@@ -24,7 +24,9 @@ from parlevel import evidence
 from parlevel.config import settings
 
 NUM_LEAVES = 150  # about the square root of the row count
-SETTINGS_TO_TRY = (1, 5, 15)  # scann.num_leaves_to_search
+# scann.num_leaves_to_search. The first run tried 1, 5 and 15; 15 reached recall 0.943, short of
+# the 0.95 target, so the second run adds 30 and 60.
+SETTINGS_TO_TRY = (1, 5, 15, 30, 60)
 RECALL_TARGET = 0.95
 QUERIES_FROM_DOCS = 40
 SEED = 20261205
@@ -389,7 +391,10 @@ def main() -> int:
     cur = conn.cursor()
     for statement in SCHEMA:
         cur.execute(statement)
-    loaded = load_corpus(conn, source_version)
+    cur.execute("SELECT count(*) FROM memory_docs")
+    existing = int(cur.fetchone()[0])
+    # A second tuning run reuses the rows already loaded; their embeddings cost money to make.
+    loaded = existing if existing >= 20000 else load_corpus(conn, source_version)
     golden = golden_question_embeddings()
     queries = [q for _, q in golden] + doc_queries(cur)
     random.Random(SEED).shuffle(queries)  # noqa: S311  a seeded order, not a secret

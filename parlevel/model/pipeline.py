@@ -302,7 +302,7 @@ def run() -> dict[str, Any]:
     job.wait()
     return {
         "pipeline_job": job.resource_name,
-        "state": str(job.state),
+        "state": getattr(job.state, "name", str(job.state)),
         "minutes": round((time.monotonic() - started) / 60, 1),
         "commit": os.environ.get("GITHUB_SHA", ""),
         "parameters": {"as_of": as_of, "table": table, "margin": MARGIN, "params": params},
