@@ -197,9 +197,25 @@ entries:
     raw: evidence/runs/parity-test.json
   stream_proof:
     capability: Dataflow stream with state, timers and RunInference; counts reconcile
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-06'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47584868065
+    resources:
+    - projects/parlevel-am-1204/locations/us-central1/jobs/2026-12-05_15_55_01-4287041487884907019
+    numbers:
+      events_unique: 1500
+      events_scored: 0
+      duplicates_sent: 55
+      duplicates_dropped: 0
+      malformed_sent: 13
+      dead_letters_malformed: 0
+      late_sent: 0
+      late_dead_letters: 0
+      latency_p50_ms: null
+      latency_p95_ms: null
+      all_counts_reconcile: false
+      final_state: cancelled after drain timeout
+    raw: evidence/runs/stream-proof-1796514898.json
   alloydb_memory:
     capability: AlloyDB decision memory with a tuned ScaNN index and a cache
     status: not_built
