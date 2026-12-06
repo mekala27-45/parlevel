@@ -30,6 +30,8 @@ from parlevel.data import simulate
 
 MORNING_REVIEW_COMMAND = "/morning-review"
 MAX_ITEMS_IN_REVIEW = 5
+# Characters of each tool result kept with the answer for the offline replay.
+TOOL_RESULT_KEEP = 20000
 
 
 @dataclass
@@ -218,7 +220,18 @@ def _drafts(ledger: run_state.RunLedger) -> list[dict[str, Any]]:
 
 def _tool_results(ledger: run_state.RunLedger) -> list[dict[str, Any]]:
     """What the verifier saw, kept with the answer so the regression gate can replay it offline."""
-    return [{"tool": c.tool, "args": c.args, "result": str(c.result)[:4000]} for c in ledger.calls]
+    out = []
+    for c in ledger.calls:
+        text = str(c.result)
+        out.append(
+            {
+                "tool": c.tool,
+                "args": c.args,
+                "result": text[:TOOL_RESULT_KEEP],
+                "truncated": len(text) > TOOL_RESULT_KEEP,
+            }
+        )
+    return out
 
 
 def _usage(ledger: run_state.RunLedger) -> dict[str, Any]:

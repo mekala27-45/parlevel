@@ -92,6 +92,7 @@ def replay(path: Path = LATEST) -> dict[str, Any]:
     recording = json.loads(path.read_text(encoding="utf-8"))
     golden = {q["id"]: q for q in load_golden()["questions"]}
     changed = []
+    rechecked = skipped = 0
     for run in recording["runs"]:
         ledger = run_state.RunLedger(planner_id="pl-01", as_of=recording.get("as_of", ""))
         state = run.get("state") or {}
@@ -103,7 +104,16 @@ def replay(path: Path = LATEST) -> dict[str, Any]:
             for resp in run.get("responses", []):
                 ledger.record(str(resp.get("name")), {}, resp.get("response"), agent=str(resp.get("agent")))
         recorded_ok = (state.get("verdict") or {}).get("ok")
-        if recorded_ok and state.get("final"):
+        # A result cut short when it was recorded cannot be checked again; the first recordings
+        # with tool results kept 4,000 characters and had no flag.
+        cut = any(
+            c.get("truncated") or len(str(c.get("result", ""))) >= 4000
+            for c in state.get("tool_results") or []
+        )
+        if recorded_ok and state.get("final") and cut:
+            skipped += 1
+        if recorded_ok and state.get("final") and not cut:
+            rechecked += 1
             answer = str(state["final"]).split("\n\nNote: a retrieved passage")[0]
             verdict = asyncio.run(verifier.verify(answer, ledger, run.get("question", "")))
             if not verdict.ok:
@@ -115,6 +125,8 @@ def replay(path: Path = LATEST) -> dict[str, Any]:
         "recorded_accuracy": recording["summary"]["all"]["accuracy"],
         "replayed_accuracy": summary["all"]["accuracy"],
         "verifier_changes": changed,
+        "verdicts_rechecked": rechecked,
+        "verdicts_skipped_cut_results": skipped,
         "questions": len(scores),
     }
 
