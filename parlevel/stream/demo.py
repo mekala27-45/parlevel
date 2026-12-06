@@ -434,7 +434,7 @@ def main() -> int:
         proof["seconds_to_running"] = round(time.time() - started)
         # One malformed probe message: once its dead letter lands, workers are processing, so the
         # latency below measures the running job and not worker start up.
-        publish([(_malformed(random.Random(SEED), 0), time.time())])
+        publish([(_malformed(random.Random(SEED), 0), time.time())])  # noqa: S311  seeded, not a secret
         counts["malformed"] += 1
         probe = wait_for({"malformed": 1}, time.time() + 900)
         proof["seconds_to_first_output"] = round(time.time() - started)
