@@ -121,11 +121,13 @@ def coordinator(provider: ToolProvider, models: Models) -> Agent:
 
 
 def single_agent(provider: ToolProvider, models: Models) -> Agent:
+    """Every read tool and the draft tool in one agent, with the drafter's checks on the draft tool."""
     return _agent(
         "single_agent",
         models.coordinator,
         prompts.SINGLE_AGENT,
-        provider.adk_tools("single_agent"),
+        provider.adk_tools("single_agent") + provider.adk_tools("order_drafter"),
+        before_tool_callback=callbacks.before_draft_tool,
         output_key="answer",
         models=models,
     )

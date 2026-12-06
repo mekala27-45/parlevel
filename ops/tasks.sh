@@ -69,6 +69,7 @@ case "${task}" in
   golden-build) python -m parlevel.evals.golden_build ;;
   run-evals) python -m parlevel.evals.runner --live ;;
   compare-models) python -m parlevel.evals.compare ;;
+  compare-single) python -m parlevel.evals.compare --single ;;
   train) python -m parlevel.model.train_job ;;
   record-training) python -m parlevel.model.train_job --record-existing "${arg}" ;;
   features) python -c "from parlevel.data import bq; bq.run('f01_features')" ;;

@@ -61,6 +61,10 @@ def cost_of(runs: list[dict[str, Any]], model_id: str) -> float:
 
 
 def main() -> int:
+    return run(only_single="--single" in sys.argv[1:])
+
+
+def run(only_single: bool = False) -> int:
     """Flash with the multi agent design comes from the latest golden run (its 40 development
     questions, same deployment, same day). The other three rows run here."""
     golden = runner.load_golden()
@@ -72,6 +76,9 @@ def main() -> int:
         f"{flash} multi": [r for r in recording["runs"] if r["id"] in dev_ids],
     }
     runs[f"{flash} single"] = asyncio.run(run_model(dev, flash, mode="single"))
+    if only_single:
+        record_single(dev, runs, recording)
+        return 0
     for model_id in settings().model_choices:
         if model_id != flash:
             runs[f"{model_id} multi"] = asyncio.run(run_model(dev, model_id))
@@ -107,14 +114,36 @@ def main() -> int:
         workflow_run=workflow,
         note="Three Gemini tiers. The open model from Model Garden was not tried in this release.",
     )
+    record_single(dev, runs, recording)
+    return 0
+
+
+def record_single(
+    dev: list[dict[str, Any]], runs: dict[str, list[dict[str, Any]]], recording: dict[str, Any]
+) -> None:
+    flash = settings().model_flash
+    stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M")
+    table = {}
+    for label in (f"{flash} multi", f"{flash} single"):
+        _, summary = runner.evaluate(dev, runs[label])
+        table[label] = dict(summary["all"], cost_usd_per_question=cost_of(runs[label], flash))
     multi, single = table[f"{flash} multi"], table[f"{flash} single"]
+    drafting = {q["id"] for q in dev if q["kind"] == "drafting"}
+    reads = [q for q in dev if q["id"] not in drafting]
+    read_scores = {
+        label: runner.evaluate(reads, [r for r in runs[label] if r["id"] not in drafting])[1]["all"][
+            "accuracy"
+        ]
+        for label in table
+    }
     evidence.record(
         "single_vs_multi",
         status="ran_on_gcp",
         raw_name=f"single-vs-multi-{stamp}.json",
         raw_payload={
             "table": {"multi": multi, "single": single},
-            "source": source,
+            "read_questions_accuracy": read_scores,
+            "source": f"multi rows from {runner.LATEST.name} taken {recording.get('taken')}",
             "single_runs": runs[f"{flash} single"],
         },
         numbers={
@@ -126,9 +155,8 @@ def main() -> int:
             "multi_mean_tokens": multi["mean_tokens"],
             "single_mean_tokens": single["mean_tokens"],
         },
-        workflow_run=workflow,
+        workflow_run=os.environ.get("PARLEVEL_WORKFLOW_RUN"),
     )
-    return 0
 
 
 if __name__ == "__main__":
