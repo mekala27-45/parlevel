@@ -40,7 +40,7 @@ case "${task}" in
     # arg: optional text to search for. Prints whole entries, tracebacks included.
     q='resource.type="aiplatform.googleapis.com/ReasoningEngine"'
     if [ -n "${arg}" ]; then q="${q} AND (textPayload:\"${arg}\" OR jsonPayload.message:\"${arg}\")"; fi
-    gcloud logging read "${q}" --limit=12 --freshness=3d --format=json > /tmp/runtime-logs.json
+    gcloud logging read "${q}" --limit=${LOG_LIMIT:-12} --freshness=3d --format=json > /tmp/runtime-logs.json
     python -c "import json; [print(e.get('timestamp'), e.get('severity'), (e.get('textPayload') or json.dumps(e.get('jsonPayload')))[:6000], '\n---') for e in json.load(open('/tmp/runtime-logs.json'))]"
     ;;
   job-logs)

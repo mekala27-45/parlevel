@@ -337,3 +337,37 @@ def test_the_same_tool_call_runs_at_most_twice_a_run() -> None:
     wf = build.build_root(provider, models, decide=FakeDecide())
     asyncio.run(_run(wf, "stock of 11788?"))
     assert "already ran 2 times" in seen[0]
+
+
+def test_a_tool_that_raises_becomes_an_error_result(monkeypatch: pytest.MonkeyPatch) -> None:
+    provider = FixtureProvider()
+    real_call = provider.call
+
+    async def failing(tool: str, **args: Any) -> Any:
+        if tool == "stock_position":
+            raise RuntimeError("toolbox said no")
+        return await real_call(tool, **args)
+
+    monkeypatch.setattr(provider, "call", failing)
+    seen: list[str] = []
+
+    def last(req: Any) -> dict[str, Any]:
+        seen.append(last_tool_text(req))
+        return {"text": "I could not read the stock position."}
+
+    models = _models(
+        coordinator=[{"call": "stock_position", "args": {"item_number": "11788"}}, last],
+    )
+    models.per_agent = {"single_agent": models.per_agent["coordinator"]}  # type: ignore[index]
+    wf = build.build_root(provider, models, decide=FakeDecide())
+    ss = InMemorySessionService()
+
+    async def go() -> Any:
+        session = await ss.create_session(
+            app_name="parlevel", user_id="pl-01", state={**STATE, "mode": "single"}
+        )
+        return await _run(wf, "stock of 11788?", session_service=ss, session_id=session.id)
+
+    _, session, _ = asyncio.run(go())
+    assert "toolbox said no" in seen[0]
+    assert session.state["final"]

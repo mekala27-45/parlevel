@@ -1,0 +1,13 @@
+# The bill as read by hand from Billing, Reports in the Cloud console (billing account
+# 015241-B7F0A3-F88B75, project parlevel-am-1204). Typed in as shown; never estimated.
+readings:
+  - read_at: "2026-12-05 00:05 America/New_York"
+    period: 2026-12-01 to 2026-12-04
+    total_after_credits_usd: 0.00
+    usage_usd: null
+    note: the console said costs take a few hours to show
+  - read_at: "2026-12-05 13:10 America/New_York"
+    period: 2026-12-01 to 2026-12-05
+    total_after_credits_usd: 0.00
+    usage_usd: 2.26
+    note: usage on Vertex AI (the Gemini platform), all covered by credits; Cloud Run 0.00

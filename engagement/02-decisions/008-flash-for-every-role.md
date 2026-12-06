@@ -21,3 +21,4 @@ Also from Phase 2: the training job and the endpoint run our own code in the pub
 and install pinned packages at start, so train and serve use the same scikit-learn (1.9.1). The
 plan listed LightGBM; the gradient boosting candidate is scikit-learn's HistGradientBoostingRegressor,
 which keeps the model loadable by the same serving code.
+- Correction: decision 011 compares the tiers on the development questions; Flash-Lite matched Flash there.

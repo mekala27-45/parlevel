@@ -85,6 +85,15 @@ def _case_pack_for(item_number: str) -> int | None:
 REPEAT_LIMIT = 2
 
 
+def on_tool_error(
+    tool: BaseTool, args: dict[str, Any], tool_context: ToolContext, error: Exception
+) -> dict[str, Any]:
+    """A tool that raises becomes an error result the model can read, instead of ending the run."""
+    result = {"error": f"{type(error).__name__}: {str(error)[:300]}"}
+    run_state.current().record(tool.name, args, result, agent=tool_context.agent_name)
+    return result
+
+
 def before_tool(tool: BaseTool, args: dict[str, Any], tool_context: ToolContext) -> dict[str, Any] | None:
     """Stops a loop: the same tool with the same arguments runs at most REPEAT_LIMIT times a run."""
     ledger = run_state.current()
