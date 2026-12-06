@@ -87,8 +87,10 @@ up_stream() {
   fi
   gcloud pubsub topics add-iam-policy-binding "${TOPIC_ORDERS}" \
     --member="serviceAccount:$(sa parlevel-dataflow)" --role=roles/pubsub.viewer --quiet >/dev/null
-  gcloud pubsub subscriptions add-iam-policy-binding "${TOPIC_ORDERS}-dataflow" \
-    --member="serviceAccount:$(sa parlevel-dataflow)" --role=roles/pubsub.subscriber --quiet >/dev/null
+  for role in roles/pubsub.subscriber roles/pubsub.viewer; do
+    gcloud pubsub subscriptions add-iam-policy-binding "${TOPIC_ORDERS}-dataflow" \
+      --member="serviceAccount:$(sa parlevel-dataflow)" --role="${role}" --quiet >/dev/null
+  done
 }
 
 up_memory() {

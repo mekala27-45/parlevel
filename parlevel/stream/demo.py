@@ -28,6 +28,7 @@ from typing import Any
 
 from parlevel import evidence
 from parlevel.config import settings
+from parlevel.stream.logic import LATE_DAYS
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 WEEK_START = dt.date(2026, 4, 20)  # the last full week before the planning date 2026-05-01
@@ -135,15 +136,12 @@ def plan_messages(orders: list[dict[str, Any]]) -> dict[str, Any]:
     """Splits the week into days of messages, with duplicates, malformed and held back late events."""
     rng = random.Random(SEED)  # noqa: S311  a seeded replay, not a secret
     orders = sorted(orders, key=lambda o: (o["order_date"], o["invoice_line_id"]))
-    last_day = WEEK_START + dt.timedelta(days=6)
-    items_on_last_days = {
-        o["item_number"] for o in orders if o["order_date"] >= last_day - dt.timedelta(days=1)
-    }
-    early = [
-        o
-        for o in orders
-        if o["order_date"] <= WEEK_START + dt.timedelta(days=1) and o["item_number"] in items_on_last_days
-    ]
+    last_day = max(o["order_date"] for o in orders)  # stores do not order at weekends
+    # A held back event is late by the rule only if its item has an event on the last day and the
+    # held back event is more than LATE_DAYS older than that day.
+    items_on_last_day = {o["item_number"] for o in orders if o["order_date"] == last_day}
+    cutoff = last_day - dt.timedelta(days=LATE_DAYS + 1)
+    early = [o for o in orders if o["order_date"] <= cutoff and o["item_number"] in items_on_last_day]
     late = rng.sample(early, min(LATE_COUNT, len(early)))
     late_ids = {o["invoice_line_id"] for o in late}
     main = [o for o in orders if o["invoice_line_id"] not in late_ids]

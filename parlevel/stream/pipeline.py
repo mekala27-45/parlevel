@@ -82,6 +82,7 @@ class RollingDays(beam.DoFn):  # type: ignore[misc]
     def process(
         self,
         element: tuple[str, dict[str, Any]],
+        timestamp: Any = beam.DoFn.TimestampParam,
         days_state: Any = beam.DoFn.StateParam(DAYS),
         newest_state: Any = beam.DoFn.StateParam(NEWEST),
         expire: Any = beam.DoFn.TimerParam(EXPIRE),
@@ -105,8 +106,9 @@ class RollingDays(beam.DoFn):  # type: ignore[misc]
             logic.add_day(days_state.read() or {}, event["event_date"], event["cases"]), newest
         )
         days_state.write(days)
-        # Fire once the watermark passes the end of the window that starts on this event's day.
-        expire.set(_day_seconds(event["event_date"]) + logic.WINDOW_DAYS * 86400)
+        # Clears state for an item that goes quiet: fires a window's length after this element.
+        # Days outside the window are also dropped on every event, by logic.expire above.
+        expire.set(float(timestamp) + logic.WINDOW_DAYS * 86400)
         yield {**event, "live_7d": logic.window_total(days, event["event_date"])}
 
     @on_timer(EXPIRE)
@@ -296,7 +298,9 @@ def run(argv: list[str], settings: dict[str, str]) -> Any:
     )
     stamp = lambda r: {**r, "written_ms": int(time.time() * 1000)}  # noqa: E731
     p = beam.Pipeline(options=options)
-    raw = p | "read" >> beam.io.ReadFromPubSub(subscription=s["subscription"], timestamp_attribute="event_ts")
+    # Element time is the publish time. The order's own date travels in the message and drives the
+    # rolling days and the lateness rule, so Dataflow needs no tracking subscription.
+    raw = p | "read" >> beam.io.ReadFromPubSub(subscription=s["subscription"])
     out = score_stream(
         raw,
         handler,

@@ -49,3 +49,36 @@ def test_feature_row_and_risk() -> None:
     assert row["lag_1"] == 55.0 and row["lag_2"] == 90.0 and set(row) == set(logic.FEATURES)
     assert logic.risk(on_hand=10, on_order=0, predicted_next_week=10) == (0.75, 1.0)
     assert logic.risk(on_hand=100, on_order=0, predicted_next_week=10)[0] == 0.0
+
+
+def test_held_back_events_are_late_by_the_rule() -> None:
+    import datetime as dt
+
+    from parlevel.stream import demo
+
+    start = dt.date(2026, 4, 20)
+    orders = [
+        {
+            "invoice_line_id": f"L{i}",
+            "item_number": str(100 + i % 5),
+            "store_number": 1,
+            "order_date": start + dt.timedelta(days=i % 5),
+            "cases": 1.0,
+        }
+        for i in range(200)
+    ] + [
+        {
+            "invoice_line_id": f"X{i}",
+            "item_number": "100",
+            "store_number": 2,
+            "order_date": start + dt.timedelta(days=d),
+            "cases": 1.0,
+        }
+        for i, d in enumerate([0, 1, 4])
+    ]
+    plan = demo.plan_messages(orders)
+    last = max(o["order_date"] for o in orders).isoformat()
+    assert plan["counts"]["late"] > 0
+    for payload, _ in plan["late"]:
+        event = json.loads(payload)
+        assert logic.is_late(event["event_date"], last)
