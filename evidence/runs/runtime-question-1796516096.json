@@ -1,0 +1,67 @@
+{
+  "question": "Please draft a replenishment order for item 64865.",
+  "planner": "pl-01",
+  "session_id": "7207153825054982144",
+  "calls": [
+    {
+      "agent": "coordinator",
+      "name": "order_drafter",
+      "args": {
+        "request": "item 64865"
+      },
+      "id": "call_1679291326757115099"
+    }
+  ],
+  "responses": [
+    {
+      "agent": "coordinator",
+      "name": "order_drafter",
+      "response": "{'result': 'Stopped: token budget of 60000 spent.'}"
+    }
+  ],
+  "messages": [
+    "I could not give a verified answer. The checks found: token budget of 60000 spent."
+  ],
+  "pause": null,
+  "seconds": 261.12,
+  "state": {
+    "verdict": {
+      "model_checked": false,
+      "attempt": 1,
+      "problems": [
+        "token budget of 60000 spent"
+      ],
+      "citations_checked": 0,
+      "numbers_checked": 0,
+      "ok": false
+    },
+    "final": "I could not give a verified answer. The checks found: token budget of 60000 spent.",
+    "injection_flags": null,
+    "drafts": [],
+    "decisions": null,
+    "usage": {
+      "model_calls": 17,
+      "prompt_tokens": 65086,
+      "output_tokens": 375,
+      "tools": [
+        "stock_position",
+        "vendor_terms",
+        "open_orders",
+        "stock_position",
+        "stock_position",
+        "stock_position",
+        "open_orders",
+        "stock_position",
+        "stock_position",
+        "open_orders",
+        "stock_position",
+        "open_orders",
+        "open_orders",
+        "stock_position",
+        "stock_position",
+        "stock_position"
+      ]
+    }
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}
