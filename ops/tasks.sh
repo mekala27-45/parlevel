@@ -51,6 +51,11 @@ case "${task}" in
     gcloud logging read "${q}" --limit=80 --freshness=1h \
       --format='value(timestamp,resource.labels.job_id,textPayload,jsonPayload.message)' | cut -c1-700 | tac
     ;;
+  dataflow-logs)
+    # arg: a Dataflow job id. Prints its warnings and errors, newest last.
+    gcloud logging read "resource.type=\"dataflow_step\" AND resource.labels.job_id=\"${arg}\" AND severity>=WARNING" \
+      --limit=40 --freshness=1d --format='value(timestamp,severity,jsonPayload.message,textPayload)' | cut -c1-900 | tac
+    ;;
   toolbox-logs)
     gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="toolbox-read" AND (textPayload:"Initialized" OR textPayload:"WARN" OR textPayload:"bigquery" OR textPayload:"BigQuery")' \
       --limit=40 --freshness=3h --format='value(timestamp,textPayload)' | grep -v wildcard | cut -c1-500
