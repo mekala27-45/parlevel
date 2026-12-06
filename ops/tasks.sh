@@ -53,7 +53,7 @@ case "${task}" in
     ;;
   dataflow-logs)
     # arg: a Dataflow job id. Prints its warnings and errors, newest last.
-    gcloud logging read "resource.type=\"dataflow_step\" AND resource.labels.job_id=\"${arg}\" AND (severity>=ERROR OR logName:\"job-message\" OR logName:\"worker-startup\") AND NOT \"Querying the configuration\"" \
+    gcloud logging read "resource.type=\"dataflow_step\" AND resource.labels.job_id=\"${arg}\" AND severity>=INFO AND NOT \"Querying the configuration\"" \
       --limit=70 --order=asc --freshness=1d --format='value(timestamp,severity,jsonPayload.message,textPayload)' | cut -c1-900
     ;;
   toolbox-logs)
