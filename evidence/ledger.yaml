@@ -235,23 +235,30 @@ entries:
     capability: Dataflow stream with state, timers and RunInference; counts reconcile
     status: ran_on_gcp
     date: '2026-12-06'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47584868065
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47591829974
     resources:
-    - projects/parlevel-am-1204/locations/us-central1/jobs/2026-12-05_15_55_01-4287041487884907019
+    - projects/parlevel-am-1204/locations/us-central1/jobs/2026-12-05_17_13_02-6808727431901002132
     numbers:
-      events_unique: 1500
-      events_scored: 0
-      duplicates_sent: 55
-      duplicates_dropped: 0
-      malformed_sent: 13
-      dead_letters_malformed: 0
-      late_sent: 0
-      late_dead_letters: 0
-      latency_p50_ms: null
-      latency_p95_ms: null
-      all_counts_reconcile: false
-      final_state: cancelled after drain timeout
-    raw: evidence/runs/stream-proof-1796514898.json
+      events_unique: 1485
+      events_scored: 1485
+      duplicates_sent: 43
+      duplicates_dropped: 43
+      malformed_sent: 7
+      dead_letters_malformed: 7
+      late_sent: 15
+      late_dead_letters: 15
+      latency_p50_ms: 12159
+      latency_p95_ms: 26172
+      all_counts_reconcile: true
+      final_state: JOB_STATE_DRAINED
+    raw: evidence/runs/stream-proof-1796519577.json
+    note: 'Third Dataflow run, one worker, Streaming Engine; every count reconciles and the job drained. Latency
+      is publish to scored row, after the first output, so worker start up is not in it. risk_rows_written counts
+      distinct item and day rows with this model version in Spanner, across the two runs that wrote them; the key
+      makes a rewrite idempotent. The first run processed nothing (stream-proof-1796514898.json): workers could
+      not reach Streaming Engine while the job read with a timestamp attribute. The second (stream-proof-1796517633.json)
+      also read messages the first run had left in the subscription, so its counts do not reconcile; the demo now
+      clears the subscription first.'
   alloydb_memory:
     capability: AlloyDB decision memory with a tuned ScaNN index and a cache
     status: ran_on_gcp

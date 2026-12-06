@@ -80,7 +80,15 @@ jobs:
           git stash push --include-untracked -- evidence README.md site infra parlevel/evals/golden.yaml || true
           git fetch -q origin main
           git checkout -b "$branch" origin/main
-          git stash pop || true
+          if ! git stash pop; then
+            # A conflict means main changed the same file during the run. Keep this run's copy;
+            # scripts/merge_evidence.py takes only the entries this run wrote (by workflow_run).
+            git checkout --theirs -- . 2>/dev/null || true
+            git stash drop || true
+          fi
+          if grep -rl '^<<<<<<< ' evidence README.md site 2>/dev/null; then
+            echo "conflict markers left in evidence files" >&2; exit 1
+          fi
           for path in evidence README.md site infra/runtime.env infra/model.env infra/endpoint.env parlevel/evals/golden.yaml; do
             if [ -e "$path" ]; then git add -A "$path"; fi
           done

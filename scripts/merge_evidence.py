@@ -2,7 +2,8 @@
 
 Each ops workflow run pushes a branch with its raw output files and its ledger entries.
 Merging those branches one by one conflicts on the ledger, so this copies the run files and
-takes only the ledger entries each run changed. Give branches oldest run first.
+takes only the ledger entries each run wrote, found by the run id in their workflow_run link.
+Give branches oldest run first.
 
 usage: python scripts/merge_evidence.py origin/ops/curate-123 [origin/ops/other-456 ...]
 """
@@ -38,17 +39,13 @@ def merge(branch: str) -> list[str]:
         except subprocess.CalledProcessError:
             continue
     theirs = yaml.safe_load(git("show", f"{branch}:evidence/ledger.yaml")) or {}
-    # The branch is one commit on top of main as it was when the run pushed. Only the entries that
-    # commit changed belong to this run; the rest are main's entries of that moment and may be stale.
-    base = yaml.safe_load(git("show", f"{branch}^:evidence/ledger.yaml")) or {}
-    base_entries = base.get("entries") or {}
+    # Only the entries this run wrote belong to it: record() stamps each with the run's URL.
+    run_id = branch.rsplit("-", 1)[-1]
     ledger = evidence.load()
     updated = []
     for key, entry in (theirs.get("entries") or {}).items():
-        if base_entries.get(key) == entry:
-            continue
         candidate = evidence.Entry(**entry)
-        if candidate.status == "not_built":
+        if candidate.status == "not_built" or not str(candidate.workflow_run or "").endswith(run_id):
             continue
         ledger.entries[key] = candidate
         updated.append(key)

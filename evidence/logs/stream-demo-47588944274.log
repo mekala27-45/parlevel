@@ -1,0 +1,109 @@
+task stream-demo started 2026-12-06T00:40:13Z
+Updated IAM policy for topic [parlevel-orders].
+Updated IAM policy for subscription [parlevel-orders-dataflow].
+Updated IAM policy for subscription [parlevel-orders-dataflow].
+WARNING:apache_beam.options.pipeline_options:Bucket gs://parlevel-am-1204-parlevel/dataflow/temp used as temp_location has soft-delete policy enabled. To avoid being billed for unnecessary storage costs, turn off the soft delete feature on buckets that your Dataflow jobs use for temporary and staging storage. For more information, see https://cloud.google.com/storage/docs/use-soft-delete#remove-soft-delete-policy.
+WARNING:apache_beam.transforms.core:Key coder FastPrimitivesCoder for transform <ParDo(PTransform) label=[ParDo(DropDuplicates)]> with stateful DoFn may not be deterministic. This may cause incorrect behavior for complex key types. Consider adding an input type hint for this transform.
+WARNING:apache_beam.transforms.core:Key coder FastPrimitivesCoder for transform <ParDo(PTransform) label=[ParDo(RollingDays)]> with stateful DoFn may not be deterministic. This may cause incorrect behavior for complex key types. Consider adding an input type hint for this transform.
+WARNING:apache_beam.transforms.core:Key coder FastPrimitivesCoder for transform <ParDo(PTransform) label=[ParDo(_StatefulBatchElementsDoFn)]> with stateful DoFn may not be deterministic. This may cause incorrect behavior for complex key types. Consider adding an input type hint for this transform.
+WARNING:apache_beam.runners.portability.stager:The .whl package "/tmp/tmp19vi_rx5/parlevel_stream-1.0-py3-none-any.whl" provided in --extra_package must be binary-compatible with the worker runtime environment.
+/home/runner/work/parlevel/parlevel/.venv/bin/python: No module named pip
+WARNING:apache_beam.runners.portability.stager:Couldn't stage a list of installed dependencies in submission environment. Got exception: Command '['/home/runner/work/parlevel/parlevel/.venv/bin/python', '-m', 'pip', 'freeze']' returned non-zero exit status 1.
+dataflow job 2026-12-05_16_40_37-8662173921274647681
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 12, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 0, 'malformed': 6, 'late': 0, 'no_features': 0, 'duplicates': 26, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 64, 'malformed': 14, 'late': 184, 'no_features': 0, 'duplicates': 142, 'handled': 248} of {'handled': 260}
+  waiting: {'scored': 947, 'malformed': 14, 'late': 230, 'no_features': 0, 'duplicates': 323, 'handled': 1177} of {'handled': 260}
+day 2026-04-20: sent 269, seen {'scored': 947, 'malformed': 14, 'late': 230, 'no_features': 0, 'duplicates': 323, 'handled': 1177}
+day 2026-04-21: sent 324, seen {'scored': 1093, 'malformed': 14, 'late': 230, 'no_features': 0, 'duplicates': 323, 'handled': 1323}
+day 2026-04-22: sent 307, seen {'scored': 1228, 'malformed': 14, 'late': 230, 'no_features': 0, 'duplicates': 323, 'handled': 1458}
+day 2026-04-23: sent 242, seen {'scored': 1228, 'malformed': 16, 'late': 230, 'no_features': 0, 'duplicates': 340, 'handled': 1458}
+  waiting: {'scored': 1270, 'malformed': 18, 'late': 230, 'no_features': 0, 'duplicates': 1314, 'handled': 1500} of {'handled': 1485}
+day 2026-04-24: sent 392, seen {'scored': 1270, 'malformed': 18, 'late': 230, 'no_features': 0, 'duplicates': 1314, 'handled': 1500}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+  waiting: {'scored': 1270, 'malformed': 19, 'late': 230, 'no_features': 0, 'duplicates': 1583, 'handled': 1500} of {'scored': 1485, 'malformed': 6, 'duplicates': 43}
+Started draining job [2026-12-05_16_40_37-8662173921274647681]
+{
+  "job": "2026-12-05_16_40_37-8662173921274647681",
+  "sent": {
+    "unique": 1485,
+    "duplicates": 43,
+    "malformed": 6,
+    "late": 15
+  },
+  "rates": {
+    "duplicate": 0.03,
+    "malformed": 0.01
+  },
+  "seconds_to_running": 32,
+  "out": {
+    "scored": 1270,
+    "malformed": 19,
+    "late": 237,
+    "no_features": 0,
+    "duplicates": 1583,
+    "handled": 1507
+  },
+  "latency": {
+    "rows": 1270,
+    "p50_ms": 2059205,
+    "p95_ms": 2965150
+  },
+  "risk_rows_written": 701,
+  "final_state": "JOB_STATE_DRAINED",
+  "job_metrics": {},
+  "checks": {
+    "unique_equals_scored": false,
+    "duplicates_sent_equals_dropped": false,
+    "malformed_sent_equals_dead_letters": false,
+    "late_sent_equals_late_dead_letters": false,
+    "no_unexpected_dead_letters": true
+  }
+}
