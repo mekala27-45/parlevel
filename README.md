@@ -18,9 +18,9 @@ model tooling around them.
 | Tools | MCP Toolbox for Databases on Cloud Run, fixed bounded statements only |
 | Analytics | BigQuery: curated order history, features, vector search |
 | Operations | Spanner: stock positions, purchase orders, risk signals, approval log |
-| Memory | AlloyDB: past decisions behind a ScaNN index |
-| Model | weekly demand model, gated pipeline, online endpoint |
-| Streaming | Pub/Sub to Dataflow with state, timers and RunInference |
+| Memory | AlloyDB: decision memory and planner notes behind a ScaNN index, measured from the workflows; the drafter does not read it yet (decision 012) |
+| Model | weekly demand model: training and tuning jobs, a pipeline that checks the data, gates and registers, an online endpoint |
+| Streaming | Pub/Sub to Dataflow: keyed state drops duplicates, timers expire old days, RunInference calls the endpoint; rules in parlevel/stream/logic.py |
 
 ## Data
 
@@ -64,6 +64,17 @@ only or not built. This table is generated from evidence/ledger.yaml.
 | Hyperparameter tuning job, 8 trials, 2 at a time | ran on Google Cloud | 2026-12-04 | trials 8, best_val_wape 0.2915 | [tuning-job.json](evidence/runs/tuning-job.json) |
 | Model registry and an online endpoint serving the trained model | ran on Google Cloud | 2026-12-05 | deploy_minutes 16.0, replicas 1 | [endpoint-deploy.json](evidence/runs/endpoint-deploy.json) |
 <!-- ledger:end -->
+
+## Reading the numbers
+
+- The golden set has 60 questions with truths from reference queries, never from a model. Two
+  runs on 2026-12-06, 26 minutes apart on the same deployment, scored 59 and 56. The ledger shows
+  the later one; the note says why they differ. Earlier runs scored 4 and 45; decisions 009 and 010
+  say what was wrong and what changed.
+- Costs per question are token counts times the list price for the region, an upper bound. The
+  bill itself is in engagement/09-cost.md.
+- Latencies measured from the GitHub runner include the network round trip to us-central1. Where
+  a server side time exists (AlloyDB EXPLAIN ANALYZE), the table says so.
 
 ## How AI tools were used
 

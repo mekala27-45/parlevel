@@ -10,6 +10,7 @@ Workflows sign in with workload identity federation; Cloud Shell signs in as the
 | Free trial credit (300 dollars) | 2026-12-04 | 2027-03-05, or when spent |
 | Spanner free trial instance parlevel-trial | 2026-12-04 | about 90 days later; set to be removed after the grace period, never upgraded |
 | Budget alert | 2026-12-04 | 30 dollars, alerts at 25, 50 and 100 percent |
+| AlloyDB free trial cluster parlevel-trial | 2026-12-05 | deleted on 2026-12-06 after the measurements, so nothing can bill when the trial ends; ops task memory-up makes a new one |
 
 ## Bring up
 
@@ -18,6 +19,15 @@ Workflows sign in with workload identity federation; Cloud Shell signs in as the
 3. ops task deploy-runtime: deploys or updates the agents on Agent Runtime.
 4. ops task train, then deploy-endpoint, then parity, only for a model demo. The endpoint bills
    about 0.11 dollars an hour while deployed.
+5. ops task run-pipeline: validate, train, gate, register. Registers a new model version only when
+   the gate promotes.
+6. ops task stream-demo, with the endpoint deployed: one worker, a week of orders replayed, the
+   proof written, the job drained. About 20 minutes.
+7. ops task memory-up, then tune-memory: AlloyDB trial cluster, corpus, ScaNN table, cache test.
+   ops task memory-down deletes the cluster.
+8. ops task run-evals: the 60 golden questions, two at a time (Agent Runtime limits queries per
+   minute). ops task compare-models: three models and the single agent on the 40 development
+   questions.
 
 ## Demo
 

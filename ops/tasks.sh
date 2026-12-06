@@ -80,6 +80,10 @@ case "${task}" in
   stream-demo) bash infra/stream_demo.sh ;;
   memory-up) bash infra/up.sh memory ;;
   tune-memory) python -m parlevel.memory.tune ;;
+  memory-down)
+    source infra/lib.sh
+    gcloud alloydb clusters delete "${ALLOYDB_CLUSTER}" --region="${REGION}" --force --quiet
+    ;;
   cost-report) python -m parlevel.infra.cost ;;
   down) bash infra/down.sh ;;
   nuke) bash infra/down.sh nuke ;;
