@@ -33,9 +33,19 @@ entries:
     raw: evidence/runs/bq-curation.json
   bq_cost_guard:
     capability: Every named query runs under a byte limit; dry run check in CI
-    status: not_built
+    status: ran_on_gcp
+    date: '2026-12-05'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47584334582
     resources: []
-    numbers: {}
+    numbers:
+      queries_dry_run: 5
+      queries_skipped: 18
+      over_header: 0
+      largest_bytes: 77761505
+      hard_max_bytes: 21474836480
+    raw: evidence/runs/bq-dry-run.json
+    note: Every job sets maximum bytes billed from its header. CI dry runs every reading query on each push to main
+      and fails when one reads more than its header says.
   spanner_ops:
     capability: Spanner operations schema with an idempotent draft insert
     status: ran_on_gcp
@@ -81,18 +91,19 @@ entries:
   multi_agent:
     capability: Coordinator and four specialists written with the Agent Development Kit
     status: ran_on_gcp
-    date: '2026-12-04'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442301164
+    date: '2026-12-06'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47587202588
     resources:
     - projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632
     numbers:
-      seconds: 20.79
-      tool_calls: 2
+      seconds: 90.96
+      tool_calls: 1
       verified: true
-      numbers_checked: 2
-    raw: evidence/runs/runtime-question-1796424937.json
-    note: The verified answer cited the vendor terms document through the policy specialist; the Spanner
-      tool call in that run did not return data (see golden_eval note).
+      numbers_checked: 11
+    raw: evidence/runs/runtime-question-1796516547.json
+    note: 'Drafting question on Agent Runtime: the coordinator called the order drafter once; the drafter read stock
+      and created a draft of 400 cases for item 64865, which waits for approval. Every figure in the answer was
+      checked against tool results.'
   verifier:
     capability: Verifier refuses an answer whose number no tool returned
     status: local_only
@@ -101,17 +112,17 @@ entries:
     numbers:
       wrong_number_refused: true
     raw: evidence/runs/local-agent-tests-verifier.json
-    note: The refusal of a wrong number is proven with recorded model responses. Live answers record the
-      verdict of every run.
+    note: The refusal of a wrong number is proven with recorded model responses. Live answers record the verdict
+      of every run.
   agent_runtime:
     capability: Agents deployed on Agent Runtime with sessions and tracing
     status: ran_on_gcp
-    date: '2026-12-04'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47429754095
+    date: '2026-12-06'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47586888351
     resources:
     - projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632
     numbers:
-      deploy_seconds: 246
+      deploy_seconds: 166
       min_instances: 0
     raw: evidence/runs/agent-runtime-deploy.json
   approval_flow:
@@ -134,32 +145,43 @@ entries:
     numbers:
       recorded_tests_passed: 16
     raw: evidence/runs/local-agent-tests.json
-    note: 'Flagging and the draft refusal are proven by recorded tests. Two live runs on Agent Runtime
-      did not retrieve the planted passage: one declined as out of scope, one found no dock notes. Not
-      claimed as a live result.'
+    note: 'Flagging and the draft refusal are proven by recorded tests. Two live runs on Agent Runtime did not retrieve
+      the planted passage: one declined as out of scope, one found no dock notes. Not claimed as a live result.'
   golden_eval:
     capability: Golden question set scored against reference query truths
     status: ran_on_gcp
-    date: '2026-12-04'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442582363
+    date: '2026-12-06'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47589796954
     resources: []
     numbers:
       questions: 60
-      accuracy: 0.067
-      held_out_accuracy: 0.05
-      median_seconds: 40.2
-      cost_usd_per_question: 0.0
-    raw: evidence/runs/golden-eval-20261204T2257.json
-    note: 'First full run, 2026-12-04. Accuracy is low and the cause is known: inside Agent Runtime the
-      tools that take secure parameters (planner id, planning date) often failed, so the agents answered
-      that records were unavailable. The verifier passed those honest answers and refused 17 runs that
-      hit the step cap. Policy search, which takes no secure parameter, worked. Fix is the next step;
-      this run is the baseline the regression gate replays.'
+      accuracy: 0.933
+      held_out_accuracy: 0.85
+      median_seconds: 13.48
+      cost_usd_per_question: 0.00643
+    raw: evidence/runs/golden-eval-20261206T0049.json
+    note: 'Fourth full run, 2026-12-06: 56 of 60, held out 17 of 20. The third run, 26 minutes earlier on the same
+      deployment, scored 59 of 60 (golden-eval-20261206T0023.json); the difference is run to run variation in which
+      passages the policy specialist cites. Earlier runs: 4 of 60 on 2026-12-04 (toolsets closed after the first
+      specialist, decision 009), 45 of 60 on 2026-12-05 (before the drafting fix, decision 010). This run keeps
+      the tool results with each answer, so the regression gate rechecks 50 verified answers offline.'
   features_no_leak:
     capability: Weekly demand features that cannot see the target week; baselines
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-05'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47584261362
+    resources:
+    - parlevel-am-1204.parlevel.features_weekly
+    numbers:
+      rows_checked: 104091
+      lag_1_mismatches: 0
+      lag_52_mismatches: 0
+      mean_4_mismatches: 0
+      last_target_week: '2026-04-20'
+      passed: true
+    raw: evidence/runs/features-leak-check-1796514470.json
+    note: Run inside the pipeline validate step. The first run flagged 692 mean_4 rows at the 2019 read boundary
+      of the check itself, not a leak; the check now compares only rows with four earlier weeks in the frame.
   managed_training:
     capability: Managed training job and tuning job with an evaluation report
     status: ran_on_gcp
@@ -177,11 +199,25 @@ entries:
     raw: evidence/runs/training-job.json
   pipeline_gate:
     capability: Pipeline with data checks, a promotion gate and registration on promote
-    status: not_built
-    resources: []
-    numbers: {}
-    note: The gate logic is written and tested (parlevel/model/core.py gate); the Agent Platform Pipelines
-      run is not built yet.
+    status: ran_on_gcp
+    date: '2026-12-05'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47584261362
+    resources:
+    - projects/264863945418/locations/us-central1/pipelineJobs/parlevel-demand-20261205234754
+    - projects/264863945418/locations/us-central1/models/3512166144314179584
+    numbers:
+      data_checks_passed: true
+      candidate_validation_wape: 0.2915
+      same_week_last_year_wape: 0.3532
+      champion_validation_wape: 0.2984
+      margin: 0.05
+      promoted: true
+      registered_version: '2'
+      minutes: 9.9
+    raw: evidence/runs/pipeline-run-1796514470.json
+    note: 'Agent Platform Pipelines run: validate (schema, missing rates, leak check; deciles saved for the next
+      drift check), train with the tuned parameters, gate, register as version 2 of parlevel-demand. The raw state
+      field reads 4, the enum value of PIPELINE_STATE_SUCCEEDED.'
   parity_test:
     capability: Training and serving preprocessing parity test against the endpoint
     status: ran_on_gcp
@@ -197,21 +233,52 @@ entries:
     raw: evidence/runs/parity-test.json
   stream_proof:
     capability: Dataflow stream with state, timers and RunInference; counts reconcile
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-06'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47584868065
+    resources:
+    - projects/parlevel-am-1204/locations/us-central1/jobs/2026-12-05_15_55_01-4287041487884907019
+    numbers:
+      events_unique: 1500
+      events_scored: 0
+      duplicates_sent: 55
+      duplicates_dropped: 0
+      malformed_sent: 13
+      dead_letters_malformed: 0
+      late_sent: 0
+      late_dead_letters: 0
+      latency_p50_ms: null
+      latency_p95_ms: null
+      all_counts_reconcile: false
+      final_state: cancelled after drain timeout
+    raw: evidence/runs/stream-proof-1796514898.json
   alloydb_memory:
     capability: AlloyDB decision memory with a tuned ScaNN index and a cache
-    status: not_built
-    resources: []
-    numbers: {}
+    status: ran_on_gcp
+    date: '2026-12-06'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47587514387
+    resources:
+    - projects/parlevel-am-1204/locations/us-central1/clusters/parlevel-trial
+    numbers:
+      rows_loaded: 20673
+      queries: 100
+      chosen_setting: scann num_leaves_to_search=30
+      chosen_recall_at_10: 0.965
+      chosen_p50_ms: 2.997
+      exact_p50_ms: 68.723
+      cache_repeat_p50_ms: 140.45
+      cache_first_p50_ms: 1306.175
+      decisions_written: 5
+    raw: evidence/runs/alloydb-memory-1796516965.json
+    note: 'Measured from the workflow runner. The order drafter on Agent Runtime does not read this memory yet:
+      its identity has no AlloyDB role, and granting one needs the project owner.'
   model_comparison:
-    capability: Three model comparison from Model Garden on the golden questions
+    capability: Three Gemini tiers compared on the 40 development questions
     status: not_built
     resources: []
     numbers: {}
   single_vs_multi:
-    capability: Single agent against multi agent on the same questions
+    capability: Single agent against multi agent on the 40 development questions
     status: not_built
     resources: []
     numbers: {}
@@ -221,7 +288,7 @@ entries:
     resources: []
     numbers: {}
   tuning_job:
-    capability: tuning_job
+    capability: Hyperparameter tuning job, 8 trials, 2 at a time
     status: ran_on_gcp
     date: '2026-12-04'
     workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47441199271
@@ -234,12 +301,13 @@ entries:
   registry_endpoint:
     capability: Model registry and an online endpoint serving the trained model
     status: ran_on_gcp
-    date: '2026-12-04'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442296564
+    date: '2026-12-05'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47583049714
     resources:
-    - projects/264863945418/locations/us-central1/models/3512166144314179584
+    - projects/264863945418/locations/us-central1/models/609033234520473600
     - projects/264863945418/locations/us-central1/endpoints/7177995085924007936
     numbers:
-      deploy_minutes: 22.4
+      deploy_minutes: 16.0
       replicas: 1
     raw: evidence/runs/endpoint-deploy.json
+    note: Deployed again on 2026-12-05 for the stream demo; down removes the deployment.

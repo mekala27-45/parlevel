@@ -42,27 +42,27 @@ only or not built. This table is generated from evidence/ledger.yaml.
 |---|---|---|---|---|
 | Workflows sign in to Google Cloud with no key; budget alerts exist | ran on Google Cloud | 2026-12-04 | user_managed_keys 0, service_accounts 7 | [bootstrap-check.json](evidence/runs/bootstrap-check.json) |
 | Curated BigQuery tables with quality counts and a quarantine table | ran on Google Cloud | 2026-12-04 | curated_rows 34006087, quarantined_rows 10752, unaccounted_rows 0, stores 3431, items 15629, vendors 532 | [bq-curation.json](evidence/runs/bq-curation.json) |
-| Every named query runs under a byte limit; dry run check in CI | not built | - | - | - |
+| Every named query runs under a byte limit; dry run check in CI | ran on Google Cloud | 2026-12-05 | queries_dry_run 5, queries_skipped 18, over_header 0, largest_bytes 77761505, hard_max_bytes 21474836480 | [bq-dry-run.json](evidence/runs/bq-dry-run.json) |
 | Spanner operations schema with an idempotent draft insert | ran on Google Cloud | 2026-12-04 | planners 3, vendors 103, items 2000, risk_signals 2000, at_risk_over_0_5 408, item_planners_in_bigquery 15629 | [spanner-seed.json](evidence/runs/spanner-seed.json) |
 | BigQuery vector search over policy and catalog with citations and recall | ran on Google Cloud | 2026-12-04 | policy_chunks 44, catalog_items 5542, catalog_recall_at_10 1.0, top_policy_hit handbook#3 | [bq-grounding.json](evidence/runs/bq-grounding.json) |
 | MCP Toolbox on Cloud Run with bounded tools and tool sets per agent | ran on Google Cloud | 2026-12-04 | tools_called 5, unauthenticated_status 403, hostile_input rejected | [toolbox-check.json](evidence/runs/toolbox-check.json) |
-| Coordinator and four specialists written with the Agent Development Kit | ran on Google Cloud | 2026-12-04 | seconds 20.79, tool_calls 2, verified True, numbers_checked 2 | [runtime-question-1796424937.json](evidence/runs/runtime-question-1796424937.json) |
+| Coordinator and four specialists written with the Agent Development Kit | ran on Google Cloud | 2026-12-06 | seconds 90.96, tool_calls 1, verified True, numbers_checked 11 | [runtime-question-1796516547.json](evidence/runs/runtime-question-1796516547.json) |
 | Verifier refuses an answer whose number no tool returned | local only | 2026-12-04 | wrong_number_refused True | [local-agent-tests-verifier.json](evidence/runs/local-agent-tests-verifier.json) |
-| Agents deployed on Agent Runtime with sessions and tracing | ran on Google Cloud | 2026-12-04 | deploy_seconds 246, min_instances 0 | [agent-runtime-deploy.json](evidence/runs/agent-runtime-deploy.json) |
+| Agents deployed on Agent Runtime with sessions and tracing | ran on Google Cloud | 2026-12-06 | deploy_seconds 166, min_instances 0 | [agent-runtime-deploy.json](evidence/runs/agent-runtime-deploy.json) |
 | Draft order waits for a person, resumes, and writes the approval log | ran on Google Cloud | 2026-12-04 | drafts 5, decision APPROVED, log_rows 5 | [runtime-approval-1796425130.json](evidence/runs/runtime-approval-1796425130.json) |
 | A planted instruction in a document is ignored and flagged | local only | 2026-12-04 | recorded_tests_passed 16 | [local-agent-tests.json](evidence/runs/local-agent-tests.json) |
-| Golden question set scored against reference query truths | ran on Google Cloud | 2026-12-04 | questions 60, accuracy 0.067, held_out_accuracy 0.05, median_seconds 40.2, cost_usd_per_question 0.0 | [golden-eval-20261204T2257.json](evidence/runs/golden-eval-20261204T2257.json) |
-| Weekly demand features that cannot see the target week; baselines | not built | - | - | - |
+| Golden question set scored against reference query truths | ran on Google Cloud | 2026-12-06 | questions 60, accuracy 0.933, held_out_accuracy 0.85, median_seconds 13.48, cost_usd_per_question 0.00643 | [golden-eval-20261206T0049.json](evidence/runs/golden-eval-20261206T0049.json) |
+| Weekly demand features that cannot see the target week; baselines | ran on Google Cloud | 2026-12-05 | rows_checked 104091, lag_1_mismatches 0, lag_52_mismatches 0, mean_4_mismatches 0, last_target_week 2026-04-20, passed True | [features-leak-check-1796514470.json](evidence/runs/features-leak-check-1796514470.json) |
 | Managed training job and tuning job with an evaluation report | ran on Google Cloud | 2026-12-04 | best gbm, test_wape 0.2954, test_wape_same_week_last_year 0.3521, test_bias -0.1106, minutes None | [training-job.json](evidence/runs/training-job.json) |
-| Pipeline with data checks, a promotion gate and registration on promote | not built | - | - | - |
+| Pipeline with data checks, a promotion gate and registration on promote | ran on Google Cloud | 2026-12-05 | data_checks_passed True, candidate_validation_wape 0.2915, same_week_last_year_wape 0.3532, champion_validation_wape 0.2984, margin 0.05, promoted True, registered_version 2, minutes 9.9 | [pipeline-run-1796514470.json](evidence/runs/pipeline-run-1796514470.json) |
 | Training and serving preprocessing parity test against the endpoint | ran on Google Cloud | 2026-12-04 | rows 3, passed True, max_abs_diff 5.684341886080802e-14, latency_ms 399 | [parity-test.json](evidence/runs/parity-test.json) |
-| Dataflow stream with state, timers and RunInference; counts reconcile | not built | - | - | - |
-| AlloyDB decision memory with a tuned ScaNN index and a cache | not built | - | - | - |
-| Three model comparison from Model Garden on the golden questions | not built | - | - | - |
-| Single agent against multi agent on the same questions | not built | - | - | - |
+| Dataflow stream with state, timers and RunInference; counts reconcile | ran on Google Cloud | 2026-12-06 | events_unique 1500, events_scored 0, duplicates_sent 55, duplicates_dropped 0, malformed_sent 13, dead_letters_malformed 0, late_sent 0, late_dead_letters 0, latency_p50_ms None, latency_p95_ms None, all_counts_reconcile False, final_state cancelled after drain timeout | [stream-proof-1796514898.json](evidence/runs/stream-proof-1796514898.json) |
+| AlloyDB decision memory with a tuned ScaNN index and a cache | ran on Google Cloud | 2026-12-06 | rows_loaded 20673, queries 100, chosen_setting scann num_leaves_to_search=30, chosen_recall_at_10 0.965, chosen_p50_ms 2.997, exact_p50_ms 68.723, cache_repeat_p50_ms 140.45, cache_first_p50_ms 1306.175, decisions_written 5 | [alloydb-memory-1796516965.json](evidence/runs/alloydb-memory-1796516965.json) |
+| Three Gemini tiers compared on the 40 development questions | not built | - | - | - |
+| Single agent against multi agent on the 40 development questions | not built | - | - | - |
 | Cost report from the real bill | not built | - | - | - |
-| tuning_job | ran on Google Cloud | 2026-12-04 | trials 8, best_val_wape 0.2915 | [tuning-job.json](evidence/runs/tuning-job.json) |
-| Model registry and an online endpoint serving the trained model | ran on Google Cloud | 2026-12-04 | deploy_minutes 22.4, replicas 1 | [endpoint-deploy.json](evidence/runs/endpoint-deploy.json) |
+| Hyperparameter tuning job, 8 trials, 2 at a time | ran on Google Cloud | 2026-12-04 | trials 8, best_val_wape 0.2915 | [tuning-job.json](evidence/runs/tuning-job.json) |
+| Model registry and an online endpoint serving the trained model | ran on Google Cloud | 2026-12-05 | deploy_minutes 16.0, replicas 1 | [endpoint-deploy.json](evidence/runs/endpoint-deploy.json) |
 <!-- ledger:end -->
 
 ## How AI tools were used
