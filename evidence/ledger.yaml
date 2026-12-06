@@ -235,6 +235,7 @@ entries:
     capability: Dataflow stream with state, timers and RunInference; counts reconcile
     status: ran_on_gcp
     date: '2026-12-06'
+<<<<<<< Updated upstream
     workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47584868065
     resources:
     - projects/parlevel-am-1204/locations/us-central1/jobs/2026-12-05_15_55_01-4287041487884907019
@@ -252,6 +253,25 @@ entries:
       all_counts_reconcile: false
       final_state: cancelled after drain timeout
     raw: evidence/runs/stream-proof-1796514898.json
+=======
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47588944274
+    resources:
+    - projects/parlevel-am-1204/locations/us-central1/jobs/2026-12-05_16_40_37-8662173921274647681
+    numbers:
+      events_unique: 1485
+      events_scored: 1270
+      duplicates_sent: 43
+      duplicates_dropped: 1583
+      malformed_sent: 6
+      dead_letters_malformed: 19
+      late_sent: 15
+      late_dead_letters: 237
+      latency_p50_ms: 2059205
+      latency_p95_ms: 2965150
+      all_counts_reconcile: false
+      final_state: JOB_STATE_DRAINED
+    raw: evidence/runs/stream-proof-1796517633.json
+>>>>>>> Stashed changes
   alloydb_memory:
     capability: AlloyDB decision memory with a tuned ScaNN index and a cache
     status: ran_on_gcp
