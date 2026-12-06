@@ -255,8 +255,9 @@ entries:
     note: 'Third Dataflow run, one worker, Streaming Engine; every count reconciles and the job drained. Latency
       is publish to scored row, after the first output, so worker start up is not in it. risk_rows_written counts
       distinct item and day rows with this model version in Spanner, across the two runs that wrote them; the key
-      makes a rewrite idempotent. The first run processed nothing (stream-proof-1796514898.json): workers could
-      not reach Streaming Engine while the job read with a timestamp attribute. The second (stream-proof-1796517633.json)
+      makes a rewrite idempotent. The first run processed nothing (stream-proof-1796514898.json; worker logs showed Streaming Engine
+      NOT_FOUND). After the job stopped reading with a timestamp attribute and the worker got viewer on the subscription,
+      the next runs processed. The second (stream-proof-1796517633.json)
       also read messages the first run had left in the subscription, so its counts do not reconcile; the demo now
       clears the subscription first.'
   alloydb_memory:
