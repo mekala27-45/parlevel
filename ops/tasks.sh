@@ -53,8 +53,8 @@ case "${task}" in
     ;;
   dataflow-logs)
     # arg: a Dataflow job id. Prints lines that mention an error, oldest first.
-    gcloud logging read "resource.type=\"dataflow_step\" AND resource.labels.job_id=\"${arg}\" AND (jsonPayload.message=~\"(?i)(error|exception|traceback|failed|denied|refused|not found)\" OR textPayload=~\"(?i)(error|exception|traceback|failed|denied|refused|not found)\") AND NOT \"Querying the configuration\"" \
-      --limit=60 --order=asc --freshness=1d --format='value(timestamp,severity,logName.basename(),jsonPayload.message,textPayload)' | cut -c1-1200
+    gcloud logging read "resource.type=\"dataflow_step\" AND resource.labels.job_id=\"${arg}\" AND logName=~\"(worker|harness)$\" AND severity>=WARNING AND NOT \"Querying the configuration\"" \
+      --limit=25 --order=desc --freshness=1d --format='value(timestamp,severity,logName.basename(),jsonPayload.message,textPayload)' | cut -c1-1200
     ;;
   toolbox-logs)
     gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="toolbox-read" AND (textPayload:"Initialized" OR textPayload:"WARN" OR textPayload:"bigquery" OR textPayload:"BigQuery")' \
