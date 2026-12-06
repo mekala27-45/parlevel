@@ -406,6 +406,19 @@ def main() -> int:
         "dataset": cfg.bq_dataset,
         "model_version": model_version,
     }
+    # Messages left in the subscription by an earlier run would be counted twice. Seeking to now
+    # acknowledges everything already there.
+    subprocess.run(  # noqa: S603
+        [
+            GCLOUD,
+            "pubsub",
+            "subscriptions",
+            "seek",
+            f"{TOPIC}-dataflow",
+            f"--time={dt.datetime.now(dt.UTC).isoformat()}",
+        ],
+        check=True,
+    )
     result = pipeline.run(argv, s)
     job_id = result.job_id()
     print(f"dataflow job {job_id}", flush=True)
@@ -419,6 +432,13 @@ def main() -> int:
         while job_state(job_id) != "JOB_STATE_RUNNING" and time.time() - started < 600:
             time.sleep(15)
         proof["seconds_to_running"] = round(time.time() - started)
+        # One malformed probe message: once its dead letter lands, workers are processing, so the
+        # latency below measures the running job and not worker start up.
+        publish([(_malformed(random.Random(SEED), 0), time.time())])
+        counts["malformed"] += 1
+        probe = wait_for({"malformed": 1}, time.time() + 900)
+        proof["seconds_to_first_output"] = round(time.time() - started)
+        print(f"probe: {probe}", flush=True)
         deadline = time.time() + WAIT_LIMIT_SECONDS
         handled = 0
         for day in sorted(plan["days"]):
