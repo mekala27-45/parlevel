@@ -1,0 +1,81 @@
+task stream-demo started 2026-12-06T01:12:37Z
+Updated IAM policy for topic [parlevel-orders].
+Updated IAM policy for subscription [parlevel-orders-dataflow].
+Updated IAM policy for subscription [parlevel-orders-dataflow].
+subscriptionId: projects/parlevel-am-1204/subscriptions/parlevel-orders-dataflow
+time: '2026-12-06T01:12:57.741625Z'
+WARNING:apache_beam.options.pipeline_options:Bucket gs://parlevel-am-1204-parlevel/dataflow/temp used as temp_location has soft-delete policy enabled. To avoid being billed for unnecessary storage costs, turn off the soft delete feature on buckets that your Dataflow jobs use for temporary and staging storage. For more information, see https://cloud.google.com/storage/docs/use-soft-delete#remove-soft-delete-policy.
+WARNING:apache_beam.transforms.core:Key coder FastPrimitivesCoder for transform <ParDo(PTransform) label=[ParDo(DropDuplicates)]> with stateful DoFn may not be deterministic. This may cause incorrect behavior for complex key types. Consider adding an input type hint for this transform.
+WARNING:apache_beam.transforms.core:Key coder FastPrimitivesCoder for transform <ParDo(PTransform) label=[ParDo(RollingDays)]> with stateful DoFn may not be deterministic. This may cause incorrect behavior for complex key types. Consider adding an input type hint for this transform.
+WARNING:apache_beam.transforms.core:Key coder FastPrimitivesCoder for transform <ParDo(PTransform) label=[ParDo(_StatefulBatchElementsDoFn)]> with stateful DoFn may not be deterministic. This may cause incorrect behavior for complex key types. Consider adding an input type hint for this transform.
+WARNING:apache_beam.runners.portability.stager:The .whl package "/tmp/tmp4q55kspu/parlevel_stream-1.0-py3-none-any.whl" provided in --extra_package must be binary-compatible with the worker runtime environment.
+/home/runner/work/parlevel/parlevel/.venv/bin/python: No module named pip
+WARNING:apache_beam.runners.portability.stager:Couldn't stage a list of installed dependencies in submission environment. Got exception: Command '['/home/runner/work/parlevel/parlevel/.venv/bin/python', '-m', 'pip', 'freeze']' returned non-zero exit status 1.
+dataflow job 2026-12-05_17_13_02-6808727431901002132
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'malformed': 1}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'malformed': 1}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'malformed': 1}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'malformed': 1}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'malformed': 1}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'malformed': 1}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'malformed': 1}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'malformed': 1}
+  waiting: {'scored': 0, 'malformed': 0, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'malformed': 1}
+  waiting: {'scored': 0, 'malformed': 1, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0} of {'malformed': 1}
+probe: {'scored': 0, 'malformed': 1, 'late': 0, 'no_features': 0, 'duplicates': 0, 'handled': 0}
+  waiting: {'scored': 0, 'malformed': 2, 'late': 0, 'no_features': 0, 'duplicates': 5, 'handled': 0} of {'handled': 260}
+  waiting: {'scored': 260, 'malformed': 2, 'late': 0, 'no_features': 0, 'duplicates': 8, 'handled': 260} of {'handled': 260}
+day 2026-04-20: sent 269, seen {'scored': 260, 'malformed': 2, 'late': 0, 'no_features': 0, 'duplicates': 8, 'handled': 260}
+  waiting: {'scored': 576, 'malformed': 4, 'late': 0, 'no_features': 0, 'duplicates': 14, 'handled': 576} of {'handled': 576}
+day 2026-04-21: sent 324, seen {'scored': 576, 'malformed': 4, 'late': 0, 'no_features': 0, 'duplicates': 14, 'handled': 576}
+  waiting: {'scored': 872, 'malformed': 5, 'late': 0, 'no_features': 0, 'duplicates': 24, 'handled': 872} of {'handled': 872}
+day 2026-04-22: sent 307, seen {'scored': 872, 'malformed': 5, 'late': 0, 'no_features': 0, 'duplicates': 24, 'handled': 872}
+  waiting: {'scored': 1108, 'malformed': 5, 'late': 0, 'no_features': 0, 'duplicates': 30, 'handled': 1108} of {'handled': 1108}
+day 2026-04-23: sent 242, seen {'scored': 1108, 'malformed': 5, 'late': 0, 'no_features': 0, 'duplicates': 30, 'handled': 1108}
+  waiting: {'scored': 1473, 'malformed': 7, 'late': 0, 'no_features': 0, 'duplicates': 43, 'handled': 1473} of {'handled': 1485}
+  waiting: {'scored': 1485, 'malformed': 7, 'late': 0, 'no_features': 0, 'duplicates': 43, 'handled': 1485} of {'handled': 1485}
+day 2026-04-24: sent 392, seen {'scored': 1485, 'malformed': 7, 'late': 0, 'no_features': 0, 'duplicates': 43, 'handled': 1485}
+  waiting: {'scored': 1485, 'malformed': 7, 'late': 15, 'no_features': 0, 'duplicates': 43, 'handled': 1500} of {'late': 15}
+Started draining job [2026-12-05_17_13_02-6808727431901002132]
+Failed to export metrics to Cloud Monitoring: 400 One or more TimeSeries could not be written: timeSeries[0-11] (example metric.type="spanner.googleapis.com/internal/client/operation_count", metric.labels={"database": "parlevel", "client_name": "spanner-python/3.72.2", "status": "", "method": "Spanner.CreateSession", "client_uid": "38fa909b-e1f7-42af-9d52-15421391d39b@2448@runnervm5g69j"}, resource.type="spanner_instance_client", resource.labels={"project_id": "parlevel-am-1204", "instance_config": "unknown", "instance_id": "parlevel-trial", "location": "global", "client_hash": "00010c"}): write for resource failed: One or more points were written more frequently than the maximum sampling period configured for the metric. {Metric: spanner.googleapis.com/internal/client/attempt_latencies, Timestamps: {Youngest Existing: '2026/12/05-17:31:09.554', New: '2026/12/05-17:31:36.872'}} [type_url: "type.googleapis.com/google.monitoring.v3.CreateTimeSeriesSummary"
+value: "\010\014\032\006\n\002\010\t\020\014"
+]
+{
+  "job": "2026-12-05_17_13_02-6808727431901002132",
+  "sent": {
+    "unique": 1485,
+    "duplicates": 43,
+    "malformed": 7,
+    "late": 15
+  },
+  "rates": {
+    "duplicate": 0.03,
+    "malformed": 0.01
+  },
+  "seconds_to_running": 80,
+  "seconds_to_first_output": 245,
+  "out": {
+    "scored": 1485,
+    "malformed": 7,
+    "late": 15,
+    "no_features": 0,
+    "duplicates": 43,
+    "handled": 1500
+  },
+  "latency": {
+    "rows": 1485,
+    "p50_ms": 12159,
+    "p95_ms": 26172
+  },
+  "risk_rows_written": 761,
+  "final_state": "JOB_STATE_DRAINED",
+  "job_metrics": {},
+  "checks": {
+    "unique_equals_scored": true,
+    "duplicates_sent_equals_dropped": true,
+    "malformed_sent_equals_dead_letters": true,
+    "late_sent_equals_late_dead_letters": true,
+    "no_unexpected_dead_letters": true
+  }
+}
+task stream-demo finished 2026-12-06T01:31:37Z
