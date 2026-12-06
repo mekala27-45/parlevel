@@ -1,0 +1,890 @@
+task runtime-logs started 2026-12-06T01:51:58Z
+2026-12-06T01:47:38.354073Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 441, in __call__
+    await app(
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 645, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 611, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 163, in app
+    await response(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 278, in __call__
+    async with create_collapsing_task_group() as task_group:
+  File "/usr/local/lib/python3.11/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "/home/myuser/.local/lib/python3.11/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+    retval = await self._coro
+             ^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 281, in wrap
+    await func()
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 255, in stream_response
+    async for chunk in self.body_iterator:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/fast_api.py", line 592, in json_generator
+    async for chunk in output:
+  File "/home/myuser/.local/lib/python3.11/site-packages/agentplatform/frameworks/adk.py", line 1483, in async_stream_query
+    async for event in events_async:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 1255, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 581, in _run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 327, in run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^ 
+---
+2026-12-06T01:47:38.235336Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 396, in _run_one_step_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 518, in _postprocess_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 542, in _postprocess_handle_function_calls_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_function_call_postprocessor.py", line 80, in postprocess_handle_function_calls_async
+    function_response_event = await functions.handle_function_calls_async(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 277, in handle_function_calls_async
+    return await functions.handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/m 
+---
+2026-12-06T01:47:38.170520Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 396, in _run_one_step_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 518, in _postprocess_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 542, in _postprocess_handle_function_calls_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_function_call_postprocessor.py", line 80, in postprocess_handle_function_calls_async
+    function_response_event = await functions.handle_function_calls_async(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 277, in handle_function_calls_async
+    return await functions.handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/toolbox_adk/tool.py", line 328, in run_async
+    raise e
+  File "/home/myuser/.local/lib/python3.11/site-packages/toolbox_adk/tool.py", line 323, in run_async
+    result = await core_tool(**args)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+   
+---
+2026-12-06T01:47:03.854449Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 441, in __call__
+    await app(
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 645, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 611, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 163, in app
+    await response(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 278, in __call__
+    async with create_collapsing_task_group() as task_group:
+  File "/usr/local/lib/python3.11/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "/home/myuser/.local/lib/python3.11/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+    retval = await self._coro
+             ^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 281, in wrap
+    await func()
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 255, in stream_response
+    async for chunk in self.body_iterator:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/fast_api.py", line 592, in json_generator
+    async for chunk in output:
+  File "/home/myuser/.local/lib/python3.11/site-packages/agentplatform/frameworks/adk.py", line 1483, in async_stream_query
+    async for event in events_async:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 1255, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 581, in _run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 327, in run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^ 
+---
+2026-12-06T01:47:03.727641Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 396, in _run_one_step_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 518, in _postprocess_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 542, in _postprocess_handle_function_calls_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_function_call_postprocessor.py", line 80, in postprocess_handle_function_calls_async
+    function_response_event = await functions.handle_function_calls_async(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 277, in handle_function_calls_async
+    return await functions.handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/m 
+---
+2026-12-06T01:47:03.657540Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 396, in _run_one_step_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 518, in _postprocess_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 542, in _postprocess_handle_function_calls_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_function_call_postprocessor.py", line 80, in postprocess_handle_function_calls_async
+    function_response_event = await functions.handle_function_calls_async(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 277, in handle_function_calls_async
+    return await functions.handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/toolbox_adk/tool.py", line 328, in run_async
+    raise e
+  File "/home/myuser/.local/lib/python3.11/site-packages/toolbox_adk/tool.py", line 323, in run_async
+    result = await core_tool(**args)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+   
+---
+2026-12-06T01:46:58.964007Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 441, in __call__
+    await app(
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 645, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 611, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 163, in app
+    await response(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 278, in __call__
+    async with create_collapsing_task_group() as task_group:
+  File "/usr/local/lib/python3.11/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "/home/myuser/.local/lib/python3.11/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+    retval = await self._coro
+             ^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 281, in wrap
+    await func()
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 255, in stream_response
+    async for chunk in self.body_iterator:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/fast_api.py", line 592, in json_generator
+    async for chunk in output:
+  File "/home/myuser/.local/lib/python3.11/site-packages/agentplatform/frameworks/adk.py", line 1483, in async_stream_query
+    async for event in events_async:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 1255, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 581, in _run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 327, in run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^ 
+---
+2026-12-06T01:46:58.764629Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 396, in _run_one_step_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 518, in _postprocess_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 542, in _postprocess_handle_function_calls_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_function_call_postprocessor.py", line 80, in postprocess_handle_function_calls_async
+    function_response_event = await functions.handle_function_calls_async(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 277, in handle_function_calls_async
+    return await functions.handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/m 
+---
+2026-12-06T01:46:58.671046Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 396, in _run_one_step_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 518, in _postprocess_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 542, in _postprocess_handle_function_calls_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_function_call_postprocessor.py", line 80, in postprocess_handle_function_calls_async
+    function_response_event = await functions.handle_function_calls_async(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 277, in handle_function_calls_async
+    return await functions.handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/toolbox_adk/tool.py", line 328, in run_async
+    raise e
+  File "/home/myuser/.local/lib/python3.11/site-packages/toolbox_adk/tool.py", line 323, in run_async
+    result = await core_tool(**args)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+   
+---
+2026-12-06T00:55:07.278037Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 441, in __call__
+    await app(
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 208, in __call__
+    raise app_exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 645, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/api_server.py", line 611, in __call__
+    await self._app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/myuser/.local/lib/python3.11/site-packages/fastapi/routing.py", line 163, in app
+    await response(scope, receive, send)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 278, in __call__
+    async with create_collapsing_task_group() as task_group:
+  File "/usr/local/lib/python3.11/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "/home/myuser/.local/lib/python3.11/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+    retval = await self._coro
+             ^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 281, in wrap
+    await func()
+  File "/home/myuser/.local/lib/python3.11/site-packages/starlette/responses.py", line 255, in stream_response
+    async for chunk in self.body_iterator:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/cli/fast_api.py", line 592, in json_generator
+    async for chunk in output:
+  File "/home/myuser/.local/lib/python3.11/site-packages/agentplatform/frameworks/adk.py", line 1483, in async_stream_query
+    async for event in events_async:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 1255, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 581, in _run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 327, in run_node_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^ 
+---
+2026-12-06T00:55:07.278033Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node parlevel failed 
+---
+2026-12-06T00:55:07.114103Z ERROR Traceback (most recent call last):
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 396, in _run_one_step_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 518, in _postprocess_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 542, in _postprocess_handle_function_calls_async
+    async for event in agen:
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_function_call_postprocessor.py", line 80, in postprocess_handle_function_calls_async
+    function_response_event = await functions.handle_function_calls_async(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 277, in handle_function_calls_async
+    return await functions.handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "/home/myuser/.local/lib/python3.11/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/m 
+---
+task runtime-logs finished 2026-12-06T01:51:59Z
