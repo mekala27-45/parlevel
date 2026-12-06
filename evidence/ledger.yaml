@@ -81,16 +81,16 @@ entries:
   multi_agent:
     capability: Coordinator and four specialists written with the Agent Development Kit
     status: ran_on_gcp
-    date: '2026-12-04'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47442301164
+    date: '2026-12-06'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47587202588
     resources:
     - projects/264863945418/locations/us-central1/reasoningEngines/183468083623493632
     numbers:
-      seconds: 20.79
-      tool_calls: 2
+      seconds: 90.96
+      tool_calls: 1
       verified: true
-      numbers_checked: 2
-    raw: evidence/runs/runtime-question-1796424937.json
+      numbers_checked: 11
+    raw: evidence/runs/runtime-question-1796516547.json
     note: The verified answer cited the vendor terms document through the policy specialist; the Spanner
       tool call in that run did not return data (see golden_eval note).
   verifier:

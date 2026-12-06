@@ -1,0 +1,60 @@
+{
+  "question": "Please draft a replenishment order for item 64865.",
+  "planner": "pl-01",
+  "session_id": "4966050060484739072",
+  "calls": [
+    {
+      "agent": "coordinator",
+      "name": "order_drafter",
+      "args": {
+        "request": "64865"
+      },
+      "id": "call_5926311028422701445"
+    }
+  ],
+  "responses": [
+    {
+      "agent": "coordinator",
+      "name": "order_drafter",
+      "response": "{'result': \"### Draft Purchase Order\\n\\n- **Item:** 64865 (FIREBALL CINNAMON WHISKEY PET)\\n- **Vendor:** Vendor 002\\n- **Cases:** 400\\n- **Stock Figures:**\\n  - On Hand Cases: 260.6\\n  - On Order Cases: 143.2\\n  - Average Weekly Cases: 143.16\\n  - Weeks of Cover: 2.82\\n  - Lead Time Days: 10\\n  - Minimum Order Cases: 25\\n  - Case Pack Multiple: 2\\n  - Unit Cost: 9\\n\\nEach draft waits for the planner's approval.\"}"
+    }
+  ],
+  "messages": [
+    "Here are the details for the drafted replenishment order:\n\n- **Item:** 64865 (FIREBALL CINNAMON WHISKEY PET)\n- **Vendor:** Vendor 002\n- **Draft Order Quantity:** 400 cases\n- **On Hand Cases:** 260.6\n- **On Order Cases:** 143.2\n- **Average Weekly Cases:** 143.16\n- **Weeks of Cover:** 2.82\n- **Lead Time Days:** 10\n- **Minimum Order Cases:** 25\n- **Case Pack Multiple:** 2\n- **Unit Cost:** 9\n\nThis draft order is not placed and waits for the planner's approval."
+  ],
+  "pause": null,
+  "seconds": 90.96,
+  "state": {
+    "verdict": {
+      "ok": true,
+      "model_checked": true,
+      "citations_checked": 0,
+      "problems": [],
+      "attempt": 1,
+      "numbers_checked": 11
+    },
+    "final": "Here are the details for the drafted replenishment order:\n\n- **Item:** 64865 (FIREBALL CINNAMON WHISKEY PET)\n- **Vendor:** Vendor 002\n- **Draft Order Quantity:** 400 cases\n- **On Hand Cases:** 260.6\n- **On Order Cases:** 143.2\n- **Average Weekly Cases:** 143.16\n- **Weeks of Cover:** 2.82\n- **Lead Time Days:** 10\n- **Minimum Order Cases:** 25\n- **Case Pack Multiple:** 2\n- **Unit Cost:** 9\n\nThis draft order is not placed and waits for the planner's approval.",
+    "injection_flags": [],
+    "drafts": [
+      {
+        "Status": "DRAFT",
+        "Cases": "400",
+        "VendorCode": "Vendor 002",
+        "OrderId": "draft-6eea694cde9eb242778e5598",
+        "ItemNumber": "64865"
+      }
+    ],
+    "decisions": null,
+    "usage": {
+      "prompt_tokens": 16297,
+      "output_tokens": 452,
+      "model_calls": 7,
+      "tools": [
+        "stock_position",
+        "open_orders",
+        "create_draft_order"
+      ]
+    }
+  },
+  "trace_link": "https://console.cloud.google.com/traces/explorer?project=parlevel-am-1204"
+}
