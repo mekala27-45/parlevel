@@ -303,17 +303,17 @@ entries:
     capability: Single agent against multi agent on the 40 development questions
     status: ran_on_gcp
     date: '2026-12-06'
-    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47594382345
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/47595693380
     resources: []
     numbers:
       questions: 40
       multi_accuracy: 0.975
-      single_accuracy: 0.95
+      single_accuracy: 1.0
       multi_median_seconds: 13.48
-      single_median_seconds: 10.96
+      single_median_seconds: 9.79
       multi_mean_tokens: 7265
-      single_mean_tokens: 5312
-    raw: evidence/runs/single-vs-multi-20261206T0148.json
+      single_mean_tokens: 6278
+    raw: evidence/runs/single-vs-multi-20261206T0205.json
   cost_report:
     capability: Cost report from the real bill
     status: not_built
