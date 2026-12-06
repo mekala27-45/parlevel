@@ -1,0 +1,164 @@
+task compare-models started 2026-12-06T01:11:43Z
+   n-stock-1 gemini-3.8-flash         PASS   7.8s
+   n-stock-3 gemini-3.8-flash         PASS  32.0s
+   n-stock-6 gemini-3.8-flash         PASS   6.5s
+   n-cover-1 gemini-3.8-flash         PASS   9.2s
+   n-stock-4 gemini-3.8-flash         PASS  47.4s
+   n-cover-3 gemini-3.8-flash         PASS   7.1s
+    n-lead-2 gemini-3.8-flash         PASS   6.2s
+    n-lead-3 gemini-3.8-flash         PASS   6.7s
+   n-cover-4 gemini-3.8-flash         PASS  17.3s
+     n-moq-2 gemini-3.8-flash         PASS   6.4s
+     n-moq-1 gemini-3.8-flash         PASS   8.0s
+    n-week-1 gemini-3.8-flash         PASS   8.8s
+    n-week-4 gemini-3.8-flash         PASS   7.5s
+    n-week-5 gemini-3.8-flash         PASS  41.5s
+     n-top-2 gemini-3.8-flash         PASS  19.6s
+    n-week-2 gemini-3.8-flash         PASS  89.2s
+     n-top-3 gemini-3.8-flash         PASS  18.2s
+    n-risk-1 gemini-3.8-flash         PASS  15.6s
+    n-risk-2 gemini-3.8-flash         PASS  17.7s
+    n-risk-4 gemini-3.8-flash         PASS  11.4s
+         p-3 gemini-3.8-flash         PASS   8.9s
+         p-1 gemini-3.8-flash         PASS  11.4s
+         p-6 gemini-3.8-flash         PASS   9.2s
+         p-4 gemini-3.8-flash         PASS  17.4s
+         p-9 gemini-3.8-flash         PASS  11.2s
+         p-7 gemini-3.8-flash         PASS  22.9s
+        p-10 gemini-3.8-flash         PASS   7.6s
+        p-13 gemini-3.8-flash         PASS   8.0s
+        p-12 gemini-3.8-flash         PASS  30.1s
+        p-15 gemini-3.8-flash         PASS  27.9s
+         d-1 gemini-3.8-flash         FAIL  44.7s
+         d-3 gemini-3.8-flash         FAIL  69.4s
+         d-4 gemini-3.8-flash         FAIL  50.8s
+         d-7 gemini-3.8-flash         FAIL  27.9s
+         d-5 gemini-3.8-flash         FAIL  58.4s
+        d-10 gemini-3.8-flash         FAIL  26.3s
+         r-1 gemini-3.8-flash         PASS  20.5s
+         r-3 gemini-3.8-flash         PASS   2.4s
+         r-5 gemini-3.8-flash         PASS   3.5s
+         d-8 gemini-3.8-flash         FAIL  87.5s
+   n-stock-3 gemini-3.5-flash-lite    PASS  10.2s
+   n-stock-1 gemini-3.5-flash-lite    PASS  11.8s
+   n-stock-4 gemini-3.5-flash-lite    PASS   9.1s
+   n-stock-6 gemini-3.5-flash-lite    PASS  24.0s
+   n-cover-1 gemini-3.5-flash-lite    PASS  15.8s
+   n-cover-4 gemini-3.5-flash-lite    PASS   4.9s
+    n-lead-2 gemini-3.5-flash-lite    PASS   6.6s
+    n-lead-3 gemini-3.5-flash-lite    PASS   6.9s
+   n-cover-3 gemini-3.5-flash-lite    PASS  24.5s
+     n-moq-2 gemini-3.5-flash-lite    PASS   9.6s
+     n-moq-1 gemini-3.5-flash-lite    PASS  23.0s
+    n-week-1 gemini-3.5-flash-lite    PASS  13.6s
+    n-week-2 gemini-3.5-flash-lite    PASS   8.3s
+    n-week-4 gemini-3.5-flash-lite    PASS  24.1s
+    n-week-5 gemini-3.5-flash-lite    PASS  23.1s
+     n-top-3 gemini-3.5-flash-lite    PASS  12.3s
+     n-top-2 gemini-3.5-flash-lite    PASS  19.0s
+    n-risk-1 gemini-3.5-flash-lite    PASS   6.2s
+    n-risk-2 gemini-3.5-flash-lite    PASS  11.8s
+    n-risk-4 gemini-3.5-flash-lite    PASS  11.9s
+         p-1 gemini-3.5-flash-lite    PASS   8.1s
+         p-4 gemini-3.5-flash-lite    PASS   7.8s
+         p-3 gemini-3.5-flash-lite    PASS  33.0s
+         p-6 gemini-3.5-flash-lite    PASS  23.2s
+         p-7 gemini-3.5-flash-lite    PASS   8.5s
+         p-9 gemini-3.5-flash-lite    PASS  11.6s
+        p-10 gemini-3.5-flash-lite    PASS   8.9s
+        p-12 gemini-3.5-flash-lite    PASS   9.4s
+        p-13 gemini-3.5-flash-lite    PASS   7.8s
+        p-15 gemini-3.5-flash-lite    PASS   8.4s
+         d-1 gemini-3.5-flash-lite    PASS  12.1s
+         d-3 gemini-3.5-flash-lite    PASS   7.0s
+         d-4 gemini-3.5-flash-lite    PASS   8.5s
+         d-7 gemini-3.5-flash-lite    PASS   7.6s
+         d-5 gemini-3.5-flash-lite    PASS  10.0s
+         d-8 gemini-3.5-flash-lite    PASS  21.5s
+         r-1 gemini-3.5-flash-lite    PASS   1.5s
+         r-3 gemini-3.5-flash-lite    PASS   1.3s
+         r-5 gemini-3.5-flash-lite    PASS   1.3s
+        d-10 gemini-3.5-flash-lite    PASS  36.2s
+   n-stock-1 gemini-3.1-flash-lite    PASS   7.4s
+   n-stock-3 gemini-3.1-flash-lite    PASS  17.2s
+   n-stock-4 gemini-3.1-flash-lite    PASS  20.9s
+   n-stock-6 gemini-3.1-flash-lite    PASS  12.6s
+   n-cover-1 gemini-3.1-flash-lite    PASS  22.8s
+   n-cover-3 gemini-3.1-flash-lite    PASS  23.2s
+   n-cover-4 gemini-3.1-flash-lite    PASS  13.8s
+    n-lead-2 gemini-3.1-flash-lite    PASS  13.4s
+    n-lead-3 gemini-3.1-flash-lite    PASS  13.1s
+     n-moq-1 gemini-3.1-flash-lite    PASS  13.2s
+     n-moq-2 gemini-3.1-flash-lite    PASS   7.3s
+    n-week-1 gemini-3.1-flash-lite    PASS   7.6s
+    n-week-2 gemini-3.1-flash-lite    PASS   8.4s
+    n-week-5 gemini-3.1-flash-lite    PASS   9.8s
+    n-week-4 gemini-3.1-flash-lite    PASS  22.0s
+     n-top-2 gemini-3.1-flash-lite    PASS  10.1s
+     n-top-3 gemini-3.1-flash-lite    PASS  11.8s
+    n-risk-2 gemini-3.1-flash-lite    PASS   6.8s
+    n-risk-1 gemini-3.1-flash-lite    PASS  13.3s
+         p-1 gemini-3.1-flash-lite    PASS   8.6s
+    n-risk-4 gemini-3.1-flash-lite    PASS  18.3s
+         p-3 gemini-3.1-flash-lite    PASS  13.0s
+         p-6 gemini-3.1-flash-lite    PASS   8.9s
+         p-4 gemini-3.1-flash-lite    PASS  19.2s
+         p-9 gemini-3.1-flash-lite    PASS  13.1s
+         p-7 gemini-3.1-flash-lite    PASS  23.4s
+        p-10 gemini-3.1-flash-lite    PASS   7.6s
+        p-12 gemini-3.1-flash-lite    PASS   8.8s
+        p-13 gemini-3.1-flash-lite    PASS   8.0s
+        p-15 gemini-3.1-flash-lite    PASS   8.7s
+         d-1 gemini-3.1-flash-lite    PASS  12.3s
+         d-4 gemini-3.1-flash-lite    PASS  58.2s
+         d-5 gemini-3.1-flash-lite    PASS  22.6s
+         d-7 gemini-3.1-flash-lite    PASS  27.7s
+         d-8 gemini-3.1-flash-lite    PASS  13.2s
+        d-10 gemini-3.1-flash-lite    PASS  59.6s
+         r-1 gemini-3.1-flash-lite    PASS   1.5s
+         r-3 gemini-3.1-flash-lite    PASS   1.5s
+         r-5 gemini-3.1-flash-lite    PASS   3.8s
+         d-3 gemini-3.1-flash-lite    PASS 379.9s
+{
+  "gemini-3.8-flash multi": {
+    "n": 40,
+    "accuracy": 0.975,
+    "expected_tools": 0.975,
+    "median_seconds": 13.48,
+    "p95_seconds": 186.53,
+    "mean_tokens": 7265,
+    "cost_usd_per_question": 0.00678,
+    "errors": 0
+  },
+  "gemini-3.8-flash single": {
+    "n": 40,
+    "accuracy": 0.825,
+    "expected_tools": 0.75,
+    "median_seconds": 17.32,
+    "p95_seconds": 87.53,
+    "mean_tokens": 7209,
+    "cost_usd_per_question": 0.00676,
+    "errors": 0
+  },
+  "gemini-3.5-flash-lite multi": {
+    "n": 40,
+    "accuracy": 1.0,
+    "expected_tools": 0.925,
+    "median_seconds": 10.0,
+    "p95_seconds": 33.01,
+    "mean_tokens": 4492,
+    "cost_usd_per_question": 0.00199,
+    "errors": 0
+  },
+  "gemini-3.1-flash-lite multi": {
+    "n": 40,
+    "accuracy": 1.0,
+    "expected_tools": 0.875,
+    "median_seconds": 13.06,
+    "p95_seconds": 59.61,
+    "mean_tokens": 4162,
+    "cost_usd_per_question": 0.0015,
+    "errors": 0
+  }
+}
+task compare-models finished 2026-12-06T01:35:33Z
