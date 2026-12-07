@@ -65,7 +65,8 @@ while billing is off, so expect to rebuild; every part is rebuilt from this repo
 
 1. In Billing, Account management, link parlevel-am-1204 to the billing account again.
 2. In GitHub, Actions, enable the sentinel workflow again.
-3. ops task bootstrap-check. If something is missing, ops task bootstrap.
+3. ops task bootstrap-check. If something is missing, run scripts/bootstrap.sh in Cloud Shell
+   as the project owner.
 4. ops task core-up, then curate, seed-spanner, grounding, deploy-core, deploy-runtime.
 5. ops task run-evals to confirm the agent before any demo.
 6. Before the welcome credit ends on 5 March 2027, turn billing off again or move to paid use
