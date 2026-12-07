@@ -1,0 +1,20 @@
+task storage started 2026-12-07T16:36:38Z
+== bigquery datasets (logical bytes)
+Waiting on bqjob_rc89586c220b3d0f_000001a2515d5d41_1 ... (0s) Current status: RUNNING                                                                                     Waiting on bqjob_rc89586c220b3d0f_000001a2515d5d41_1 ... (0s) Current status: DONE   
+parlevel,5.505
+Waiting on bqjob_r64c22b83c41638_000001a2515d6ea8_1 ... (0s) Current status: RUNNING                                                                                    Waiting on bqjob_r64c22b83c41638_000001a2515d6ea8_1 ... (0s) Current status: DONE   
+parlevel_private,0.0
+Waiting on bqjob_r5314b3d393b6220a_000001a2515d8024_1 ... (0s) Current status: DONE   
+parlevel_test,
+== cloud storage
+5989642      gs://parlevel-am-1204-parlevel
+== artifact registry
+Listing items under project parlevel-am-1204, location us-central1.
+
+parlevel	41.258
+== agent runtime, cloud run (zero minimum instances)
+toolbox-read
+toolbox-write
+== spanner
+parlevel-trial	FREE_INSTANCE	2027-03-04T21:23:46.587749Z
+task storage finished 2026-12-07T16:36:59Z
