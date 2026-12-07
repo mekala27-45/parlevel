@@ -36,8 +36,14 @@ From python -m parlevel.infra.cost on 2026-12-06 (evidence/runs/cost-report.json
 | Dataflow, one n1-standard-2 worker with Streaming Engine | three jobs, each drained or cancelled by the demo |
 | AlloyDB | free trial cluster, deleted after the measurements |
 
-The last bill reading (above) came before session two. The next reading goes into
-evidence/bill-readings.yaml, and the cost report is made again from it.
+Bill read on 2026-12-07 11:40 New York time, 1 to 7 December, including session two: usage
+12.08 dollars (Vertex AI 11.84, Dataflow 0.20, Cloud Run 0.02, networking 0.02, the rest 0.00),
+all covered by the welcome credit. Total charged: 0.00. Credit left: 293.04 of 300.00, ending
+5 March 2027.
+
+At rest, what stays stored fits the free tiers: BigQuery 5.5 GiB (10 GiB free), Cloud Storage
+6 MB, Artifact Registry one small repository, the Spanner free instance (removed on 2027-03-04).
+Before the credit ends, billing is turned off for the project so nothing can reach the card.
 
 ## After a session
 

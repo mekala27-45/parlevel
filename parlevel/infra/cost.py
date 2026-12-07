@@ -106,8 +106,9 @@ def main() -> int:
         "measured_model_tokens": tokens,
         "machine_time": machine_time(),
         "budget_usd": 30,
-        "note": "The last bill reading came before session two. Session two usage lands on the bill over the "
-        "next day; the next reading is added to evidence/bill-readings.yaml and this report is made again.",
+        "note": "The bill reading is the source of truth. The measured token figure covers agent calls only, so "
+        "it is lower than the Vertex AI line on the bill, which also holds jobs, the endpoint, Agent Runtime "
+        "compute, embeddings and the verifier's model checks.",
     }
     print(json.dumps(report, indent=2, default=str))
     last = readings[-1]

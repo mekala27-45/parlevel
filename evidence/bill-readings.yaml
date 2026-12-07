@@ -11,3 +11,11 @@ readings:
     total_after_credits_usd: 0.00
     usage_usd: 2.26
     note: usage on Vertex AI (the Gemini platform), all covered by credits; Cloud Run 0.00
+  - read_at: "2026-12-07 11:40 America/New_York"
+    period: 2026-12-01 to 2026-12-07
+    total_after_credits_usd: 0.00
+    usage_usd: 12.08
+    note: >-
+      Vertex AI 11.84, Cloud Dataflow 0.20, Cloud Run 0.02, Networking 0.02, BigQuery, Pub/Sub,
+      AlloyDB, Artifact Registry and Text-to-Speech 0.00; all covered by the welcome credit, which
+      had 293.04 of 300.00 left, ending 5 March 2027. Includes session two.

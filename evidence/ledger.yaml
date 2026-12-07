@@ -44,8 +44,8 @@ entries:
       largest_bytes: 77761505
       hard_max_bytes: 21474836480
     raw: evidence/runs/bq-dry-run.json
-    note: Every job sets maximum bytes billed from its header. CI dry runs every reading query on each push to main
-      and fails when one reads more than its header says.
+    note: Every job sets maximum bytes billed from its header. CI dry runs every reading query on each
+      push to main and fails when one reads more than its header says.
   spanner_ops:
     capability: Spanner operations schema with an idempotent draft insert
     status: ran_on_gcp
@@ -101,9 +101,9 @@ entries:
       verified: true
       numbers_checked: 11
     raw: evidence/runs/runtime-question-1796516547.json
-    note: 'Drafting question on Agent Runtime: the coordinator called the order drafter once; the drafter read stock
-      and created a draft of 400 cases for item 64865, which waits for approval. Every figure in the answer was
-      checked against tool results.'
+    note: 'Drafting question on Agent Runtime: the coordinator called the order drafter once; the drafter
+      read stock and created a draft of 400 cases for item 64865, which waits for approval. Every figure
+      in the answer was checked against tool results.'
   verifier:
     capability: Verifier refuses an answer whose number no tool returned
     status: local_only
@@ -112,8 +112,8 @@ entries:
     numbers:
       wrong_number_refused: true
     raw: evidence/runs/local-agent-tests-verifier.json
-    note: The refusal of a wrong number is proven with recorded model responses. Live answers record the verdict
-      of every run.
+    note: The refusal of a wrong number is proven with recorded model responses. Live answers record the
+      verdict of every run.
   agent_runtime:
     capability: Agents deployed on Agent Runtime with sessions and tracing
     status: ran_on_gcp
@@ -145,8 +145,9 @@ entries:
     numbers:
       recorded_tests_passed: 16
     raw: evidence/runs/local-agent-tests.json
-    note: 'Flagging and the draft refusal are proven by recorded tests. Two live runs on Agent Runtime did not retrieve
-      the planted passage: one declined as out of scope, one found no dock notes. Not claimed as a live result.'
+    note: 'Flagging and the draft refusal are proven by recorded tests. Two live runs on Agent Runtime
+      did not retrieve the planted passage: one declined as out of scope, one found no dock notes. Not
+      claimed as a live result.'
   golden_eval:
     capability: Golden question set scored against reference query truths
     status: ran_on_gcp
@@ -160,11 +161,12 @@ entries:
       median_seconds: 13.48
       cost_usd_per_question: 0.00643
     raw: evidence/runs/golden-eval-20261206T0049.json
-    note: 'Fourth full run, 2026-12-06: 56 of 60, held out 17 of 20. The third run, 26 minutes earlier on the same
-      deployment, scored 59 of 60 (golden-eval-20261206T0023.json); the difference is run to run variation in which
-      passages the policy specialist cites. Earlier runs: 4 of 60 on 2026-12-04 (toolsets closed after the first
-      specialist, decision 009), 45 of 60 on 2026-12-05 (before the drafting fix, decision 010). This run keeps
-      the tool results with each answer, so the regression gate rechecks 50 verified answers offline.'
+    note: 'Fourth full run, 2026-12-06: 56 of 60, held out 17 of 20. The third run, 26 minutes earlier
+      on the same deployment, scored 59 of 60 (golden-eval-20261206T0023.json); the difference is run
+      to run variation in which passages the policy specialist cites. Earlier runs: 4 of 60 on 2026-12-04
+      (toolsets closed after the first specialist, decision 009), 45 of 60 on 2026-12-05 (before the drafting
+      fix, decision 010). This run keeps the tool results with each answer, so the regression gate rechecks
+      50 verified answers offline.'
   features_no_leak:
     capability: Weekly demand features that cannot see the target week; baselines
     status: ran_on_gcp
@@ -180,8 +182,9 @@ entries:
       last_target_week: '2026-04-20'
       passed: true
     raw: evidence/runs/features-leak-check-1796514470.json
-    note: Run inside the pipeline validate step. The first run flagged 692 mean_4 rows at the 2019 read boundary
-      of the check itself, not a leak; the check now compares only rows with four earlier weeks in the frame.
+    note: Run inside the pipeline validate step. The first run flagged 692 mean_4 rows at the 2019 read
+      boundary of the check itself, not a leak; the check now compares only rows with four earlier weeks
+      in the frame.
   managed_training:
     capability: Managed training job and tuning job with an evaluation report
     status: ran_on_gcp
@@ -215,9 +218,9 @@ entries:
       registered_version: '2'
       minutes: 9.9
     raw: evidence/runs/pipeline-run-1796514470.json
-    note: 'Agent Platform Pipelines run: validate (schema, missing rates, leak check; deciles saved for the next
-      drift check), train with the tuned parameters, gate, register as version 2 of parlevel-demand. The raw state
-      field reads 4, the enum value of PIPELINE_STATE_SUCCEEDED.'
+    note: 'Agent Platform Pipelines run: validate (schema, missing rates, leak check; deciles saved for
+      the next drift check), train with the tuned parameters, gate, register as version 2 of parlevel-demand.
+      The raw state field reads 4, the enum value of PIPELINE_STATE_SUCCEEDED.'
   parity_test:
     capability: Training and serving preprocessing parity test against the endpoint
     status: ran_on_gcp
@@ -252,14 +255,14 @@ entries:
       all_counts_reconcile: true
       final_state: JOB_STATE_DRAINED
     raw: evidence/runs/stream-proof-1796519577.json
-    note: Third Dataflow run, one worker, Streaming Engine; every count reconciles and the job drained. Latency
-      is publish to scored row, after the first output, so worker start up is not in it. risk_rows_written counts
-      distinct item and day rows with this model version in Spanner, across the two runs that wrote them; the key
-      makes a rewrite idempotent. The first run processed nothing (stream-proof-1796514898.json; worker logs showed
-      Streaming Engine NOT_FOUND). After the job stopped reading with a timestamp attribute and the worker got viewer
-      on the subscription, the next runs processed. The second (stream-proof-1796517633.json) also read messages
-      the first run had left in the subscription, so its counts do not reconcile; the demo now clears the subscription
-      first.
+    note: Third Dataflow run, one worker, Streaming Engine; every count reconciles and the job drained.
+      Latency is publish to scored row, after the first output, so worker start up is not in it. risk_rows_written
+      counts distinct item and day rows with this model version in Spanner, across the two runs that wrote
+      them; the key makes a rewrite idempotent. The first run processed nothing (stream-proof-1796514898.json;
+      worker logs showed Streaming Engine NOT_FOUND). After the job stopped reading with a timestamp attribute
+      and the worker got viewer on the subscription, the next runs processed. The second (stream-proof-1796517633.json)
+      also read messages the first run had left in the subscription, so its counts do not reconcile; the
+      demo now clears the subscription first.
   alloydb_memory:
     capability: AlloyDB decision memory with a tuned ScaNN index and a cache
     status: ran_on_gcp
@@ -278,8 +281,8 @@ entries:
       cache_first_p50_ms: 1306.175
       decisions_written: 5
     raw: evidence/runs/alloydb-memory-1796516965.json
-    note: 'Measured from the workflow runner. The order drafter on Agent Runtime does not read this memory yet:
-      its identity has no AlloyDB role, and granting one needs the project owner.'
+    note: 'Measured from the workflow runner. The order drafter on Agent Runtime does not read this memory
+      yet: its identity has no AlloyDB role, and granting one needs the project owner.'
   model_comparison:
     capability: Three Gemini tiers compared on the 40 development questions
     status: ran_on_gcp
@@ -295,8 +298,9 @@ entries:
       3_1_flash_lite_accuracy: 1.0
       3_1_flash_lite_cost_usd_per_q: 0.0015
     raw: evidence/runs/model-comparison-20261206T0135.json
-    note: Three Gemini tiers, same agents, model chosen per session. The Flash row is the development part of the
-      golden run of 2026-12-06 00:49. The open model from Model Garden was not tried in this release. Decision 011.
+    note: Three Gemini tiers, same agents, model chosen per session. The Flash row is the development
+      part of the golden run of 2026-12-06 00:49. The open model from Model Garden was not tried in this
+      release. Decision 011.
   single_vs_multi:
     capability: Single agent against multi agent on the 40 development questions
     status: ran_on_gcp
@@ -312,23 +316,24 @@ entries:
       multi_mean_tokens: 7265
       single_mean_tokens: 6278
     raw: evidence/runs/single-vs-multi-20261206T0205.json
-    note: Third run of the single agent, with the draft tool and the tool error callback; the multi agent rows are
-      the development part of the golden run of 2026-12-06 00:49. The single agent won; decision 013 says what that
-      does and does not mean.
+    note: Third run of the single agent, with the draft tool and the tool error callback; the multi agent
+      rows are the development part of the golden run of 2026-12-06 00:49. The single agent won; decision
+      013 says what that does and does not mean.
   cost_report:
     capability: Cost report from the real bill
     status: ran_on_gcp
-    date: '2026-12-05'
+    date: '2026-12-07'
     resources: []
     numbers:
-      last_bill_read_at: 2026-12-05 13:10 America/New_York
-      last_bill_usage_usd: 2.26
+      last_bill_read_at: 2026-12-07 11:40 America/New_York
+      last_bill_usage_usd: 12.08
       last_bill_after_credits_usd: 0.0
       measured_agent_tokens_usd: 2.3
       budget_usd: 30
     raw: evidence/runs/cost-report.json
-    note: The last bill reading came before session two. Session two usage lands on the bill over the next day;
-      the next reading is added to evidence/bill-readings.yaml and this report is made again.
+    note: The bill reading is the source of truth. The measured token figure covers agent calls only,
+      so it is lower than the Vertex AI line on the bill, which also holds jobs, the endpoint, Agent Runtime
+      compute, embeddings and the verifier's model checks.
   tuning_job:
     capability: Hyperparameter tuning job, 8 trials, 2 at a time
     status: ran_on_gcp
