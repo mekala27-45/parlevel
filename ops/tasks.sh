@@ -56,6 +56,22 @@ case "${task}" in
     gcloud logging read "resource.type=\"dataflow_step\" AND resource.labels.job_id=\"${arg}\" AND logName=~\"(worker|harness)$\" AND severity>=INFO AND timestamp<\"2026-12-06T00:10:00Z\" AND NOT \"Pipeline_options\" AND NOT \"Channel 0x\" AND NOT \"Querying the configuration\"" \
       --limit=25 --order=desc --freshness=1d --format='value(timestamp,severity,logName.basename(),jsonPayload.message,textPayload)' | cut -c1-1200
     ;;
+  storage)
+    # What stays stored when everything else is down: these bill by size, a little every month.
+    echo "== bigquery datasets (logical bytes)"
+    for ds in $(bq ls --project_id="${GCP_PROJECT_ID}" --format=json | python -c "import json,sys; print(' '.join(d['datasetReference']['datasetId'] for d in json.load(sys.stdin)))"); do
+      bq query --nouse_legacy_sql --format=csv --maximum_bytes_billed=10000000 \
+        "SELECT '${ds}' AS dataset, ROUND(SUM(size_bytes)/POW(1024,3),3) AS gib FROM \`${GCP_PROJECT_ID}.${ds}.__TABLES__\`" | tail -1
+    done
+    echo "== cloud storage"
+    gcloud storage du -s "gs://${GCP_PROJECT_ID}-parlevel" --summarize 2>/dev/null || true
+    echo "== artifact registry"
+    gcloud artifacts repositories list --location=us-central1 --format='value(name,sizeBytes)'
+    echo "== agent runtime, cloud run (zero minimum instances)"
+    gcloud run services list --region=us-central1 --format='value(metadata.name)'
+    echo "== spanner"
+    gcloud spanner instances list --format='value(name,instanceType,freeInstanceMetadata.expireTime)'
+    ;;
   toolbox-logs)
     gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="toolbox-read" AND (textPayload:"Initialized" OR textPayload:"WARN" OR textPayload:"bigquery" OR textPayload:"BigQuery")' \
       --limit=40 --freshness=3h --format='value(timestamp,textPayload)' | grep -v wildcard | cut -c1-500
