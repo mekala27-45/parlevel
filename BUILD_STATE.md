@@ -19,6 +19,12 @@ Local only: the planted instruction test and the verifier's wrong number test (r
 3. The order quantity formula inside the draft statement.
 4. A bill reading that includes session two, then run python -m parlevel.infra.cost again.
 
+## Paused
+
+Billing for the project was turned off on 2026-12-07 at the owner's request, until an interview
+is scheduled. The daily cost check workflow is paused too. To restart, follow "Restarting after a
+pause" in engagement/08-runbook.md.
+
 ## Blocked
 
 Nothing. Everything that bills while idle is down: endpoint undeployed, Dataflow jobs drained,

@@ -57,3 +57,17 @@ only BigQuery source drops bigquery-sql tools that lack readOnlyHint: true.
 
 Agent Runtime answers nothing. Run runtime-logs. The last line of the traceback names the cause.
 On 2026-12-05 it was a model that needs a paid billing account.
+
+## Restarting after a pause
+
+Billing for parlevel-am-1204 was turned off on 2026-12-07. Google may delete billable resources
+while billing is off, so expect to rebuild; every part is rebuilt from this repository.
+
+1. In Billing, Account management, link parlevel-am-1204 to the billing account again.
+2. In GitHub, Actions, enable the sentinel workflow again.
+3. ops task bootstrap-check. If something is missing, ops task bootstrap.
+4. ops task core-up, then curate, seed-spanner, grounding, deploy-core, deploy-runtime.
+5. ops task run-evals to confirm the agent before any demo.
+6. Before the welcome credit ends on 5 March 2027, turn billing off again or move to paid use
+   knowingly.
+
