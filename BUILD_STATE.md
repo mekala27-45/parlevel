@@ -1,6 +1,6 @@
 # Build state
 
-Updated: 2026-12-06 (end of session two)
+Updated: 2026-12-12 (offline work while billing is off)
 
 ## Reached
 
@@ -11,6 +11,11 @@ and endpoint, parity test, Dataflow stream with its proof, AlloyDB memory with S
 comparison, single against multi agent, byte check in CI, cost report.
 
 Local only: the planted instruction test and the verifier's wrong number test (recorded tests).
+
+Offline, with billing off: `python -m parlevel.local` runs the whole workflow on a laptop with
+fixture tools, a rule based stand in for the model and approvals in memory, with the network
+blocked. The ci workflow runs it on every pull request (evidence: offline_demo). The handbook
+order quantity rule is in plain code in parlevel/quantity.py.
 
 ## Next
 
