@@ -85,4 +85,15 @@ system myself from the runbook, and did the practice exercises in practice/ by h
 
 ## Run it
 
-See engagement/08-runbook.md.
+On a laptop, with no Google Cloud project, key or network:
+
+```
+uv sync
+uv run python -m parlevel.local tour
+```
+
+The tour runs the real workflow (routing, specialists, verifier, the morning review pause and the
+approval log) on fixture data with a rule based stand in for the model. It shows how the parts fit
+and what the checks catch, not how well Gemini answers; the golden set above measures that.
+
+On Google Cloud, see engagement/08-runbook.md.

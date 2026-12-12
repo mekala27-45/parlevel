@@ -30,6 +30,13 @@ jobs:
         run: uv run python scripts/check_security.py
       - name: tests and regression gate
         run: uv run pytest -q -m "not cloud and not emulator and not stream"
+      # The whole workflow on the runner, with outbound connections refused: no project, no key.
+      - name: offline demo
+        run: uv run python -m parlevel.local tour --out local-demo.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-demo
+          path: local-demo.json
       # scipy is BSD; its wheel bundles the GCC runtime under the GCC runtime library
       # exception, and that bundled text is what trips a plain text match.
       - name: licence check

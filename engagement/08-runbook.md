@@ -12,6 +12,25 @@ Workflows sign in with workload identity federation; Cloud Shell signs in as the
 | Budget alert | 2026-12-04 | 30 dollars, alerts at 25, 50 and 100 percent |
 | AlloyDB free trial cluster parlevel-trial | 2026-12-05 | deleted on 2026-12-06 after the measurements, so nothing can bill when the trial ends; ops task memory-up makes a new one |
 
+## Run it on a laptop, no Google Cloud
+
+This needs no project, no key and no network. The workflow, callbacks, verifier and approval step
+are the ones that run on Agent Runtime. The tools serve the fixture items in
+parlevel/agents/fixtures.py, approvals are kept in memory, and the model is a rule based stand in
+(parlevel/local/model.py) that writes only figures a tool returned. It is not Gemini: it answers a
+small set of question shapes, so it shows the plumbing and the checks, not the quality of a model.
+
+```
+uv sync
+uv run python -m parlevel.local tour
+uv run python -m parlevel.local ask "What will run short this week?"
+uv run python -m parlevel.local ask --fault wrong-number "How much stock of item 11788 do we have?"
+uv run python -m parlevel.local review --decision REJECTED --reason "cover is fine"
+```
+
+Every command refuses outbound connections while it runs. The ci workflow runs the tour on each
+pull request and keeps the transcript as the local-demo artifact.
+
 ## Bring up
 
 1. ops task core-up: datasets, Spanner, both Toolbox services. Idempotent.
