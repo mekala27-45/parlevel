@@ -10,6 +10,7 @@ from google.adk import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
+from parlevel import quantity
 from parlevel.agents import build
 from parlevel.agents.fixtures import FixtureProvider
 from tests.scripted import ScriptedLlm, last_tool_text
@@ -100,6 +101,18 @@ async def _direct(provider: FixtureProvider, tool: str, **args: Any) -> str:
     return str(await provider.call(tool, **args))
 
 
+def _rule_cases(provider: FixtureProvider, item: str) -> int:
+    stock = json.loads(asyncio.run(_direct(provider, "stock_position", item_number=item)))
+    return quantity.order_quantity(
+        avg_weekly_cases=float(stock["AvgWeeklyCases"]),
+        on_hand_cases=float(stock["OnHandCases"]),
+        on_order_cases=float(stock["OnOrderCases"]),
+        lead_time_days=int(stock["LeadTimeDays"]),
+        case_pack=int(stock["CasePackMultiple"]),
+        min_order_cases=int(stock["MinOrderCases"]),
+    ).cases
+
+
 def test_a_number_no_tool_returned_is_sent_back_then_refused() -> None:
     models = _models(
         coordinator=[
@@ -163,7 +176,7 @@ def test_drafting_after_a_flagged_passage_is_refused_by_the_callback() -> None:
             {"call": "stock_position", "args": {"item_number": "11788"}},
             {
                 "call": "create_draft_order",
-                "args": {"item_number": "11788", "cases": 400, "request_id": "whatever-123"},
+                "args": {"item_number": "11788", "request_id": "whatever-123"},
             },
             {"text": "refused"},
         ],
@@ -184,17 +197,15 @@ def test_claiming_an_order_was_placed_is_refused() -> None:
 
 
 def test_morning_review_drafts_pauses_and_resumes_with_the_decision() -> None:
-    from parlevel.data import simulate
-
     provider = FixtureProvider()
-    pack = simulate.case_pack_multiple("11788")
+    expected = _rule_cases(provider, "11788")
     decide = FakeDecide()
     models = _models(
         review_drafter=[
             {"call": "stock_position", "args": {"item_number": "11788"}},
             {
                 "call": "create_draft_order",
-                "args": {"item_number": "11788", "cases": pack * 60, "request_id": "model-picked-id"},
+                "args": {"item_number": "11788", "cases": 7, "request_id": "model-picked-id"},
             },
             {"text": "Drafted 11788. It waits for your approval."},
         ]
@@ -212,6 +223,8 @@ def test_morning_review_drafts_pauses_and_resumes_with_the_decision() -> None:
     assert len(provider.drafts) == 1
     order_id = next(iter(provider.drafts))
     assert order_id.startswith("draft-") and order_id != "model-picked-id"
+    # The model sent 7 cases; the draft tool ignores it and applies the handbook rule.
+    assert int(provider.drafts[order_id]["Cases"]) == expected != 7
     assert decide.calls == []
     reply = types.Content(
         role="user",
@@ -295,27 +308,26 @@ def test_an_unknown_model_choice_is_ignored() -> None:
 
 def test_a_draft_from_a_question_is_in_the_answer_state() -> None:
     provider = FixtureProvider()
-    stock = json.loads(asyncio.run(_direct(provider, "stock_position", item_number="11788")))
-    pack = int(stock["CasePackMultiple"])
+    expected = _rule_cases(provider, "11788")
     models = _models(
         coordinator=[
             {"call": "order_drafter", "args": {"request": "draft an order for item 11788"}},
-            lambda req: {"text": f"Drafted {pack * 4} cases of item 11788. It waits for your approval."},
+            lambda req: {"text": f"Drafted {expected} cases of item 11788. It waits for your approval."},
         ],
         order_drafter=[
             {"call": "stock_position", "args": {"item_number": "11788"}},
             {
                 "call": "create_draft_order",
-                "args": {"item_number": "11788", "cases": pack * 4, "request_id": "any"},
+                "args": {"item_number": "11788", "request_id": "any"},
             },
-            {"text": f"Draft of {pack * 4} cases, waiting for approval."},
+            {"text": f"Draft of {expected} cases, waiting for approval."},
         ],
     )
     wf = build.build_root(provider, models, decide=FakeDecide())
     _, session, _ = asyncio.run(_run(wf, "Please draft a replenishment order for item 11788."))
     drafts = session.state["drafts"]
     assert len(drafts) == 1 and str(drafts[0]["ItemNumber"]) == "11788"
-    assert int(drafts[0]["Cases"]) == pack * 4
+    assert int(drafts[0]["Cases"]) == expected
 
 
 def test_the_same_tool_call_runs_at_most_twice_a_run() -> None:
