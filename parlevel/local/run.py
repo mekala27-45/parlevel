@@ -87,7 +87,10 @@ class LocalParlevel:
         self.planner_id = planner_id
         self.provider = FixtureProvider()
         self.orders = LocalOrders(self.provider.drafts)
-        self.workflow = build.build_root(self.provider, model.models(fault), decide=self.orders, judge=None)
+        # Runner is typed for a single agent; a Workflow runs the same way.
+        self.workflow: Any = build.build_root(
+            self.provider, model.models(fault), decide=self.orders, judge=None
+        )
         self.sessions = InMemorySessionService()
         self.runner = Runner(app_name=APP, agent=self.workflow, session_service=self.sessions)
 
