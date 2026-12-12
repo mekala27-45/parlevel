@@ -32,7 +32,11 @@ jobs:
         run: uv run pytest -q -m "not cloud and not emulator and not stream"
       # The whole workflow on the runner, with outbound connections refused: no project, no key.
       - name: offline demo
-        run: uv run python -m parlevel.local tour --out local-demo.json
+        run: |
+          uv run python -m parlevel.local tour --out local-demo.json
+          echo "::group::transcript json"
+          cat local-demo.json
+          echo "::endgroup::"
       - uses: actions/upload-artifact@v4
         with:
           name: local-demo
