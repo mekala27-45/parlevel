@@ -22,7 +22,6 @@ from google.adk.models.llm_request import LlmRequest
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 
-from parlevel import quantity
 from parlevel.agents import run_state
 
 ITEM_IN_TEXT = re.compile(r"\b(\d{4,8})\b")
@@ -280,18 +279,6 @@ class OfflineModel(BaseLlm):
     # ---------- drafting ----------
 
     @staticmethod
-    def _draft_for(stock: dict[str, Any]) -> tuple[int, quantity.OrderQuantity]:
-        q = quantity.order_quantity(
-            avg_weekly_cases=float(stock["AvgWeeklyCases"]),
-            on_hand_cases=float(stock["OnHandCases"]),
-            on_order_cases=float(stock["OnOrderCases"]),
-            lead_time_days=int(stock["LeadTimeDays"]),
-            case_pack=int(stock["CasePackMultiple"]),
-            min_order_cases=int(stock["MinOrderCases"]),
-        )
-        return q.cases, q
-
-    @staticmethod
     def _draft_lines(done: list[tuple[str, str]]) -> list[str]:
         lines = []
         for name, result in done:
@@ -317,8 +304,7 @@ class OfflineModel(BaseLlm):
             rows = _as_rows(_load(done[0][1]))
             if not rows:
                 return {"text": "That item is not one of this planner's items, so I drafted nothing."}
-            cases, _ = self._draft_for(rows[0])
-            args = {"item_number": item.group(1), "cases": cases, "request_id": "set-by-application"}
+            args = {"item_number": item.group(1), "request_id": "set-by-application"}
             return {"call": "create_draft_order", "args": args}
         lines = self._draft_lines(done)
         return {"text": "Draft order, waiting for the planner's approval:\n" + "\n".join(lines)}
@@ -332,12 +318,7 @@ class OfflineModel(BaseLlm):
         stocked = [i for i in items if i.get("stock")]
         if drafted < len(stocked):
             stock = stocked[drafted]["stock"]
-            cases, _ = self._draft_for(stock)
-            args = {
-                "item_number": str(stock["ItemNumber"]),
-                "cases": cases,
-                "request_id": "set-by-application",
-            }
+            args = {"item_number": str(stock["ItemNumber"]), "request_id": "set-by-application"}
             return {"call": "create_draft_order", "args": args}
         lines = self._draft_lines(done)
         if not lines:
