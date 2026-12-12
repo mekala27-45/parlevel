@@ -148,4 +148,6 @@ class LocalParlevel:
                 )
             ],
         )
-        return await self._run(f"{decision}: {reason}", message, paused.session_id)
+        resumed = await self._run(f"{decision}: {reason}", message, paused.session_id)
+        resumed.tool_calls = resumed.tool_calls[len(paused.tool_calls) :]
+        return resumed

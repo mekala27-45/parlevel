@@ -124,7 +124,13 @@ class OfflineModel(BaseLlm):
             part = types.Part(function_call=types.FunctionCall(name=step["call"], args=step["args"]))
         else:
             part = types.Part(text=step["text"])
-        yield LlmResponse(content=types.Content(role="model", parts=[part]))
+        # No model runs, so no tokens are spent; zeros keep the budget callback honest.
+        yield LlmResponse(
+            content=types.Content(role="model", parts=[part]),
+            usage_metadata=types.GenerateContentResponseUsageMetadata(
+                prompt_token_count=0, candidates_token_count=0, total_token_count=0
+            ),
+        )
 
     # ---------- routing ----------
 

@@ -42,7 +42,7 @@ def show(title: str, turn: Turn) -> None:
     print(f"\n=== {title}")
     print(f"planner: {turn.asked}")
     for call in turn.tool_calls:
-        print(f"  tool  {call['agent']:>14} -> {call['tool']} {json.dumps(call['args'])[:140]}")
+        print(f"  tool -> {call['tool']} {json.dumps(call['args'])[:140]}")
     for message in turn.messages:
         print(f"\nparlevel: {message}")
     if turn.verdict:
@@ -54,9 +54,13 @@ def show(title: str, turn: Turn) -> None:
         for problem in v.get("problems") or []:
             print(f"  problem: {problem}")
     if turn.injection_flags:
-        print(f"flagged: {len(turn.injection_flags)} passage(s) addressed the assistant and were ignored")
+        phrases = ", ".join(sorted({f["phrase"].lower() for f in turn.injection_flags}))
+        print(f"flagged in tool results, not obeyed: {phrases}")
     if turn.pause:
         print("paused: waiting for the planner's decision")
+        message = str(turn.pause.get("args", {}).get("message") or "")
+        for line in message.splitlines():
+            print(f"  {line}")
     print(f"seconds: {turn.seconds}")
 
 
