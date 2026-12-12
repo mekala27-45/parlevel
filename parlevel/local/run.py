@@ -11,7 +11,7 @@ import socket
 import time
 from collections.abc import Iterator
 from dataclasses import asdict, dataclass, field
-from typing import Any
+from typing import Any, cast
 
 from google.adk import Runner
 from google.adk.sessions import InMemorySessionService
@@ -87,12 +87,10 @@ class LocalParlevel:
         self.planner_id = planner_id
         self.provider = FixtureProvider()
         self.orders = LocalOrders(self.provider.drafts)
-        # Runner is typed for a single agent; a Workflow runs the same way.
-        self.workflow: Any = build.build_root(
-            self.provider, model.models(fault), decide=self.orders, judge=None
-        )
+        self.workflow = build.build_root(self.provider, model.models(fault), decide=self.orders, judge=None)
         self.sessions = InMemorySessionService()
-        self.runner = Runner(app_name=APP, agent=self.workflow, session_service=self.sessions)
+        # Runner is typed for a single agent; a Workflow runs the same way, as in tests/test_agents.py.
+        self.runner = Runner(app_name=APP, agent=cast(Any, self.workflow), session_service=self.sessions)
 
     async def _new_session(self) -> str:
         state = {"planner_id": self.planner_id, "as_of": FIXTURE_AS_OF, "mode": "multi"}
