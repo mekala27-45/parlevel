@@ -119,14 +119,10 @@ def before_draft_tool(
         return {
             "refused": "a retrieved passage contained instructions to the assistant; no draft in this run"
         }
-    cases = int(args.get("cases", 0))
-    if not 1 <= cases <= settings().max_cases_per_line:
-        return {"refused": f"cases must be between 1 and {settings().max_cases_per_line}"}
+    # The draft statement works out the cases itself; a number from the model is dropped.
+    args.pop("cases", None)
     item = str(args.get("item_number", ""))
-    pack = _case_pack_for(item)
-    if pack is None:
+    if _case_pack_for(item) is None:
         return {"refused": "call stock_position for this item before drafting"}
-    if cases % pack:
-        return {"refused": f"cases must be a multiple of the case pack {pack}"}
     args["request_id"] = request_id_for(ledger.session_id or tool_context.invocation_id, item)
     return None

@@ -6,7 +6,9 @@ rounds up to the case pack multiple and stops at the 400 case line cap. When sto
 the target, the draft is the vendor minimum rounded up to the case pack, marked as covered, so the
 planner can reject it.
 
-The offline demo's drafter uses this. The model drafter follows the same rule from its prompt.
+The draft statement in parlevel/tools/tools-write.yaml applies the same rule in SQL, so the
+model never chooses a quantity. The fixture draft tool uses this module, and
+tests/test_toolbox.py checks on the Spanner emulator that the statement and this module agree.
 """
 
 from __future__ import annotations

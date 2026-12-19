@@ -1,7 +1,9 @@
 """Toolbox tools against the Spanner emulator, through a real toolbox process."""
 
 import asyncio
+import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -13,6 +15,7 @@ from typing import Any
 import pytest
 import yaml
 
+from parlevel import quantity
 from parlevel.tools import paths
 
 pytestmark = pytest.mark.emulator
@@ -104,48 +107,131 @@ def test_hostile_text_only_ever_arrives_as_a_rejected_parameter(toolbox_urls: di
     assert "not an allowed value" in out
 
 
-def test_draft_insert_is_idempotent_and_bounded(toolbox_urls: dict[str, str]) -> None:
+def _cases(out: str) -> int:
+    found = re.search(r'"Cases"\s*:\s*"?(\d+)', out)
+    assert found, out
+    return int(found.group(1))
+
+
+def _rule(row: dict[str, Any]) -> int:
+    return quantity.order_quantity(
+        avg_weekly_cases=float(row["AvgWeeklyCases"]),
+        on_hand_cases=float(row["OnHandCases"]),
+        on_order_cases=float(row["OnOrderCases"]),
+        lead_time_days=int(row["LeadTimeDays"]),
+        case_pack=int(row["CasePackMultiple"]),
+        min_order_cases=int(row["MinOrderCases"]),
+    ).cases
+
+
+def test_draft_insert_works_out_the_cases_and_is_idempotent(toolbox_urls: dict[str, str]) -> None:
+    stock = json.loads(
+        _call(toolbox_urls["read"], "stock_orders", "stock_position", "pl-01", item_number="11788")
+    )
+    stock = stock[0] if isinstance(stock, list) else stock
     url = toolbox_urls["write"]
     first = _call(
-        url,
-        "order_drafter",
-        "create_draft_order",
-        "pl-01",
-        item_number="11788",
-        cases=40,
-        request_id="test-draft-0001",
+        url, "order_drafter", "create_draft_order", "pl-01", item_number="11788", request_id="test-draft-0001"
     )
     assert '"Status":"DRAFT"' in first and '"VendorCode":"Vendor 001"' in first
+    assert _cases(first) == _rule(stock)
     retry = _call(
-        url,
-        "order_drafter",
-        "create_draft_order",
-        "pl-01",
-        item_number="11788",
-        cases=99,
-        request_id="test-draft-0001",
+        url, "order_drafter", "create_draft_order", "pl-01", item_number="11788", request_id="test-draft-0001"
     )
     assert retry in ("null", "[]", "")
-    too_many = _call(
-        url,
-        "order_drafter",
-        "create_draft_order",
-        "pl-01",
-        item_number="11788",
-        cases=401,
-        request_id="test-draft-0002",
-    )
-    assert "above the maximum" in too_many
     other_planner = _call(
-        url,
-        "order_drafter",
-        "create_draft_order",
-        "pl-01",
-        item_number="36308",
-        cases=10,
-        request_id="test-draft-0003",
+        url, "order_drafter", "create_draft_order", "pl-01", item_number="36308", request_id="test-draft-0003"
     )
     assert other_planner in ("null", "[]", "")
+
+
+def test_the_model_cannot_supply_the_cases(toolbox_urls: dict[str, str]) -> None:
+    with pytest.raises(TypeError):
+        _call(
+            toolbox_urls["write"],
+            "order_drafter",
+            "create_draft_order",
+            "pl-01",
+            item_number="11788",
+            cases=400,
+            request_id="test-draft-0005",
+        )
+
+
+# avg weekly cases, on hand, on order, lead time days, case pack, vendor minimum.
+# Bands A, B and C, both band edges, stock that already covers the target, zero demand, the 400
+# case cap with a pack that does not divide 400, and a shortfall that is an exact pack multiple.
+RULE_CASES = [
+    (120.0, 583.2, 60.0, 7, 5, 40),
+    (43.0, 10.0, 0.0, 14, 5, 40),
+    (100.0, 0.0, 0.0, 7, 12, 10),
+    (20.0, 0.0, 0.0, 3, 1, 5),
+    (19.99, 5.0, 0.0, 10, 3, 5),
+    (15.0, 500.0, 100.0, 7, 6, 25),
+    (0.0, 0.0, 0.0, 7, 4, 0),
+    (300.0, 0.0, 0.0, 21, 7, 50),
+    (35.0, 0.0, 0.0, 7, 1, 1),
+    (10.0, 20.0, 0.0, 14, 6, 12),
+    (57.3, 41.6, 12.5, 5, 24, 48),
+]
+
+
+def test_the_draft_statement_and_the_python_rule_agree(
+    emulator_db: Any, toolbox_urls: dict[str, str]
+) -> None:
+    from google.cloud import spanner
+
+    planner = "pl-rule-check"
+    rows = []
+    for n, (avg, on_hand, on_order, lead, pack, minimum) in enumerate(RULE_CASES, 1):
+        rows.append(
+            {
+                "ItemNumber": f"9900{n:02d}",
+                "VendorCode": f"Rule Vendor {n:02d}",
+                "AvgWeeklyCases": avg,
+                "OnHandCases": on_hand,
+                "OnOrderCases": on_order,
+                "LeadTimeDays": lead,
+                "CasePackMultiple": pack,
+                "MinOrderCases": minimum,
+            }
+        )
+    with emulator_db.batch() as batch:
+        batch.insert_or_update(
+            "Vendors",
+            columns=("VendorCode", "LeadTimeDays", "MinOrderCases", "OrderDays", "Simulated"),
+            values=[(r["VendorCode"], r["LeadTimeDays"], r["MinOrderCases"], "MON", True) for r in rows],
+        )
+        batch.insert_or_update(
+            "Items",
+            columns=("ItemNumber", "VendorCode", "PlannerId", "BottlesPerCase", "CasePackMultiple"),
+            values=[(r["ItemNumber"], r["VendorCode"], planner, 12, r["CasePackMultiple"]) for r in rows],
+        )
+        batch.insert_or_update(
+            "StockPositions",
+            columns=("ItemNumber", "OnHandCases", "OnOrderCases", "AvgWeeklyCases", "Simulated", "UpdatedAt"),
+            values=[
+                (
+                    r["ItemNumber"],
+                    r["OnHandCases"],
+                    r["OnOrderCases"],
+                    r["AvgWeeklyCases"],
+                    True,
+                    spanner.COMMIT_TIMESTAMP,
+                )
+                for r in rows
+            ],
+        )
+    for n, row in enumerate(rows, 1):
+        out = _call(
+            toolbox_urls["write"],
+            "order_drafter",
+            "create_draft_order",
+            planner,
+            item_number=row["ItemNumber"],
+            request_id=f"rule-check-{n:04d}",
+        )
+        assert _cases(out) == _rule(row), (row, out)
 
 
 def test_the_model_cannot_supply_the_planner_id(toolbox_urls: dict[str, str]) -> None:
@@ -156,7 +242,6 @@ def test_the_model_cannot_supply_the_planner_id(toolbox_urls: dict[str, str]) ->
             "create_draft_order",
             "pl-01",
             item_number="11788",
-            cases=5,
             request_id="test-draft-0004",
             planner_id="pl-02",
         )

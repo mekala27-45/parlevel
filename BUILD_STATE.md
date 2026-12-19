@@ -15,13 +15,16 @@ Local only: the planted instruction test and the verifier's wrong number test (r
 Offline, with billing off: `python -m parlevel.local` runs the whole workflow on a laptop with
 fixture tools, a rule based stand in for the model and approvals in memory, with the network
 blocked. The ci workflow runs it on every pull request (evidence: offline_demo). The handbook
-order quantity rule is in plain code in parlevel/quantity.py.
+order quantity rule is in plain code in parlevel/quantity.py, and the draft statement applies the
+same rule in SQL, so the model no longer chooses a quantity (decision 014). The emulator tests
+check the two agree. The deployed toolbox-write still has the old statement until deploy-core
+runs again.
 
 ## Next
 
 1. A held out golden run on gemini-3.5-flash-lite, then move the agents to it (decision 011).
 2. An AlloyDB role for the agent identity (project owner), then decision recall in the drafter.
-3. The order quantity formula inside the draft statement.
+3. Deploy the new draft statement (deploy-core) and rerun the golden set's drafting cases.
 4. A bill reading that includes session two, then run python -m parlevel.infra.cost again.
 
 ## Paused

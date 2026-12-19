@@ -35,4 +35,4 @@ seen, and the change is written here. No truth in the golden set changed.
 
 Still model arithmetic: the order quantity is worked out by the model and then checked by code
 (case pack, the 400 case cap, the item belongs to the planner). Moving the formula into the draft
-statement itself is the next step; see 11-not-in-release-one.md.
+statement itself was done later, in decision 014.
