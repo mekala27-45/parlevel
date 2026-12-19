@@ -83,11 +83,13 @@ Billing for parlevel-am-1204 was turned off on 2026-12-07. Google may delete bil
 while billing is off, so expect to rebuild; every part is rebuilt from this repository.
 
 1. In Billing, Account management, link parlevel-am-1204 to the billing account again.
-2. In GitHub, Actions, enable the sentinel workflow again.
+2. In GitHub, Actions, enable the sentinel workflow again, and under Variables set the repository
+   variable PARLEVEL_CLOUD to on. Until then the dry-run job in ci skips, because BigQuery refuses
+   even a dry run on a project with billing off.
 3. ops task bootstrap-check. If something is missing, run scripts/bootstrap.sh in Cloud Shell
    as the project owner.
 4. ops task core-up, then curate, seed-spanner, grounding, deploy-core, deploy-runtime.
 5. ops task run-evals to confirm the agent before any demo.
 6. Before the welcome credit ends on 5 March 2027, turn billing off again or move to paid use
-   knowingly.
+   knowingly. When billing goes off, set PARLEVEL_CLOUD to off so the dry-run job skips again.
 

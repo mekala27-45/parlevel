@@ -104,8 +104,10 @@ jobs:
 
   # Dry runs every named query that reads curated tables, on each push to main. Fails when a query
   # would read more bytes than its header allows. Needs the cloud sign in, so not on pull requests.
+  # BigQuery refuses even a dry run while billing is off, so the job waits for the repository
+  # variable PARLEVEL_CLOUD to be on (engagement/08-runbook.md, Restarting after a pause).
   dry-run:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && vars.PARLEVEL_CLOUD == 'on'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
