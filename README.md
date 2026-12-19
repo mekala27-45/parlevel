@@ -63,6 +63,7 @@ only or not built. This table is generated from evidence/ledger.yaml.
 | Cost report from the real bill | ran on Google Cloud | 2026-12-07 | last_bill_read_at 2026-12-07 11:40 America/New_York, last_bill_usage_usd 12.08, last_bill_after_credits_usd 0.0, measured_agent_tokens_usd 2.3, budget_usd 30 | [cost-report.json](evidence/runs/cost-report.json) |
 | Hyperparameter tuning job, 8 trials, 2 at a time | ran on Google Cloud | 2026-12-04 | trials 8, best_val_wape 0.2915 | [tuning-job.json](evidence/runs/tuning-job.json) |
 | Model registry and an online endpoint serving the trained model | ran on Google Cloud | 2026-12-05 | deploy_minutes 16.0, replicas 1 | [endpoint-deploy.json](evidence/runs/endpoint-deploy.json) |
+| The whole workflow on a laptop with fixture tools, no cloud and no network | local only | 2026-12-12 | questions 8, verified 7, refused_invented_number 1, planted_text_flagged True, drafts_approved 2, seconds_all_turns 0.167 | [local-demo-49012297119.json](evidence/runs/local-demo-49012297119.json) |
 <!-- ledger:end -->
 
 ## Reading the numbers
@@ -85,4 +86,15 @@ system myself from the runbook, and did the practice exercises in practice/ by h
 
 ## Run it
 
-See engagement/08-runbook.md.
+On a laptop, with no Google Cloud project, key or network:
+
+```
+uv sync
+uv run python -m parlevel.local tour
+```
+
+The tour runs the real workflow (routing, specialists, verifier, the morning review pause and the
+approval log) on fixture data with a rule based stand in for the model. It shows how the parts fit
+and what the checks catch, not how well Gemini answers; the golden set above measures that.
+
+On Google Cloud, see engagement/08-runbook.md.

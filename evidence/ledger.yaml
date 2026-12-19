@@ -358,3 +358,19 @@ entries:
       replicas: 1
     raw: evidence/runs/endpoint-deploy.json
     note: Deployed again on 2026-12-05 for the stream demo; down removes the deployment.
+  offline_demo:
+    capability: The whole workflow on a laptop with fixture tools, no cloud and no network
+    status: local_only
+    date: '2026-12-12'
+    workflow_run: https://github.com/mekala27-45/parlevel/actions/runs/49012297119
+    resources: []
+    numbers:
+      questions: 8
+      verified: 7
+      refused_invented_number: 1
+      planted_text_flagged: true
+      drafts_approved: 2
+      seconds_all_turns: 0.167
+    raw: evidence/runs/local-demo-49012297119.json
+    note: Fixture data and a rule based stand in for the model, run in the ci workflow with the network
+      blocked. It shows the workflow and the checks, not how well a model answers.
